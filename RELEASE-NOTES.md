@@ -1,5 +1,15 @@
 # Lexideck Dovetail Release Notes
 
+## v0.5.2 (2026-12-07)
+
+**A new README, and every count says ten.**
+
+- **New README.** A new front page: what the pack is, a five-minute quick start, the ten skills, what the hooks do and run, other install routes, requirements, upkeep, troubleshooting, what is and is not tested, and credits and licences. Its banner (`assets/readme/banner.svg`) carries its own dark card, so it reads the same on light and dark pages.
+- **Ten everywhere.** The plugin description said "eight skills plus project-dev and project-docs"; it now says ten. The unused eight-skill banner in `docs/assets/` is gone.
+- **How updates arrive, stated.** An existing install updates only when this version number goes up; the README now says so, and names `claude --plugin-dir` for loading a checkout directly.
+- **Done since 0.5.0:** a live plugin install on Windows (10 skills and 3 hooks listed; skills load and hooks fire in a new session), and the release tag ruleset is applied to the repository.
+- **Known:** `scripts/test-codex-skills.sh` stops at `readlink` on a Windows checkout without symlinks, before its last two installer checks.
+
 ## v0.5.1 (2026-12-06)
 
 **`upsum` keeps any record a later reader picks up, not only a session close.**
