@@ -46,7 +46,7 @@ Dovetail is a fork of [OpenCnid Labs' Dovetail](https://github.com/cnidrs/doveta
 
 - **Installs:** 10 skills and 4 hooks through the Claude Code plugin. The Codex and copy routes install skills only.
 - **Every session:** one short text at startup, after `/clear` and after compaction. The two project-dev hooks stay silent unless a project has a `project-dev.json`, and the subagent-composition hook acts only when you type that skill's command. See [What the hooks do](#what-the-hooks-do-claude-code-plugin-only).
-- **Always-on cost:** 4,572 tokens per session: 3,848 for the skill listing and 724 for the session-start text. The session-start text is added again after `/clear` and after compaction. Measured on Claude Code 2.1.337 with Opus 5.5 by comparing sessions with the plugin on and off. Claude Code's own estimate in Step 3 is lower, about 2,252, because it estimates the listing and does not count the session-start text.
+- **Always-on cost:** 4,542 tokens per session: 3,818 for the skill listing and 724 for the session-start text. The session-start text is added again after `/clear` and after compaction. Measured on Claude Code 2.1.337 with Opus 5.5 by comparing sessions with the plugin on and off. Claude Code's own estimate in Step 3 is lower, about 2,222, because it estimates the listing and does not count the session-start text.
 - **Off switches:** one environment variable turns off the session text; `claude plugin disable` turns off everything. See [Update, turn off, remove](#update-turn-off-remove).
 - **Updates:** a new install gets the tip of `main`. An existing install updates only when the version number goes up. See [Update, turn off, remove](#update-turn-off-remove).
 
