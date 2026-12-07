@@ -208,7 +208,7 @@ have either without the other.
 
 | | protects | against | where configured |
 |---|---|---|---|
-| branch protection | `main` | merging work the checks did not run on | repository settings; none is set on `main` today, see `AGENTS.md` "Branch settings" |
+| branch protection | `main` | merging work the checks did not run on | repository settings; set on `main` since 7 December 2026 (pull request required, both `checks` legs required and up to date, admins included), see `AGENTS.md` "Branch settings" |
 | tag ruleset | `refs/tags/lexideck-dovetail--v*` | a release tag nobody's gate produced | repository settings; file at `.github/rulesets/` |
 
 Branch protection on `main` says nothing about tags: a tag is a pointer and can
