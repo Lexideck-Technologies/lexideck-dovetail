@@ -17,3 +17,4 @@ Credits for the Lexideck Dovetail fork of this skill.
 
 - 6 December 2026: headless seats (`scripts/seat_run.py`, Step 5 § Substrate: headless seats); the `evidence` and `changes` schema fields; the model-free verdict filter (`scripts/verdict_filter.py`, Step 7). Built by Matthew Murphy with Claude (Opus 5.5).
 - 6 December 2026: `seat_run.py` takes `--project-root` (repeatable) and refuses a seat folder inside any of them, in place of a fixed path.
+- 7 December 2026: rewrite for directness; J4 Proportion seat; the audit seat renumbered J5; `empty_objection` audit class; `published text` as a material `changes` value (schema and `verdict_filter.py`); evidence-first block in every seat; anchor shape and gate from the 6 and 7 December panels. Requested by Matthew Murphy, written with Claude (Opus 5.5).

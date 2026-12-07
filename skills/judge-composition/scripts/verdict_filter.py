@@ -10,7 +10,7 @@ is demoted to verdict "note", with filter_reason, when any of these holds:
                 command `<cmd>` -> `<output>`
   unfound     (only with --pool) a quoted span does not occur verbatim, whitespace-normalised, in any
               text file under the pool
-  immaterial  changes is missing or "none" (paid forms are: result, decided item, number)
+  immaterial  changes is missing or "none" (paid forms are: result, decided item, number, published text)
 Clean and abstain verdicts pass unchanged. The input file is never modified. Writes FILTERED.md
 (default: VERDICTS.filtered.md) and prints a JSON summary: kept, demoted by reason, passed through.
 A command's output is not rerun here; the audit seat or the builder reruns the ones that matter.
@@ -23,7 +23,7 @@ from pathlib import Path
 
 QUOTE = re.compile(r'^quote\s+(["“`])(?P<span>.{3,}?)\1\s+at\s+\S+', re.S)
 COMMAND = re.compile(r"^command\s+`[^`]+`\s*(->|→)\s*`[^`]*`", re.S)
-MATERIAL = {"result", "decided item", "number"}
+MATERIAL = {"result", "decided item", "number", "published text"}
 
 
 def parse(text: str) -> list[dict]:

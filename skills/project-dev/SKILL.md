@@ -89,7 +89,7 @@ A drawback states what it changes: a result, a decided item, or a number. One th
 
 ### Audit seat and coverage check, in every panel
 
-- The audit seat (J4 in judge-composition) is never dropped to save cost. It is the seat that finds what no other seat covered.
+- The audit seat (J5 in judge-composition) is never dropped to save cost. It is the seat that finds what no other seat covered.
 - Before release, the composer lists the item cut against the stage's sources: which source sections, which candidate sections, which claims became items. The audit seat reads that list and reports coverage gaps.
 - Uncovered parts are written under the stage's ✅ in `MILESTONES.md` ("Not covered: ..."). The next stage's panel covers them by taking them as items, never by being told what to expect.
 
