@@ -320,7 +320,7 @@ python scripts/test-hooks.py
 
 [hooks/evidence-first.md](hooks/evidence-first.md) is the exact text the study measured. If you change it, measure again.
 
-History is in [RELEASE-NOTES.md](RELEASE-NOTES.md). The release rules are in [AGENTS.md](AGENTS.md) under Releasing. No release tag has been published yet, so every install follows `main`. Once a tag is published, [docs/release-integrity.md](docs/release-integrity.md) says how to verify it.
+History is in [RELEASE-NOTES.md](RELEASE-NOTES.md). The release rules are in [AGENTS.md](AGENTS.md) under Releasing. The first release tag, [`lexideck-dovetail--v0.5.6`](https://github.com/Lexideck-Technologies/lexideck-dovetail/releases/tag/lexideck-dovetail--v0.5.6), was published on 7 December 2026. Installs follow `main` either way. [docs/release-integrity.md](docs/release-integrity.md) says how to verify a tag.
 
 ## Credits and licences
 

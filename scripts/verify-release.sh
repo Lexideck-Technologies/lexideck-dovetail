@@ -44,8 +44,8 @@
 # fetches nothing, and makes no network call. Every question it asks is a read.
 #
 # On what it will say about this pack today, so nobody reads a green run as more
-# than it is: this fork has published no release tag yet. The measurement here
-# is upstream's: on 2026-08-06, on git-bash 5.2.37(msys), Windows 10, all five
+# than it is: this fork's first tag, `lexideck-dovetail--v0.5.6` (7 December
+# 2026), is annotated and unsigned. The older measurement here is upstream's: on 2026-08-06, on git-bash 5.2.37(msys), Windows 10, all five
 # tags upstream had published (`dovetail--v0.2.0` through `dovetail--v0.4.1`, in
 # OpenCnid/dovetail, now cnidrs/dovetail) were annotated tag objects carrying no
 # signature block at all. This fork's publish route is the same and cannot
