@@ -36,7 +36,7 @@ Each stage maps to one group in `MILESTONES.md` and writes the documents below, 
 | 3. Build | Build | code, `SPEC.md` updates, the build check record | the code panel |
 | 4. Test | Test | the pre-registration, run outputs, then `README.md` from ✅ milestones | the results panel |
 
-Every stage replaces `DIRECTION.md`'s Latest handoff when its session ends.
+Every stage replaces `DIRECTION.md`'s Latest handoff when its session ends. Closing a stage is a session worth `upsum`: the panel outcome and its fixes go in the record entry, and the evidence paths go beside the milestone.
 
 `MILESTONES.md` holds two kinds of box. A work box (a feature or deliverable) turns ✅ on the builder's own check, with its evidence beside it: tests, a check record. A panel box turns ✅ only when that panel's pre-registered rule passes, and only the panel box closes a stage. All four panel boxes are written as ⬜ at docs setup, so the gates are part of the pre-registered set. The map panel box is ✅ at that point only if the map panel has already run; otherwise it stays ⬜ until the panel that judges the map passes.
 

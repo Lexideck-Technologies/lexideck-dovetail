@@ -1,5 +1,18 @@
 # Lexideck Dovetail Release Notes
 
+## v0.5.1 (2026-12-06)
+
+**`upsum` keeps any record a later reader picks up, not only a session close.**
+
+- **Held items.** Definitions, decisions with their reasons, corrections, commitments and open items keep full precision whatever their age. Summaries drop these first.
+- **Footing marks.** Claims are marked observed, reported or inferred where it is not plain, so attribution and hedges survive rewriting.
+- **A check before adopting.** The new summary is compared with the record: held items present, latest correction wins, nothing invented.
+- **Works with `project-docs` and `project-dev`.** The summary becomes `DIRECTION.md`'s Latest handoff, held items live in SPEC, MILESTONES and DIRECTION, and a closed stage is a session worth upsumming.
+- **The agent may start it** when asked or when a workflow calls for it, on Claude Code and Codex. Upstream made it typed-only.
+- **Credit restored.** The upsum concept is Matthew Murphy's; the line saying so did not survive the move into Dovetail.
+- Evidence behind each part, and what is untested: `docs/upsum/evidence.md`.
+- **`judge-composition` fits again.** 0.5.0's additions pushed `SKILL.md` to 21,746 characters, past the ~19,900 Claude reads, so its end was cut off. The headless-seat section now points to `seat_run.py`'s docstring; the file is 19,608.
+
 ## v0.5.0 (2026-12-06)
 
 **The first Lexideck Dovetail release: two skills, headless judge seats, and hooks.**

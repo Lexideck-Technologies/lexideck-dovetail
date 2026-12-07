@@ -21,10 +21,11 @@ rename, or remove a skill in `skills/`, then update the bridge and run
 whose Git cannot materialize symlinks, run it with `--installer-only` to verify
 the portable installation route instead.
 
-In Codex, invoke the two manual-only workflows as `$spark-steering` and
-`$upsum`. Their `agents/openai.yaml` policies deliberately disable implicit
-invocation. Claude Code keeps its existing `/dovetail:spark-steering` and
-`/dovetail:upsum` behavior.
+In Codex, invoke the manual-only workflow as `$spark-steering`. Its
+`agents/openai.yaml` policy deliberately disables implicit invocation. Claude
+Code keeps its existing `/lexideck-dovetail:spark-steering` behavior. `upsum` was
+manual-only upstream; this fork lets the agent start it when asked or when a
+workflow calls for it, on both hosts.
 
 It did not used to be. Until `0.3.0` this was a distribution pack: eight git
 submodules pinned to commits in eight repositories, which it shipped without
@@ -109,7 +110,7 @@ installing it so it can be invoked does.
   There was such a hook until `0.4.0`, injecting an entry skill on
   `SessionStart`. It was removed because it cost about 576 tokens of every
   session to carry one fact nothing else carried — that `upsum` exists — while
-  `upsum` is deliberately invisible so that it *does not* volunteer itself.
+  `upsum` was then deliberately invisible so that it *did not* volunteer itself.
   This fork brings a `SessionStart` hook back for a different reason: the
   evidence-first instruction has to be in context before the first reply, and
   it is the one pack-wide rule with a measurement behind it. The

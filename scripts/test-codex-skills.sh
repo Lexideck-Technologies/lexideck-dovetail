@@ -73,9 +73,10 @@ else
   note SKIP bridge "installer-only mode"
 fi
 
-# Codex names manual skills with `$skill`. Keep Dovetail's two manual-only
-# workflows explicit on that host without changing their Claude frontmatter.
-manual_skills=(spark-steering upsum)
+# Codex names manual skills with `$skill`. Keep Dovetail's manual-only
+# workflow explicit on that host without changing its Claude frontmatter.
+# (upsum was manual-only upstream; this fork lets the agent start it.)
+manual_skills=(spark-steering)
 for name in "${manual_skills[@]}"; do
   policy="skills/$name/agents/openai.yaml"
   if [ ! -f "$policy" ]; then
