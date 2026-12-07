@@ -29,4 +29,5 @@ Cloned from https://github.com/cnidrs/dovetail (whose manifests name https://git
 |---|---|
 | `project-dev`, `project-docs` | written for this fork by Matthew Murphy (Lexideck Technologies) with Claude, adapted from his own working copies, with names, paths and private context removed |
 | `judge-composition` additions | headless seats (`scripts/seat_run.py`), `evidence` and `changes` fields, verdict filter (`scripts/verdict_filter.py`); listed in `skills/judge-composition/CREDITS.md` |
+| `upsum` (0.5.1) | concept by Matthew Murphy (credited in the archived OpenCnid/upsum README); generalized in this fork with held items, footing marks, a check before adopting and the project-docs mapping; evidence in `docs/upsum/evidence.md` |
 | `hooks/` | `run-hook.cmd` restored from this repository's `0.3.x` history; the rest new in this fork |

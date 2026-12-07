@@ -103,19 +103,11 @@ Name the dataset that would violate the rule you pre-registered; if you cannot, 
 
 ### Step 5 — Execute in clean contexts
 
-Each judge runs as an isolated seat (headless, § *Substrate* below) receiving exactly: an identity preamble, its definition, the evidence its input allowlist permits, and the output schema. Nothing else — not the claimant's identity (authorship is never a parameter: partitioned out by address where the substrate has one, masked in the evidence where it does not), not the other judges, not the composer's expectations, not the purpose of the exercise. **Definitions carry all rigor; task text carries none** — no highlighted questions, no named drawback classes, no embedded expectations.
+Each judge runs as an isolated headless seat receiving exactly: an identity preamble, its definition, the evidence its input allowlist permits, and the output schema. Nothing else — not the claimant's identity (authorship is never a parameter: partitioned out by address where the substrate has one, masked in the evidence where it does not), not the other judges, not the composer's expectations, not the purpose of the exercise. **Definitions carry all rigor; task text carries none** — no highlighted questions, no named drawback classes, no embedded expectations.
 
 #### Substrate: headless seats
 
-Run seats headless through the bundled Claude Code CLI with [`scripts/seat_run.py`](scripts/seat_run.py), not as in-session sub-agents. A sub-agent inherits what the host session loads: instruction files auto-discovered from folders it reads (a whole panel once received an unmasked project `AGENTS.md` this way), plus the host's environment blocks. A headless seat gets its system prompt and its prompt, and nothing else the builder can remove:
-
-- **No inherited configuration.** No settings sources, no MCP servers, no slash commands, no skills tool, no session persistence.
-- **Tools, fenced.** `--restricted` confines the file tools to the seat's folder and removes code-running tools unless named. `--permission-prompts none` denies anything that needs approval instead of leaving it hanging. A **read** seat gets Read, Grep and Glob. A **compute** seat also gets Bash, with only exact commands pre-approved (`--allow "python check.py"`). A broad rule such as `python *` lets a script open any path, so give compute seats exact commands or scripts they cannot write.
-- **The seat's folder** is a masked working copy outside the project tree. The runner refuses a folder with `AGENTS.md` or `CLAUDE.md` in it or above it, and, given `--project-root`, any folder inside the tree under review.
-- **The record comes free.** Exact prompt bytes, the tools the CLI reported at start, every tool call with its input and whether it was denied, and any path touched outside the folder (`run.json` `outside_paths`, the access check, which should be empty).
-- **What remains, disclosed.** The CLI's own environment and account-context blocks reach every call. Probe one seat per session with a context question and keep the answer with the run.
-
-The seat writes nothing. Its verdicts are its final reply (`result.md`), saved by the composer as the seat's verdict file. Measured on 6 December 2026: reads outside the folder and `cat` or `ls` outside it were denied by the CLI, and an unlisted command was denied with no approver present.
+Run seats headless with [`scripts/seat_run.py`](scripts/seat_run.py), not as in-session sub-agents, which inherit what the host loads (one panel received an unmasked project `AGENTS.md` that way). A headless seat gets only its system prompt and prompt, with file tools fenced to a masked copy outside the project tree; the runner records every tool call and any path touched outside it. Contract and limits: the script's docstring.
 
 **The seat's ground block carries relevant context only.** What a cold-started seat needs in order to look is ground — `{Authorship_And_Provenance_Of_The_Bundle}`, `{Addresses_And_Where_To_Read}`, `{What_Counts_As_Evidence_Here}`. What the composer believes it will find is not: a seat handed a true expectation returns it, and the record cannot separate that from a verdict. One question sorts them: *does this let the seat look, or does it tell the seat what looking will turn up?* **The probe the composer already ran falls on the second side** — failure mode 2's channel moving once more. A held expectation has one destination and it is not a prompt: the un-tool, which ends the tool call and addresses the collaborator instead ([`references/AMBIENT.md`](references/AMBIENT.md) rule 21(a); the `spark-steering` skill, § *Ask first — the un-tool*; why, in full: `prompt-engineering` best practice 6). The run where pre-registration, clean contexts and an audit seat were all in place and none of them discharged this: [`references/substrate-and-cases.md`](references/substrate-and-cases.md).
 
@@ -131,7 +123,7 @@ changes: result | decided item | number | none | null
 rationale: <shortest deciding span, plus one sentence of why>
 ```
 
-A drawback is paid for in one of the two `evidence` forms and states what it `changes`. One that changes none is a nitpick: the seat records it as a note, not a drawback. Whether it changes one is shown, not assumed. [`scripts/verdict_filter.py`](scripts/verdict_filter.py) enforces this without a model (Step 7).
+A drawback that `changes` nothing is a note; the change is shown, not assumed (Step 7).
 
 At the session layer a short rationale citing the deciding span aids the human read. Where a record layer exists, **keep model prose out of it** and render explanations at read time over the typed fields ([`references/substrate-and-cases.md`](references/substrate-and-cases.md)).
 
@@ -145,7 +137,7 @@ J4 runs after, over the judges' prompts and verdict records **plus** the compose
 
 ### Step 7 — Compose and dispose
 
-Filter first, without a model: run [`scripts/verdict_filter.py`](scripts/verdict_filter.py) over each seat's verdicts, with `--pool` set to the seat's evidence. A drawback that is unpaid (no quote with an address, no command with its output), unfound (its quote is not in the pool) or immaterial (`changes` none or missing) becomes a note, with its reason kept beside it. Cheap doubt is then free to discard instead of expensive to answer. Then compose by the gates: registered judges only; a J4-role verdict in composition input refuses; a verdict from an excluded or inapplicable judge refuses (an inapplicable judge may only jurisdiction-abstain); zero surviving verdicts is a typed refusal — a selection failure, not an opinion. Then dispose per item:
+Filter first: [`scripts/verdict_filter.py`](scripts/verdict_filter.py) `--pool <evidence>` turns unpaid, unfound or immaterial drawbacks into notes. Then compose by the gates: registered judges only; a J4-role verdict in composition input refuses; a verdict from an excluded or inapplicable judge refuses (an inapplicable judge may only jurisdiction-abstain); zero surviving verdicts is a typed refusal — a selection failure, not an opinion. Then dispose per item:
 
 - **promote** / **promote-refined** / **promote-weakened** — with dependency notes and audit caveats carried, never dropped
 - **merit-refuse** — value-mode merit refuses on all-jurisdiction-abstain; the panel records the user's values as grounded declarations, never ratifies them; keystone values (load-bearing for other items' coherence) are surfaced to whoever gates

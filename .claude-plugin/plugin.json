@@ -1,7 +1,7 @@
 {
   "name": "lexideck-dovetail",
   "displayName": "Lexideck Dovetail",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Dovetail's eight skills plus project-dev and project-docs, with hooks built in: the measured evidence-first instruction at session start, so judges and agents stop raising objections they cannot support, and project-dev's stage reminders. A fork of OpenCnid's Dovetail.",
   "author": {
     "name": "Lexideck Technologies (Matthew Murphy)",

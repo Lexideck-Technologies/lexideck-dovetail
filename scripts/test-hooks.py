@@ -20,7 +20,9 @@ BASH = shutil.which("bash")
 
 
 def run(args, event=None, env=None):
-    e = dict(os.environ, **(env or {}))
+    e = dict(os.environ)
+    e.pop("LEXIDECK_DOVETAIL_EVIDENCE_FIRST", None)  # a host may set the opt-out; tests set it themselves
+    e.update(env or {})
     r = subprocess.run([BASH, str(HOOKS / "run-hook.cmd"), *args], input=json.dumps(event or {}).encode(),
                        capture_output=True, env=e, timeout=30)
     return r.returncode, r.stdout.decode("utf-8")

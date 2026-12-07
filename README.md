@@ -111,10 +111,10 @@ Eight of these should be in the list, each with a `lexideck-dovetail:` in front 
 
 `prompt-engineering` · `hypershot-protocol` · `subagent-composition` ·
 `judge-composition` · `self-play` · `better-skill-creator` · `project-dev` ·
-`project-docs`
+`project-docs` · `upsum`
 
-`spark-steering` and `upsum` will be missing. That's correct, and the next
-section explains why.
+`spark-steering` will be missing. That's correct, and the next section explains
+why.
 
 Carrying the pack costs about 1,400 tokens a session — that's the eight
 one-line descriptions, which is all Claude holds until a skill actually fires.
@@ -129,9 +129,10 @@ Run `/skills`, or type `$`, from the Dovetail checkout. You should see all ten
 skills. Codex uses the source folders through `.agents/skills/`, so each skill's
 name and instructions are the same files Claude Code receives.
 
-`$spark-steering` and `$upsum` remain explicit-only. They are visible in Codex's
-skill picker, but their Codex policies prevent automatic matching; type the
-`$` name when you want either workflow.
+`$spark-steering` remains explicit-only. It is visible in Codex's skill picker,
+but its Codex policy prevents automatic matching; type `$spark-steering` when
+you want it. `upsum` may be started by the agent when you ask or a workflow
+calls for it.
 
 ## Using them
 
@@ -145,13 +146,13 @@ Claude Code or Codex, say what you're doing and the matching skill loads itself.
 | "is this claim actually true?" | `judge-composition` |
 | "does this design hold up, really?" | `self-play` |
 | "turn this into a skill I can reuse" | `better-skill-creator` |
+| "close this session" / "hand this off" | `upsum` |
 
-**Two need explicit invocation** because they would be noisy if they ran on
-every matching request:
+**One needs explicit invocation** because it would be noisy if it ran on every
+matching request:
 
 | Workflow | Claude Code | Codex |
 |---|---|---|
-| Close a session with its durable state | `/upsum` (often `/lexideck-dovetail:upsum`) | `$upsum` |
 | Diagnose the missing SPARK axis before installing a fix | `/spark-steering` (often `/lexideck-dovetail:spark-steering`) | `$spark-steering` |
 
 Claude Code hides these two from its automatic skill list; typing the command
@@ -174,7 +175,7 @@ So you decide when. (Claude Code behavior confirmed on CLI 2.1.214.)
 | [judge-composition](skills/judge-composition/SKILL.md) | Setting up impartial judges to check a claim, including your own. |
 | [self-play](skills/self-play/SKILL.md) | Testing an idea fairly when your own opinion of it can't be trusted. |
 | [better-skill-creator](skills/better-skill-creator/SKILL.md) | Building a skill, then finding out whether it actually helped. |
-| [upsum](skills/upsum/SKILL.md) | Closing a session on purpose. **Invoke explicitly:** `/upsum` in Claude Code or `$upsum` in Codex. |
+| [upsum](skills/upsum/SKILL.md) | Keeping a record a later reader can pick up: a log that never forgets and a summary that fades on purpose. Runs when you ask or a workflow calls for it. |
 | [project-dev](skills/project-dev/SKILL.md) | Building a project in four judged stages, so the build cannot quietly drift from what was decided. |
 | [project-docs](skills/project-docs/SKILL.md) | Keeping each project document to one job, so plans, results and handoffs stay apart. |
 | [spark-steering](skills/spark-steering/SKILL.md) | Finding what's really missing before you install a fix. **Invoke explicitly:** `/spark-steering` in Claude Code or `$spark-steering` in Codex. |
@@ -245,7 +246,7 @@ bash scripts/test-codex-skills.sh
 ```
 
 It verifies that all ten `.agents/skills` entries resolve to the shared source
-folders, that `$spark-steering` and `$upsum` stay explicit-only, and that the
+folders, that `$spark-steering` stays explicit-only, and that the
 Codex installer makes a disposable copy. It does not invoke a Codex model, so a
 passing result establishes discovery and installation shape—not model behavior.
 
@@ -277,8 +278,9 @@ Things worth knowing before you rely on this:
   down into something you can install.
 - **`spark-steering` points at material kept elsewhere.** Its `references/`
   cite a 373-item corpus that isn't in this repo, so those links won't open.
-- **`upsum`'s design hasn't been measured either.** Its own notes say so. Nobody
-  has run it long enough to know whether it keeps a growing record honest.
+- **`upsum`'s design hasn't been measured either.** Its additions follow the
+  evidence in `docs/upsum/evidence.md`, but nobody has run it long enough to know
+  whether it keeps a growing record honest.
 
 **If the install fails on Windows** with `fetch-pack: invalid index-pack
 output`, that's a path length limit, not a network problem. Run this once and

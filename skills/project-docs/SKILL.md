@@ -41,7 +41,7 @@ The two skills split one job. `project-dev` decides when a stage is done and how
 - When implementation changes, update `SPEC.md` to match the actual contract.
 - Update `README.md` only from ✅ milestones and code. Keep each sentence understandable without project-internal vocabulary.
 - Keep `AGENTS.md` short enough that a fresh read points quickly to the right document. Add links to existing documents rather than copying their full content.
-- At the end of project work, update the `Latest handoff` section at the bottom of `DIRECTION.md`. Preserve the current destination and unresolved decisions above it; replace only the prior handoff so the next session can resume quickly.
+- At the end of project work, update the `Latest handoff` section at the bottom of `DIRECTION.md`. Preserve the current destination and unresolved decisions above it; replace only the prior handoff so the next session can resume quickly. When `upsum` closes the session, it writes this handoff and keeps the session's entry in its append-only record (`.upsum/RECORD.md`, linked from `AGENTS.md`). That record is a log, not a competing handoff.
 - Check links and headings affected by edits. Do not rewrite unrelated history or erase evidence; move useful detail to its proper document when it no longer belongs in the current map.
 
 ## Report
