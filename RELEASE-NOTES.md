@@ -1,5 +1,16 @@
 # Lexideck Dovetail Release Notes
 
+## v0.5.3 (2026-12-07)
+
+**judge-composition: a fourth judge for proportion, and a direct rewrite.**
+
+- **J4 Proportion.** A verdict seat in every panel. It checks whether the work engages or argues to invisible critics: objections with no substance behind them, or aimed at a position the author never took. In a document, that includes the work apologizing for itself. "We don't apologize for work we publish."
+- **J5 Audit.** The audit seat is now J5. It adds an `empty_objection` class, so the panel's own objections get the same check.
+- **Every seat carries the evidence-first standard.** An objection names the bytes or the computation it rests on; an uncheckable doubt is an abstention.
+- **Anchors and gate.** Anchors take the shape of the items a seat judges: five drawback, three clean, two abstain-expected. A seat passes at 8 of 10 verdicts, 4 of 5 drawbacks and 1 of 2 abstentions.
+- **`published text`** is a material `changes` value, in the schema and in `verdict_filter.py`.
+- **Direct.** The skill is rewritten in plain rules, with every rule, link and citation kept.
+
 ## v0.5.2 (2026-12-07)
 
 **A new README, and every count says ten.**
