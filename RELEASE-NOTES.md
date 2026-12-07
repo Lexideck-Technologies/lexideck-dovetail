@@ -1,5 +1,11 @@
 # Lexideck Dovetail Release Notes
 
+## v0.5.5 (2026-12-07)
+
+**spark-steering: no local path.**
+
+- `references/steer-3-costs.md` named the folder its source map was kept in on its author's machine. It now names the file only, and `CREDITS.md` no longer repeats the path.
+
 ## v0.5.4 (2026-12-07)
 
 **spark-steering names its paper.**

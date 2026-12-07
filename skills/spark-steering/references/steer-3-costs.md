@@ -1,6 +1,6 @@
 # Steer 3 — What capabilities charge after they're installed
 
-Source: `D:\PCF\spark-map-corpus\ALL-PRIMITIVES.json` (373 primitives, 7 wave files, CLI 2.1.215). Every claim below traces to a primitive heading in that corpus; heading names are exact and greppable.
+Source: `ALL-PRIMITIVES.json` (373 primitives, 7 wave files, CLI 2.1.215). Every claim below traces to a primitive heading in that corpus; heading names are exact and greppable.
 
 Framing debt this file pays down: installation is a one-time line item and gets scrutinized like one. The recurring charge — paid on every subsequent turn whether or not the capability does anything that turn — is the one nobody budgets for. Twelve classes below; none is free, none scales to zero.
 

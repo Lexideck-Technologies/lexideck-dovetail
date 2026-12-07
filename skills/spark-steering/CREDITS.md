@@ -14,8 +14,9 @@ David Pearl, Matthew Murphy and James Intriligator, [Polymorphic Combinatorial F
 
 ## The reference data
 
-`references/steer-1-levers.md` and `references/steer-3-costs.md` are built from a map of one Claude Code build (CLI 2.1.215): 373 primitives in 7 wave files. The `D:\PCF\spark-map-corpus\` path in `steer-3-costs.md` is where that map was kept when the notes were written. Every claim in the notes cites a primitive by its exact heading.
+`references/steer-1-levers.md` and `references/steer-3-costs.md` are built from a map of one Claude Code build (CLI 2.1.215): 373 primitives in 7 wave files. Every claim in the notes cites a primitive by its exact heading.
 
 ## Changes in Lexideck Dovetail
 
 - 7 December 2026: this file, and a pointer to it at the end of `SKILL.md`. Requested by Matthew Murphy, written with Claude (Opus 5.5).
+- 7 December 2026: `references/steer-3-costs.md` names its source file without the local folder it was kept in.
