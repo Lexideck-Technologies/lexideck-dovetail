@@ -758,9 +758,29 @@ if [ "$HEAD_MODE" -eq 1 ]; then
     # actions/checkout's default all produce the second, and from inside the
     # repository the two are identical. Passing quietly on that evidence is the
     # original bug restored by environment alone, so say what could not be read.
-    note SKIP "no $MANIFEST_NAME tags here — cannot tell an unreleased version from an unfetched tag"
-    if [ "$STRICT" -eq 1 ]; then
+    #
+    # The remote can settle it. `git ls-remote --exit-code` exits 2 when origin
+    # answers and holds no matching tag, and 0 when it holds one; any other exit
+    # means origin could not be asked, and the SKIP stands. A pack's first
+    # release is the case this reaches: before it, no tag exists anywhere.
+    remote_rc=0
+    remote_tags="$(git ls-remote --exit-code --tags origin "refs/tags/${MANIFEST_NAME}--v*" 2>/dev/null)" || remote_rc=$?
+    if [ "$remote_rc" -eq 2 ]; then
+      note ok "$VERSION is not released yet: origin holds no $MANIFEST_NAME tags, so this is the first release"
+    elif [ "$remote_rc" -eq 0 ] && ! printf '%s
+' "$remote_tags" | grep -qF "refs/tags/$TAG"; then
+      note SKIP "origin holds $MANIFEST_NAME tags this clone has not fetched (git fetch --tags origin)"
+      if [ "$STRICT" -eq 1 ]; then
+        fail=1
+      fi
+    elif [ "$remote_rc" -eq 0 ]; then
+      note FAIL "$VERSION is already released on origin; bump the version"
       fail=1
+    else
+      note SKIP "no $MANIFEST_NAME tags here — cannot tell an unreleased version from an unfetched tag"
+      if [ "$STRICT" -eq 1 ]; then
+        fail=1
+      fi
     fi
   fi
 fi

@@ -247,7 +247,9 @@ commit whose fixes landed later.
 **Two modes.** With no tag named, or with `--head`, it grades `git rev-parse
 HEAD` and requires HEAD to be `main`'s tip. It also fails if the version HEAD
 would ship is already tagged, because a version ships once and the repair is a
-bump. Name a tag and it grades that tag's commit and requires only that the
+bump. When the clone holds no release tags at all, it asks origin with
+`git ls-remote`: none there means this is the first release, and a tag there
+that the clone has not fetched is a SKIP, fatal under `--strict`. Name a tag and it grades that tag's commit and requires only that the
 commit is on `main`; it exits 2 when this clone has no ref for the tag, rather
 than grading HEAD under the tag's name.
 
