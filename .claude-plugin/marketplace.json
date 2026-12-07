@@ -14,7 +14,7 @@
       "source": "./",
       "version": "0.5.6",
       "strict": true,
-      "description": "Ten skills for authoring prompts, composing sub-agents and judge panels, building projects in judged stages, and verifying what comes back, with evidence-first and project-dev hooks built in."
+      "description": "Ten skills for authoring prompts, composing sub-agents and judge panels, building projects in judged stages, and verifying what comes back, with evidence-first, project-dev and subagent-composition hooks built in."
     }
   ]
 }
