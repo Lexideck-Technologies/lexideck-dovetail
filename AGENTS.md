@@ -537,7 +537,7 @@ worse than a tag nobody announced.
 **None of that stops a tag pushed by hand, and nothing committed here can.**
 That is a GitHub tag ruleset, configured in settings.
 `.github/rulesets/dovetail-release-tags.json` carries it as a reviewable file —
-target `tag`, enforcement `active`, `refs/tags/dovetail--v*`, and the `creation`,
+target `tag`, enforcement `active`, `refs/tags/lexideck-dovetail--v*`, and the `creation`,
 `update`, `deletion` and `non_fast_forward` rules — but GitHub imports that file
 rather than reading it, so the two stay in step only while somebody re-imports
 after a change. It ships with an empty bypass list, which fails closed: until the
@@ -594,10 +594,10 @@ dispatch launched from a tag ref reports `ref_type: tag` too, so `ref_type`
 cannot tell a dispatch from a push.
 
 **The tag name is input, and the gate treats it as such.** A tag has to read
-`dovetail--v<major>.<minor>.<patch>`, optionally `-<prerelease>`; anything else
+`lexideck-dovetail--v<major>.<minor>.<patch>`, optionally `-<prerelease>`; anything else
 exits 2 before a manifest is opened. That is narrower than `git` — `git` will
-happily create `dovetail--v9.9.9$(id)`, which matches the workflow's
-`dovetail--v*` trigger — and the narrowness is the point. `release.yml` hands
+happily create `lexideck-dovetail--v9.9.9$(id)`, which matches the workflow's
+`lexideck-dovetail--v*` trigger — and the narrowness is the point. `release.yml` hands
 the tag to the script through `env: RELEASE_TAG` and expands it quoted, because
 `${{ }}` inside a `run:` body substitutes into the shell source before bash
 parses it, and a tag name is chosen by whoever pushes the tag.

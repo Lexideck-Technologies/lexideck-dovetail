@@ -3,7 +3,7 @@
 # `release.yml` runs on `push: tags`. That is the right trigger for what it does
 # and the wrong one for prevention, and no amount of work inside it changes
 # which: by the time a tag-triggered run starts, the ref is on the remote.
-# Anything resolving `dovetail--v*` -- a plugin dependency range, a marketplace
+# Anything resolving `lexideck-dovetail--v*` -- a plugin dependency range, a marketplace
 # source pinned with `#ref` -- can fetch it already. The run can report. It
 # cannot recall.
 #
@@ -15,7 +15,7 @@
 # it, not a step beside it, because a step can be reordered.
 #
 # This does not by itself stop a tag being pushed by hand, and nothing in a
-# repository can. That is a GitHub tag ruleset restricting `dovetail--v*`
+# repository can. That is a GitHub tag ruleset restricting `lexideck-dovetail--v*`
 # creation to this workflow's identity, and it is configured in settings rather
 # than committed. `.github/rulesets/dovetail-release-tags.json` is that ruleset
 # as a file -- reviewable here, imported there, read by GitHub from neither.

@@ -5,8 +5,8 @@
 #
 # The release gate takes exactly one input from outside the repository: the name
 # of the tag that triggered it. Whoever pushes the tag chooses those bytes, and
-# `git` accepts far more in a ref than the convention does -- `dovetail--v9.9.9$(id)`
-# is a legal tag name and matches release.yml's `dovetail--v*` trigger.
+# `git` accepts far more in a ref than the convention does -- `lexideck-dovetail--v9.9.9$(id)`
+# is a legal tag name and matches release.yml's `lexideck-dovetail--v*` trigger.
 #
 # That workflow used to write `${{ github.ref_name }}` into a `run:` line.
 # GitHub substitutes `${{ }}` into the shell source before bash parses it, so
@@ -229,12 +229,12 @@ fi
 # Command substitution, backticks, a statement separator, and a chained &&:
 # four ways the same tag name becomes a second command.
 HOSTILE=(
-  'dovetail--v9.9.9$(touch CANARY)'
-  'dovetail--v9.9.9`touch CANARY`'
-  'dovetail--v0.4.1;touch CANARY'
-  'dovetail--v0.4.1 && touch CANARY'
+  'lexideck-dovetail--v9.9.9$(touch CANARY)'
+  'lexideck-dovetail--v9.9.9`touch CANARY`'
+  'lexideck-dovetail--v0.4.1;touch CANARY'
+  'lexideck-dovetail--v0.4.1 && touch CANARY'
   '$(touch CANARY)'
-  'dovetail--v0.4.1$(touch CANARY)'
+  'lexideck-dovetail--v0.4.1$(touch CANARY)'
 )
 
 for payload in "${HOSTILE[@]}"; do
@@ -261,7 +261,7 @@ done
 # is of the convention rather than of a metacharacter denylist.
 echo
 echo "behaviour — tags that are simply not release tags"
-for tag in 'dovetail--vfoo' 'v0.4.1' 'dovetail--v0.4' 'dovetail--v01.0.0' 'dovetail-v0.4.1'; do
+for tag in 'lexideck-dovetail--vfoo' 'v0.4.1' 'lexideck-dovetail--v0.4' 'lexideck-dovetail--v01.0.0' 'dovetail-v0.4.1'; do
   bash scripts/check-release.sh --strict "$tag" >/dev/null 2>&1 && rc=0 || rc=$?
   if [ "$rc" -eq 2 ]; then
     note ok "$tag"
@@ -290,11 +290,11 @@ chmod +x "$TMP/bin/gh"
 # resolve — and that neither is a rejection of the shape.
 #
 # That split is what removing the tag-mode fallback forces here. This used to
-# grep for `release dovetail--v0.4.1 at ...` and call it "reaches the checks",
+# grep for `release lexideck-dovetail--v0.4.1 at ...` and call it "reaches the checks",
 # which held on CI only because the fallback printed that banner over HEAD: the
 # assertion passed by way of the bug it now guards against. What resolving a tag
 # does belongs to the fixture below, which owns its own `refs/tags/`.
-for tag in dovetail--v0.4.1 dovetail--v1.0.0-rc.1; do
+for tag in lexideck-dovetail--v0.4.1 lexideck-dovetail--v1.0.0-rc.1; do
   out="$(PATH="$TMP/bin:$PATH" bash scripts/check-release.sh "$tag" 2>&1)" && rc=0 || rc=$?
   if printf '%s\n' "$out" | grep -qF "release $tag at "; then
     note ok "$tag — resolves here, and reaches the checks"
@@ -313,20 +313,20 @@ done
 # those apart, which is the cost of the change this asserts. And above all it
 # must not print a banner: `release <tag> at <commit>` over a tag that resolves
 # to nothing is the `--no-tags` reproduction, verbatim.
-out="$(PATH="$TMP/bin:$PATH" bash scripts/check-release.sh dovetail--v9.9.9 2>&1)" && rc=0 || rc=$?
+out="$(PATH="$TMP/bin:$PATH" bash scripts/check-release.sh lexideck-dovetail--v9.9.9 2>&1)" && rc=0 || rc=$?
 if [ "$rc" -ne 2 ]; then
-  note FAIL "dovetail--v9.9.9 — exit $rc, expected 2 (nothing to resolve)"
+  note FAIL "lexideck-dovetail--v9.9.9 — exit $rc, expected 2 (nothing to resolve)"
   fail=1
-elif printf '%s\n' "$out" | grep -q '^not a dovetail release tag'; then
-  note FAIL "dovetail--v9.9.9 — refused as malformed; it is well-formed and absent"
+elif printf '%s\n' "$out" | grep -q '^not a lexideck-dovetail release tag'; then
+  note FAIL "lexideck-dovetail--v9.9.9 — refused as malformed; it is well-formed and absent"
   fail=1
-elif printf '%s\n' "$out" | grep -q '^release dovetail--v9.9.9 at '; then
-  note FAIL "dovetail--v9.9.9 — graded a commit under the name of a tag it could not resolve"
+elif printf '%s\n' "$out" | grep -q '^release lexideck-dovetail--v9.9.9 at '; then
+  note FAIL "lexideck-dovetail--v9.9.9 — graded a commit under the name of a tag it could not resolve"
   fail=1
-elif printf '%s\n' "$out" | grep -qF 'cannot resolve dovetail--v9.9.9'; then
-  note ok "dovetail--v9.9.9 — well-formed, unresolvable, refused without grading HEAD"
+elif printf '%s\n' "$out" | grep -qF 'cannot resolve lexideck-dovetail--v9.9.9'; then
+  note ok "lexideck-dovetail--v9.9.9 — well-formed, unresolvable, refused without grading HEAD"
 else
-  note FAIL "dovetail--v9.9.9 — exit 2 without saying the tag could not be resolved"
+  note FAIL "lexideck-dovetail--v9.9.9 — exit 2 without saying the tag could not be resolved"
   fail=1
 fi
 
@@ -609,7 +609,7 @@ fi
 # Measured before the fix, in this fixture's shape: the tree bumped to 9.9.9 and
 # left uncommitted, a tag of that name pointed at a commit whose own manifests
 # say 0.4.1 and whose RELEASE-NOTES.md has no 9.9.9 entry. The gate printed
-# `release dovetail--v9.9.9 at <that commit>`, five `ok`s, exit 0 -- the
+# `release lexideck-dovetail--v9.9.9 at <that commit>`, five `ok`s, exit 0 -- the
 # manifests agreeing with themselves on disk, the tag matching the disk, the
 # notes entry found on disk, while ancestry and CI were asked about the commit.
 # A tag that says 9.9.9 and installs 0.4.1, waved through by the check whose own
@@ -732,7 +732,7 @@ fi
 #
 # Read from the tree, check 2 turns that into a false negative about a release
 # that is fine. Measured on this repository before e9928fc, with the manifests
-# bumped to 0.4.2: `bash scripts/check-release.sh dovetail--v0.4.1` reported
+# bumped to 0.4.2: `bash scripts/check-release.sh lexideck-dovetail--v0.4.1` reported
 # `tag says 0.4.1, manifests say 0.4.2` and exited 1 — about `313b9e4`, whose
 # own manifests say 0.4.1 and always did. Same family as the two sections above,
 # a verdict about one commit printed under another commit's name, inverted: the
@@ -804,9 +804,9 @@ fi
 # tag was matched against the pack the reader happens to have open rather than
 # against the pack the tagged commit ships.
 #
-# Measured before the fix, in this fixture's shape: `dovetail--v8.8.8` pointing
+# Measured before the fix, in this fixture's shape: `lexideck-dovetail--v8.8.8` pointing
 # at a commit whose `plugin.json` says `name: otherpack` printed
-# `release dovetail--v8.8.8 at <that commit>` and four `ok`s, exit 0. Checks 1,
+# `release lexideck-dovetail--v8.8.8 at <that commit>` and four `ok`s, exit 0. Checks 1,
 # 3 and 4 have no opinion about which pack they are reading — a version agrees
 # with itself, a notes entry is keyed on the version, ancestry is a commit
 # question — so check 2 was the only one that could have caught it, and it was

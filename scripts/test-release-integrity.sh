@@ -160,7 +160,7 @@ no_verdict_case() {   # no_verdict_case <label> <want-substring> [args...]
 
 no_verdict_case "no tag named"            "no tag given"
 no_verdict_case "unknown flag"            "usage:"                     --bogus plain
-no_verdict_case "tag with no ref here"    "cannot resolve"             dovetail--v0.0.0-absent
+no_verdict_case "tag with no ref here"    "cannot resolve"             lexideck-dovetail--v0.0.0-absent
 no_verdict_case "--artifacts with no dir" "nothing was read"           --artifacts "$TMP/not-a-directory" plain
 no_verdict_case "--artifacts with no value" "--artifacts needs a directory" plain --artifacts
 
