@@ -215,9 +215,13 @@ Nothing needs to be published elsewhere first, and nothing needs a pin.
 
 ## Releasing
 
-**State today:** this fork has published no release tag and no GitHub release,
-and `release.yml` and `release-publish.yml` have never run. Every install
-follows `main`. The rules below govern the first tag and every one after it.
+**State today:** the first release, `lexideck-dovetail--v0.5.6`, was published
+on 7 December 2026. An admin ran `scripts/publish-release.sh --publish` from a
+local checkout of `main`; the gate passed, and the tag is annotated and unsigned.
+`release.yml` ran on the tag and passed. `release-publish.yml` has not run: no
+publishing App and no `release` environment exist, so an admin cuts each release
+the same way. Installs follow `main` either way; a tag names a version people can
+cite and verify. The rules below govern every tag.
 
 `.version-bump.json` names every place the version is written, and
 `scripts/bump-version.sh` moves them together; `--check` exits non-zero when they

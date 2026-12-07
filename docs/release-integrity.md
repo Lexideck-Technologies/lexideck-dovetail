@@ -31,18 +31,18 @@ has reported that it did not look. `scripts/verify-release.sh` ends such a run a
 
 ## What is established today
 
-**This fork has published no release tag yet.** There are no
-`lexideck-dovetail--v*` tags and no GitHub releases, and the release workflows
-have never run. Installs follow `main`. The procedures below apply once a tag
-exists.
+**This fork's first release tag is `lexideck-dovetail--v0.5.6`**, published on
+7 December 2026 by an admin running `scripts/publish-release.sh --publish`
+locally. `release.yml` ran on the tag and passed; `release-publish.yml` has not
+run. Installs follow `main` either way.
 
 State of this repository, checked 7 December 2026:
 
 | property | state |
 |---|---|
-| release tags published | none |
-| a checksum manifest ships with a release | no release exists |
-| an SBOM or provenance attestation ships | no release exists |
+| release tags published | `lexideck-dovetail--v0.5.6`: an annotated tag object with no signature block (`verify-release.sh` check 2 fails, as expected) |
+| a checksum manifest ships with a release | no; the release carries no assets |
+| an SBOM or provenance attestation ships | no |
 | the tag ruleset exists as a reviewable file | yes, `.github/rulesets/dovetail-release-tags.json` |
 | that ruleset is imported and active on GitHub | yes, ruleset id 28907179; repository admins can bypass it (§ 3) |
 
@@ -51,7 +51,7 @@ Upstream history, for reference: on 2026-08-06 upstream
 published tags `dovetail--v0.2.0` … `dovetail--v0.4.1` on git-bash 5.2.37,
 git 2.47.1.windows.1, Windows 10. All five were annotated tag objects, none
 carried a signature block, and none of the releases carried assets. This fork
-uses the same publish route, so its tags will be annotated and unsigned too.
+uses the same publish route, so its tags are annotated and unsigned too.
 
 Unsigned tags are a property of the publish route rather than an oversight
 to be patched in the tag: `scripts/publish-release.sh` creates the tag with
