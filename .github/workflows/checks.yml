@@ -243,6 +243,15 @@ jobs:
         shell: bash
         run: bash scripts/test-release-integrity.sh
 
+      # The hooks are the only code the plugin runs on every user's machine.
+      # This pipes a JSON event into each one the way Claude Code does and
+      # checks what comes back. `shell: bash` puts Git Bash ahead of any other
+      # bash on the Windows runner's PATH, which is the bash the tests look up;
+      # Python comes from setup-python above.
+      - name: Hook tests
+        shell: bash
+        run: python scripts/test-hooks.py
+
       # `-s tests -t .` rather than a bare `discover`: `tests/` is a package and
       # its modules import siblings as `tests.<name>`, so the top level has to
       # stay the skill root or those imports do not resolve.

@@ -31,10 +31,15 @@ survive for the check to work.
 answer.** It is the artifact the claim was pinned to and the only one guaranteed
 to still exist.
 
-The originating repository is credited throughout as provenance. It is not an
-authority over these copies — it cannot adjudicate a divergence it will not be
-present for. The bytes were verified equal at the recorded commit, so what was
-canonical there is what is canonical here; the authority moved, the bytes did not.
+The originating repository is **cnidrs/trellis**
+(https://github.com/cnidrs/trellis), at commit
+`07bd7441e832aaa582a6d93e374c2e2334729830` (30 July 2026). It is licensed under
+the MIT License, Copyright (c) 2026 OpenCnid, so the four mirrors are MIT, not
+CC BY 4.0; [`../LICENSE.md`](../LICENSE.md) carries the full notice. That
+repository is the provenance of these copies, not an authority over them: it
+cannot adjudicate a divergence it will not be present for. The bytes were
+verified equal at the recorded commit, so what was canonical there is what is
+canonical here; the authority moved, the bytes did not.
 
 **A mirror is never edited, and nothing is appended inside one.** Byte-identity
 is the only property that justifies copying a record rather than restating it,
@@ -43,15 +48,19 @@ Provenance lives on this page instead.
 
 ## Mirrors
 
-Extracted at commit `07bd744` and **verified by git blob SHA against the source**,
-compared rather than assumed. Sizes are the LF-normalised bytes as committed here.
+Extracted from cnidrs/trellis at commit `07bd744`
+(`07bd7441e832aaa582a6d93e374c2e2334729830`) and **verified by git blob SHA
+against the source**, compared rather than assumed. On 7 December 2026 each
+recorded SHA was checked again against `git hash-object` here and against the
+blob GitHub reports for the origin path at that commit; all four match. Sizes
+are the LF-normalised bytes as committed here.
 
 | File | Origin path | Bytes | Blob SHA (verified) |
 |---|---|---|---|
 | `DOUBTS_WORKSPACE.md` | `docs/architecture/DOUBTS_WORKSPACE.md` | 37,176 | `083aa8d5f3d383a34205e8f4c83cb2c1c97fd2b7` |
 | `earth_figure_factbase.md` | `fixtures/doubts_workspace/earth_figure_factbase.md` | 36,651 | `854b3bedd12cf6405f53aba97b50f1362e6df780` |
 | `PRIMITIVE_ENCODING_AUDIT.md` | `docs/product/epistemic-support/PRIMITIVE_ENCODING_AUDIT.md` | 16,903 | `710f73212edc85a6e210f21daeba151032c732fb` |
-| `COMPLEXITY_CONVOCATION_VALIDATION.md` | `.claude/skills/complexity-convocation/VALIDATION.md` | 4,292 | `0c2b97f99536788c967802e8d136c165ff3a5054` |
+| `COMPLEXITY_CONVOCATION_VALIDATION.md` | `.claude/skills/complexity-convocation/VALIDATION.md` | 4,292 | `0c2c97f99536788c967802e8d136c165ff3a5054` |
 
 **Use the blob SHA, not a file digest.** A git blob SHA is computed over the
 normalised content, so it is the same on a CRLF checkout and an LF one. A plain

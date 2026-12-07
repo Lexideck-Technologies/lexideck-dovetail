@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="RELEASE-NOTES.md"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLexideck-Technologies%2Flexideck-dovetail%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&style=flat-square&labelColor=003060&color=086E8A" alt="Version"></a>
-  <a href="#credits-and-licences"><img src="https://img.shields.io/badge/license-CC%20BY%204.0%20%2B%20per--skill-086E8A?style=flat-square&labelColor=003060" alt="License: CC BY 4.0, skills licensed per folder"></a>
+  <a href="#credits-and-licences"><img src="https://img.shields.io/badge/license-CC%20BY%204.0%20%7C%20Apache--2.0%20%7C%20MIT-086E8A?style=flat-square&labelColor=003060" alt="License: CC BY 4.0, Apache-2.0 and MIT, set per folder"></a>
   <a href=".claude-plugin/plugin.json"><img src="https://img.shields.io/badge/Claude%20Code-plugin-086E8A?style=flat-square&labelColor=003060" alt="Claude Code plugin"></a>
   <a href="#other-ways-to-install"><img src="https://img.shields.io/badge/works%20in-Codex-086E8A?style=flat-square&labelColor=003060" alt="Works in Codex"></a>
 </p>
@@ -28,7 +28,7 @@
   <img src="assets/readme/divider.svg" width="720" alt="">
 </p>
 
-Lexideck Dovetail is a set of ten skills for an AI coding agent. They help it write clear instructions, delegate to helper agents, have independent judges test a claim, run a project in stages that each end with a review, and leave a record the next session can use. On Claude Code it also adds hooks: one asks the agent to check an objection against evidence before raising it, and two optional ones help run a project in stages.
+Lexideck Dovetail is a set of ten skills for an AI coding agent. They help it write clear instructions, delegate to helper agents, have independent judges test a claim, run a project in stages that each end with a review, and leave a record the next session can use. On Claude Code it also adds hooks: one asks the agent to check an objection against evidence before raising it, two optional ones help run a project in stages, and one loads the prompt-writing skills when you type the subagent-composition command.
 
 ## What this is
 
@@ -40,13 +40,13 @@ Three words appear all through this page:
 
 Using Codex? It reads the same skill files; see [Other ways to install](#other-ways-to-install).
 
-Dovetail is a fork of [OpenCnid Labs' Dovetail](https://github.com/OpenCnid/dovetail). This fork adds two skills for running projects (project-dev and project-docs), the hooks, and two judge-composition scripts. Sources are in [docs/provenance.md](docs/provenance.md).
+Dovetail is a fork of [OpenCnid Labs' Dovetail](https://github.com/cnidrs/dovetail). This fork adds two skills for running projects (project-dev and project-docs), the hooks, and two judge-composition scripts. Sources are in [docs/provenance.md](docs/provenance.md).
 
 ## At a glance
 
-- **Installs:** 10 skills and 3 hooks through the Claude Code plugin. The Codex and copy routes install skills only.
-- **Every session:** one short text at startup, after `/clear` and after compaction. The other two hooks stay silent unless a project has a `project-dev.json`. See [What the hooks do](#what-the-hooks-do-claude-code-plugin-only).
-- **Always-on cost:** about 2,240 tokens per session, by Claude Code's own estimate. Step 3 below shows your figure.
+- **Installs:** 10 skills and 4 hooks through the Claude Code plugin. The Codex and copy routes install skills only.
+- **Every session:** one short text at startup, after `/clear` and after compaction. The two project-dev hooks stay silent unless a project has a `project-dev.json`, and the subagent-composition hook acts only when you type that skill's command. See [What the hooks do](#what-the-hooks-do-claude-code-plugin-only).
+- **Always-on cost:** 4,572 tokens per session: 3,848 for the skill listing and 724 for the session-start text. The session-start text is added again after `/clear` and after compaction. Measured on Claude Code 2.1.337 with Opus 5.5 by comparing sessions with the plugin on and off. Claude Code's own estimate in Step 3 is lower, about 2,252, because it estimates the listing and does not count the session-start text.
 - **Off switches:** one environment variable turns off the session text; `claude plugin disable` turns off everything. See [Update, turn off, remove](#update-turn-off-remove).
 - **Updates:** a new install gets the tip of `main`. An existing install updates only when the version number goes up. See [Update, turn off, remove](#update-turn-off-remove).
 
@@ -74,7 +74,7 @@ claude plugin marketplace add https://github.com/Lexideck-Technologies/lexideck-
 claude plugin install lexideck-dovetail@lexideck --scope user
 ```
 
-**Step 3.** Check it. This should list 10 skills, 3 hooks and the always-on cost:
+**Step 3.** Check it. This should list 10 skills, 4 hooks and Claude Code's always-on estimate. That estimate leaves out the session-start text; the measured cost is under [At a glance](#at-a-glance).
 
 ```bash
 claude plugin details lexideck-dovetail@lexideck
@@ -132,7 +132,7 @@ judge-composition ships two optional scripts in `skills/judge-composition/script
 
 ## What the hooks do (Claude Code plugin only)
 
-None of the three hooks blocks a command or sets a permission. All fail open, which means a failing hook lets work continue. Each times out after 10 seconds.
+None of the four hooks blocks a command or sets a permission. All fail open, which means a failing hook lets work continue. The session-start and project-dev hooks time out after 10 seconds, the subagent-composition hook after 5.
 
 **Session start.** This also runs after `/clear` and after compaction. It adds [hooks/evidence-first.md](hooks/evidence-first.md) word for word, about 2,400 characters. It asks the agent to:
 
@@ -153,9 +153,12 @@ A practice study tested this on one model (Claude Opus 5.5), with its prediction
 
 Each fires at most once per session per state. See [Going further](#going-further-project-dev-stage-reminders).
 
+**Typing the subagent-composition command.** When you type `/lexideck-dovetail:subagent-composition`, this hook adds one instruction: load prompt-engineering and hypershot-protocol before drafting any sub-agent prompt in this session. When the agent starts the skill on its own, no hook fires, and the skill's own text carries the same instruction.
+
 **What runs on your machine:**
 
-- Every hook goes through `hooks/run-hook.cmd`, one file that runs as a Windows batch file or a bash script. With no bash, it exits silently and the skills still work.
+- The session-start and project-dev hooks go through `hooks/run-hook.cmd`, one file that runs as a Windows batch file or a bash script. With no bash, it exits silently and the skills still work.
+- The subagent-composition hook is a single `echo` command that Claude Code runs in bash.
 - The project-dev reminders run Python. They write small marker files, and a snapshot copy of MILESTONES.md, in the system temp folder under `lexideck-dovetail-project-dev`.
 - Apart from those temp files, the hook scripts only read local files and print text. They make no network requests.
 
@@ -163,14 +166,14 @@ Each fires at most once per session per state. See [Going further](#going-furthe
 
 | Route | Skills | Hooks | How you start a skill |
 | --- | --- | --- | --- |
-| Claude Code plugin | 10 | 3 | `/lexideck-dovetail:<skill>` |
+| Claude Code plugin | 10 | 4 | `/lexideck-dovetail:<skill>` |
 | Claude Code copy (`bash scripts/install.sh`) | 10 | none | No prefix (see below) |
 | Codex from a checkout | 10 | none | `$<skill>` |
 | Codex copy (`bash scripts/install-codex.sh`) | 10 | none | `$<skill>` |
 
 Every route reads the same `skills/<name>/` folders: the plugin directly, a Codex checkout through links in `.agents/skills/`, the scripts by copying. A copy is a snapshot; re-run the script with `--force` to refresh it.
 
-subagent-composition also carries a small `hooks/hooks.json` of its own. The plugin does not register it. The copy scripts copy it; whether a host then runs it depends on where the copy sits. One probe in Claude Code is recorded in [docs/subagent-composition/docs/FINDINGS.md](docs/subagent-composition/docs/FINDINGS.md), section 12.
+subagent-composition also carries a small `hooks/hooks.json` of its own, with the same instruction as the plugin's subagent-composition hook. The plugin registers that hook from its root `hooks/hooks.json` and ignores the skill's copy. The copy scripts copy the skill's file; whether a host then runs it depends on where the copy sits. Probes in Claude Code saw it fire from a user-level copy and not from a project-level one ([docs/subagent-composition/docs/FINDINGS.md](docs/subagent-composition/docs/FINDINGS.md), section 12).
 
 **Codex from a checkout.** Clone the repository and run `codex` in its root. On Windows without symlink support, the `.agents/skills/` entries arrive as small text files. Use the copy script instead.
 
@@ -297,11 +300,11 @@ More detail:
 ## What the tests check
 
 - `bash scripts/test-skills.sh`: every skill body reaches a session.
-- `python scripts/test-hooks.py`: 14 pipe tests of the hooks, run on Windows with Git Bash.
+- `python scripts/test-hooks.py`: 17 pipe tests of the hooks, run with bash on Windows and Linux.
 - `bash scripts/test-codex-skills.sh`: Codex discovery and install shape. Part of it checks the links in `.agents/skills/` that let Codex find the skills in a checkout. Those links need symlink support: on Windows with `core.symlinks=false`, the ten link checks fail and the run stops before its last two installer checks.
-- A plugin install on Windows: `claude plugin details` lists 10 skills and 3 hooks, and in a new session the skills load and the session-start and project-dev hooks fire.
+- A plugin install on Windows: `claude plugin details` lists the skills and hooks, and in a new session the skills load and the session-start and project-dev hooks fire. The subagent-composition hook was checked with `claude -p --plugin-dir` on Claude Code 2.1.337.
 
-Known limit: CI runs only the static half of `test-skills.sh`.
+CI runs `test-hooks.py`, `test-codex-skills.sh` (its installer half only on Windows) and the static half of `test-skills.sh` on Ubuntu and Windows. Known limit: the live half of `test-skills.sh`, which starts real sessions, runs only locally.
 
 ## For contributors
 
@@ -317,22 +320,25 @@ python scripts/test-hooks.py
 
 [hooks/evidence-first.md](hooks/evidence-first.md) is the exact text the study measured. If you change it, measure again.
 
-History is in [RELEASE-NOTES.md](RELEASE-NOTES.md). The release rules are in [AGENTS.md](AGENTS.md) under Releasing. How to verify a release is in [docs/release-integrity.md](docs/release-integrity.md).
+History is in [RELEASE-NOTES.md](RELEASE-NOTES.md). The release rules are in [AGENTS.md](AGENTS.md) under Releasing. No release tag has been published yet, so every install follows `main`. Once a tag is published, [docs/release-integrity.md](docs/release-integrity.md) says how to verify it.
 
 ## Credits and licences
 
-Repository prose, scripts and hooks are CC BY 4.0, (c) OpenCnid Labs, with Lexideck Dovetail additions (c) Matthew Murphy, Lexideck Technologies. See [LICENSE.md](LICENSE.md). Each skill carries its own licence in its folder. The root licence does not relicense them.
+Repository prose, scripts and hooks are CC BY 4.0, (c) OpenCnid Labs, with Lexideck Dovetail additions (c) Matthew Murphy, Lexideck Technologies. The exception is `hooks/run-hook.cmd`, which is MIT. See [LICENSE.md](LICENSE.md). Each skill carries its own licence in its folder. The root licence does not relicense them.
 
 | Component | Licence | Credit |
 | --- | --- | --- |
-| better-skill-creator | Apache-2.0, with NOTICE | Derived from Anthropic's skill-creator (anthropics/skills), substantially modified. |
+| better-skill-creator | Apache-2.0, with NOTICE | Derived from Anthropic's skill-creator (anthropics/skills). Modified by the better-skill-creator contributors, as its [NOTICE](skills/better-skill-creator/NOTICE) states; source [cnidrs/better-skill-creator](https://github.com/cnidrs/better-skill-creator). Low-vision viewer palette added in Lexideck Dovetail. |
 | prompt-engineering | CC BY 4.0 | OpenCnid Labs. Method from Matthew Murphy's curriculum "Talking to AIs Effectively". |
-| hypershot-protocol | CC BY 4.0 | OpenCnid Labs. Technique by Matthew Murphy. |
-| judge-composition | CC BY 4.0 | OpenCnid Labs (Cnid). Fork additions by Matthew Murphy with Claude. See [CREDITS.md](skills/judge-composition/CREDITS.md). |
-| self-play, spark-steering, subagent-composition | CC BY 4.0 | OpenCnid Labs. |
+| hypershot-protocol | CC BY 4.0 | Technique by Matthew Murphy, from his Lexideck Prompt Engineering Curriculum. Skill by OpenCnid Labs. See [CREDITS.md](skills/hypershot-protocol/CREDITS.md). |
+| judge-composition | CC BY 4.0; mirrored records MIT | OpenCnid Labs (Cnid). Fork additions by Matthew Murphy with Claude. The mirrored records under `references/` are MIT, from [cnidrs/trellis](https://github.com/cnidrs/trellis). See [LICENSE.md](skills/judge-composition/LICENSE.md) and [CREDITS.md](skills/judge-composition/CREDITS.md). |
+| self-play | CC BY 4.0; mirrored records MIT | OpenCnid Labs. Applies Matthew Murphy's prompt-engineering toolkit and hypershot technique, and his framing of self-play as an AlphaGo-shaped search over text. The four mirrored records under `references/` are MIT, from [cnidrs/trellis](https://github.com/cnidrs/trellis). See [LICENSE.md](skills/self-play/LICENSE.md). |
+| spark-steering | CC BY 4.0 | OpenCnid Labs. SPARK axes from [arXiv:2508.01581](https://arxiv.org/abs/2508.01581) by David Pearl, Matthew Murphy and James Intriligator. Fork changes in [CREDITS.md](skills/spark-steering/CREDITS.md). |
+| subagent-composition | CC BY 4.0 | OpenCnid Labs. Applies Matthew Murphy's prompt-engineering toolkit and hypershot technique. See [LICENSE.md](skills/subagent-composition/LICENSE.md). |
 | upsum | CC BY 4.0 | OpenCnid Labs. Concept and additions by Matthew Murphy. |
 | project-dev, project-docs | CC BY 4.0 | Matthew Murphy, Lexideck Technologies, written with Claude. |
+| `hooks/run-hook.cmd` | MIT | From [obra/superpowers](https://github.com/obra/superpowers) by Jesse Vincent, comments rewritten. |
 
-Dovetail is by [OpenCnid Labs](https://github.com/OpenCnid) (Cnid), and seven of the ten skills carry an OpenCnid Labs licence. The folder layout, manifest discovery and hook wrapper follow [obra/superpowers](https://github.com/obra/superpowers). [docs/provenance.md](docs/provenance.md) lists source repositories and commits.
+Dovetail is by [OpenCnid Labs](https://github.com/cnidrs) (Cnid), and seven of the ten skills carry an OpenCnid Labs licence. The folder layout and manifest discovery follow [obra/superpowers](https://github.com/obra/superpowers), and the hook wrapper is taken from it. [docs/provenance.md](docs/provenance.md) lists source repositories and commits.
 
 Lexideck Dovetail is not affiliated with, endorsed by, or supported by Anthropic.

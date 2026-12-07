@@ -77,7 +77,7 @@ instantiation, in one domain, whose registries did no computational work.
 
 **What to do when you compose:**
 
-1. Compose seats from the four invariant roles and the context in front of you.
+1. Compose seats from the five invariant seats in `SKILL.md` and the context in front of you.
 2. Where a parameter from the table above genuinely fits your driving question,
    **reuse the exact string** — the disjointness gate compares strings, so a
    private synonym silently defeats it.

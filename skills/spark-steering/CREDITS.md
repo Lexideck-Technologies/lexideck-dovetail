@@ -10,7 +10,7 @@ David Pearl, Matthew Murphy and James Intriligator, [Polymorphic Combinatorial F
 
 ## Original skill
 
-**SPARK Steering** by OpenCnid Labs (Cnid), licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/. Original repository: https://github.com/OpenCnid/spark-steering, carried into Dovetail at commit `d00a82ce8687e884ab99d15782a9670914463144` ([docs/provenance.md](../../docs/provenance.md)).
+**SPARK Steering** by OpenCnid Labs (Cnid), licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/. Original repository: https://github.com/cnidrs/spark-steering, carried into Dovetail at commit `d00a82ce8687e884ab99d15782a9670914463144` ([docs/provenance.md](../../docs/provenance.md)).
 
 ## The reference data
 

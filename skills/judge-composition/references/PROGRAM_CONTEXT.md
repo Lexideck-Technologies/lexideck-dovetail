@@ -84,7 +84,7 @@ before building anything judge-shaped.
    exists. `npm run test:support-oracle`.
    (The external review series that seeded this program was removed at
    owner direction at merge review; PR #119 branch history retains it.)
-6. [`IEG_TEACHINGS.md`](IEG_TEACHINGS.md) — teaching record from the
+6. The S13 teaching record (not mirrored here) — notes from the
    July 17, 2026 S13 dialogue sessions: the laws, the owner's
    findings, the understanding ladder with its two un-learnings, and
    the PROPOSED change queue for existing code (its §5 table is
@@ -190,14 +190,12 @@ before building anything judge-shaped.
   re-adds the repo (`add_repo OpenCnid/migration-analysis`) and
   re-clones.
 - **Dated addition (July 17, 2026):** the collaborator supplied his
-  master framework — UIT-IEGv5.1, "Unified Informatic Topology and
-  Informatic Exchange Geometry" (register S13, rows R-32…R-35) — with
-  the note that "everything in my work is really downstream of this
-  lens": the S10 gluing rules, the rough-fuzzy routing, and R-31's
-  UHE "matrix mathematics" (U-Space, z = x + a(εi)) all originate
-  there. He also supplied a purpose-frame direction, recorded as
-  hypothesis R-35: optimal harness engineering as informatic exchange
-  geometry over a parameter-mapped harness-space. The artifact is an
+  unpublished framework (register S13, rows R-32…R-35) with the note
+  that "everything in my work is really downstream of this lens": the
+  S10 gluing rules, the rough-fuzzy routing, and R-31's UHE "matrix
+  mathematics" all originate there. He also supplied a purpose-frame
+  direction, recorded as hypothesis R-35: optimal harness engineering
+  over a parameter-mapped harness-space. The artifact is an
   **unpublished draft**: reference only, never committed (AB-1 as
   amended; sharing-queue row 10); its physics claims are coverage-only.
 - **Why the map is unusually insistent about incentives:** two
@@ -357,7 +355,7 @@ each is future-session work, deliberately NOT in PR #119):**
   `EPISTEMIC_SUPPORT.md` §3 by a different author/session.
 
 *(Relationship to the broader queue, July 17, 2026: the PROPOSED
-change queue in [`IEG_TEACHINGS.md`](IEG_TEACHINGS.md) §5 spans the
+change queue in the S13 teaching record §5 spans the
 support plane, the hash authority, the engine, and the substrate; the
 items above predate it and keep their standing there **by reference**
 — C2(b) points here rather than duplicating. Neither queue is a work

@@ -117,7 +117,7 @@ ground, the players' selections, the metric — swap those and the same skeleton
 searches a water-chemistry claim, a comedy corpus, a codebase, or a flat-Earth
 argument. Four such runs, with scope limits and the three occasions the method
 withdrew its own findings:
-<https://github.com/OpenCnid/self-play/blob/main/docs/FINDINGS.md>.
+<https://github.com/Lexideck-Technologies/lexideck-dovetail/blob/main/docs/self-play/docs/FINDINGS.md>.
 
 ## Across iterations — what the search actually selects
 
@@ -148,8 +148,11 @@ it did not read. Before your first citation of either, name a section heading yo
 can actually see in this session's context; if none is there, invoke again — a
 re-invocation has recovered a body the first call dropped.
 
-Pinned dependencies, install commands, and what breaks without each:
-<https://github.com/OpenCnid/self-play/blob/main/docs/DEPENDENCIES.md>.
+The Lexideck Dovetail pack already installs all five skills this one depends on:
+`prompt-engineering`, `hypershot-protocol`, `subagent-composition`,
+`judge-composition` and `spark-steering`. What each does here and what breaks
+without it, recorded when this skill stood alone:
+<https://github.com/Lexideck-Technologies/lexideck-dovetail/blob/main/docs/self-play/docs/DEPENDENCIES.md>.
 
 ## The players — composed per context, isolated by construction
 

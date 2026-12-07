@@ -31,20 +31,29 @@ has reported that it did not look. `scripts/verify-release.sh` ends such a run a
 
 ## What is established today
 
-Measured 2026-08-06 on git-bash 5.2.37(1)-release (x86_64-pc-msys), git
-2.47.1.windows.1, Windows 10, against the five published tags
-`dovetail--v0.2.0` … `dovetail--v0.4.1`:
+**This fork has published no release tag yet.** There are no
+`lexideck-dovetail--v*` tags and no GitHub releases, and the release workflows
+have never run. Installs follow `main`. The procedures below apply once a tag
+exists.
+
+State of this repository, checked 7 December 2026:
 
 | property | state |
 |---|---|
-| tags are annotated tag objects | yes, all five |
-| tags carry a signature block | no, none of the five |
-| a checksum manifest ships with a release | no — the release carries no assets |
-| an SBOM or provenance attestation ships | no |
+| release tags published | none |
+| a checksum manifest ships with a release | no release exists |
+| an SBOM or provenance attestation ships | no release exists |
 | the tag ruleset exists as a reviewable file | yes, `.github/rulesets/dovetail-release-tags.json` |
-| that ruleset is imported and active on GitHub | **unverifiable from here** — see § 3 |
+| that ruleset is imported and active on GitHub | yes, ruleset id 28907179; repository admins can bypass it (§ 3) |
 
-The first two rows are a property of the publish route rather than an oversight
+Upstream history, for reference: on 2026-08-06 upstream
+([cnidrs/dovetail](https://github.com/cnidrs/dovetail)) measured its five
+published tags `dovetail--v0.2.0` … `dovetail--v0.4.1` on git-bash 5.2.37,
+git 2.47.1.windows.1, Windows 10. All five were annotated tag objects, none
+carried a signature block, and none of the releases carried assets. This fork
+uses the same publish route, so its tags will be annotated and unsigned too.
+
+Unsigned tags are a property of the publish route rather than an oversight
 to be patched in the tag: `scripts/publish-release.sh` creates the tag with
 `gh api --method POST repos/{owner}/{repo}/git/tags`, and that endpoint has no
 signing input. Signing is therefore a change to *how a release is cut*, not a
@@ -56,7 +65,7 @@ flag to add to an existing step. § 1 says what the change is.
 
 ```bash
 git fetch --tags origin
-bash scripts/verify-release.sh dovetail--v0.4.1
+bash scripts/verify-release.sh lexideck-dovetail--v<version>
 ```
 
 It reports, in order: whether the ref resolves here at all, whether it is an
@@ -125,8 +134,8 @@ gh release upload "$TAG" dist/SHA256SUMS dist/*
 **Verification:**
 
 ```bash
-gh release download dovetail--v0.4.1 --dir ./release-assets
-bash scripts/verify-release.sh --artifacts ./release-assets dovetail--v0.4.1
+gh release download lexideck-dovetail--v<version> --dir ./release-assets
+bash scripts/verify-release.sh --artifacts ./release-assets lexideck-dovetail--v<version>
 ```
 
 **Digests are taken over the bytes on disk**, in binary mode, and this
@@ -144,7 +153,10 @@ file. **GitHub imports that file; it never reads it from this repository.** The
 two stay in step only while somebody re-imports after a change, and nothing in
 CI can detect divergence — `scripts/test-release-publish.sh` checks the file's
 own bytes against this pack's name, which proves the document is self-consistent
-and proves nothing about the live setting.
+and proves nothing about the live setting. To compare them, read the live
+ruleset with
+`gh api repos/Lexideck-Technologies/lexideck-dovetail/rulesets/28907179` and
+check its `conditions`, `rules` and `bypass_actors` against the file.
 
 Required rules, all four:
 
@@ -162,11 +174,15 @@ commit `scripts/test-release-publish.sh` requires all four; before it, it
 required three, and the fourth could have been deleted from the file with CI
 staying green.
 
-**`bypass_actors` ships empty, and that fails closed.** Until the publishing
-identity is added there, importing this ruleset makes releases impossible rather
-than exclusive — including releases cut by `release-publish.yml`. Import and
-then add the actor; do not add a placeholder with `actor_id: 0`, which reads as
-configured and grants nothing.
+**`bypass_actors` holds one actor: the repository Admin role** (`RepositoryRole`,
+`actor_id` 5, `bypass_mode` `always`). The file and the live ruleset agree on
+this. It means a repository admin can create, move or delete a
+`lexideck-dovetail--v*` tag by hand, and nobody else can. The identity
+`release-publish.yml` runs as is not on the list: with no publishing App
+configured it runs as `github.token`, which the `creation` rule should refuse.
+That follows from the bypass list and has not been tested by a dispatch. When a
+publishing App exists, add it to the list in both places. Do not add a
+placeholder with `actor_id: 0`, which reads as configured and grants nothing.
 
 **`required_signatures` is deliberately absent.** GitHub's tag rulesets offer
 it, and adding it today would break the only sanctioned publish route, because
@@ -178,12 +194,12 @@ outage.
 Rules → Rulesets → New ruleset → Import a ruleset, then select the JSON. Re-import
 after any change to the file, and record when you did.
 
-**Live in this repository since 6 December 2026.** Created from this file with
+**Live in this repository since 6 December 2026** as ruleset id 28907179.
+Created from this file with
 `gh api -X POST repos/Lexideck-Technologies/lexideck-dovetail/rulesets` by a
-repository admin, with one bypass actor: the repository admin role
-(`RepositoryRole`, id 5). Releases are cut by an admin until a publishing app
-exists. Read the live setting back with
-`gh api repos/Lexideck-Technologies/lexideck-dovetail/rulesets`.
+repository admin, who added the Admin role as the bypass actor at creation. The
+file was brought into line with that bypass list on 7 December 2026. Until a
+publishing App exists, only an admin can cut a release tag.
 
 ## 4. Branch protection is not tag protection
 
@@ -192,7 +208,7 @@ have either without the other.
 
 | | protects | against | where configured |
 |---|---|---|---|
-| branch protection | `main` | merging work the checks did not run on | repository settings; see `AGENTS.md` "The branch protecting the gate" |
+| branch protection | `main` | merging work the checks did not run on | repository settings; none is set on `main` today, see `AGENTS.md` "Branch settings" |
 | tag ruleset | `refs/tags/lexideck-dovetail--v*` | a release tag nobody's gate produced | repository settings; file at `.github/rulesets/` |
 
 Branch protection on `main` says nothing about tags: a tag is a pointer and can
@@ -204,7 +220,8 @@ section exists to name.
 The one place they meet is the `release` environment's deployment-branch rule,
 which restricts *which ref may dispatch a publish* to `main` — a branch-side
 control that guards a tag-side action. It is described in `AGENTS.md` under the
-environment secret, and it is settings-side like the rest.
+environment secret, and it is settings-side like the rest. No `release`
+environment exists in this repository yet.
 
 ## 5. The publishing identity and its minimum permissions
 
@@ -235,13 +252,14 @@ whether it is doing something other than signing a tag.
 
 ## Verifying a release you received
 
-The whole procedure, for somebody who is not the publisher:
+The whole procedure, for somebody who is not the publisher, once a tag has been
+published:
 
 ```bash
-git clone https://github.com/OpenCnid/dovetail.git
-cd dovetail
+git clone https://github.com/Lexideck-Technologies/lexideck-dovetail.git
+cd lexideck-dovetail
 git fetch --tags origin
-bash scripts/verify-release.sh --strict dovetail--v0.4.1
+bash scripts/verify-release.sh --strict lexideck-dovetail--v<version>
 ```
 
 `--strict` is right here: a consumer wants a single non-zero for "this is not
@@ -252,9 +270,10 @@ unreadable one. Drop it to see the difference.
 
 Said here rather than found later.
 
-- **Whether the ruleset is actually active on GitHub.** Nothing in a repository
-  can read its own settings. The file is a reviewable record of intent; treat a
-  green CI run as evidence about the file and about nothing else.
+- **Whether the ruleset is actually active on GitHub.** Nothing in a clone or
+  in CI reads the repository's settings. The file is a reviewable record of
+  intent; treat a green CI run as evidence about the file and about nothing
+  else. The `gh api` call in § 3 reads the live setting.
 - **Whether the signing key belongs to whoever may publish.** A verified
   signature names a key. Binding that key to an identity is what
   `allowed_signers` is for, and until § 1 step 2 lands there is nothing to bind
@@ -262,7 +281,7 @@ Said here rather than found later.
 - **What `main` ships to everyone else.** `AGENTS.md` records that the install
   route the README documents resolves the default branch and consults no tag, so
   every guarantee above governs the routes that *do* resolve tags — a dependency
-  range against `dovetail--v*`, or a source pinned with `#ref`. A consumer on
+  range against `lexideck-dovetail--v*`, or a source pinned with `#ref`. A consumer on
   the documented route receives `main`'s tip, and none of this describes it.
 - **That an SBOM's contents are true.** `scripts/verify-release.sh` reports that
   such a document is present. Reading one and judging its claims is a different

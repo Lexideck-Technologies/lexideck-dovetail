@@ -1,9 +1,11 @@
 # Reference material
 
 The records this skill cites, mirrored **byte-for-byte** from the originating
-repository so the skill travels intact: lift this skill's directory out of the
-repo and every document it cites comes with it. That repository is deprecated —
-these copies are what remain, and they are what the skill's claims resolve
+repository, [cnidrs/trellis](https://github.com/cnidrs/trellis) (MIT; see
+[`../LICENSE.md`](../LICENSE.md)), so the skill travels intact. Three mirrors
+were edited in the fork; they are listed under § *Fork edits, 7 December 2026*.
+Lift this skill's directory out of the repo and every document it cites comes
+with it. That repository is deprecated; these copies are what remain, and they are what the skill's claims resolve
 against.
 
 ## How to read these
@@ -31,7 +33,8 @@ authority has no way to settle a reading at all.
 source at the recorded commit, so what is canonical here is what was canonical
 there — the authority moved, the bytes did not.
 
-A mirror is still never edited in place. Byte-identity to the source at the
+A mirror is still never edited in place. Three exceptions are recorded under
+§ *Fork edits, 7 December 2026* below. Byte-identity to the source at the
 recorded commit is what made it checkable, and editing one destroys the only
 property that justified copying it rather than restating it.
 
@@ -82,17 +85,29 @@ outside this repository.
 | File | Blob SHA (verified against source at `65fdb1f`) |
 |---|---|
 | `AMBIENT.md` | `108967e9602d2a8820e3712787b80a02e76f73c3` |
-| `COMPOSITION_FROM_PRIMITIVES.md` | `3d95cd1e6d1a2bc425da8f1c17daa10ba8c3e65c` |
+| `COMPOSITION_FROM_PRIMITIVES.md` | `213a6518d48017c43902ef5fb5cfa80acea1883d` (fork edit, 2026-12-07; source blob `3d95cd1e6d1a2bc425da8f1c17daa10ba8c3e65c`) |
 | `DOUBTS_WORKSPACE.md` | `083aa8d5f3d383a34205e8f4c83cb2c1c97fd2b7` |
 | `FOUR_JUDGE_BASIC_MODEL.md` | `2cf8569cacb2197c60a7db48ad3aea2b1a2f4858` |
 | `FOUR_JUDGE_DESIGN.md` | `6b0a2003d3223b18f7f3f41e65d4ba2aeaaa5b87` |
 | `JUDGE_COMPOSITION_CEREMONY.md` | `a8510c331061580af38ac583cb451e6535af6888` |
-| `JUDGE_COMPOSITION_GAME.md` | `3d64ecde2adb7a7dcac0b0213a3c6eccc6cf0be0` |
+| `JUDGE_COMPOSITION_GAME.md` | `e0c351921f333d8261d66c769a7c3879768dabc3` (fork edit, 2026-12-07; source blob `3d64ecde2adb7a7dcac0b0213a3c6eccc6cf0be0`) |
 | `JUDGE_CONVOCATION_DESIGN.md` | `0f7cf0aa6f2acd65719b06ce060b69f7678f129a` |
 | `JUDGE_INTAKE_DESIGN.md` | `afc2d4c30b785c2bcf662977d4e13246418c0925` |
-| `PROGRAM_CONTEXT.md` | `84a6bf4ab29c687483b0d92d3c762170b83a9f58` |
+| `PROGRAM_CONTEXT.md` | `a93759dc783daac583633a51080095c2e736d278` (fork edit, 2026-12-07; source blob `84a6bf4ab29c687483b0d92d3c762170b83a9f58`) |
 | `RECONCILIATION.md` | `ca8b605f2b92ecc8468d3446c589a1312bc288ad` |
 | `STANDING_MODEL.md` | `bc0eb064538f23c9f33550aec1d4980d251ed632` |
+
+### Fork edits, 7 December 2026
+
+Three mirrors were edited in the Lexideck Dovetail fork on 7 December 2026 to
+remove references to an unpublished framework: `PROGRAM_CONTEXT.md`,
+`COMPOSITION_FROM_PRIMITIVES.md` and `JUDGE_COMPOSITION_GAME.md`. Each edit
+replaces the framework's name, or a file name built from it, with a neutral
+description, or deletes the clause that named it. Nothing was renumbered, so every
+section and rule cited by number resolves as before. The blob table above gives
+each edited file's new blob SHA, with the source blob beside it. These three
+files are no longer byte-identical to the source; the SHA-256 column in the
+first table describes the source snapshot only.
 
 `DOUBTS_WORKSPACE.md` carries the same blob SHA in the `self-play` skill, which
 mirrors it from the same content at a different commit. Two skills arriving at
@@ -118,14 +133,19 @@ repository's own work:
 |---|---|
 | `registry-parameters.md` | What the four registries are, why no enumeration was ever written, and the fourteen-parameter working set recovered from `judge_panel.ts`. Read it as a record, never as a roster. |
 | `thesis-and-provenance.md` | Distillation, reconciliation, the adopted thesis and its standing falsifier, and the authority correction in full. Moved out of `SKILL.md`. |
-| `failure-modes.md` | The seven failure modes at full length, plus § *Range*. Moved out of `SKILL.md`. |
+| `failure-modes.md` | The eight failure modes at full length, plus § *Range*. Moved out of `SKILL.md`. |
 | `standing-model-reframing.md` | The July 20 standing-model pointer at full length. Moved out of `SKILL.md`. |
 | `substrate-and-cases.md` | The two substrate-conditional notes and the worked ground-block case. Moved out of `SKILL.md`. |
+| `decision-rule-checks.md` | The four Step 4 design checks (aggregation trap, detectable separation, resolution, ceiling). Moved out of `SKILL.md` on 2026-12-07. |
 
 The four "moved out of `SKILL.md`" files were relocated on 2026-08-01 to bring the
 body under the ~19,900-character surviving prefix. **Nothing was deleted** — every
 one of those sections already sat past the cut, so in any compacted session they
 were gone. `references/` is never truncated.
+
+The 0.5.3 J4 Proportion additions took the body back over, to 21,129
+characters. On 2026-12-07 it was tightened to 19,600 characters and the Step 4
+design checks moved to `decision-rule-checks.md`.
 
 ### A fourteenth mirror lives outside this directory
 

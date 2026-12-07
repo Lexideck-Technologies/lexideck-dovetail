@@ -8,12 +8,15 @@ description: Compose a Claude Code sub-agent on the fly — persona, inherited-c
 ## Companions
 
 Composing an agent prompt is authoring prompt bytes, so `prompt-engineering` and
-`hypershot-protocol` load with this skill. On the `/subagent-composition` path a
-bundled hook injects that instruction; on every other path it is this paragraph —
-**invoke both via the Skill tool before drafting**, and if either is absent, say
-so once and continue without it. Preloading this skill into an agent is the third
-path and the hook cannot reach it, because `skills:` fires no `Skill` call: list
-all three names there instead.
+`hypershot-protocol` load with this skill. When a user types the skill's slash
+name, `/lexideck-dovetail:subagent-composition` under the plugin or
+`/subagent-composition` in a copy install that loads the skill's own hook, a
+`UserPromptExpansion` hook injects that instruction. When the model starts the
+skill through the Skill tool, no hook fires and this paragraph is the
+instruction: **invoke both via the Skill tool before drafting**, and if either is
+absent, say so once and continue without it. Preloading this skill into an agent
+is a third path, and no hook reaches it, because `skills:` fires no `Skill` call:
+list all three names there instead.
 
 ## Ground
 
