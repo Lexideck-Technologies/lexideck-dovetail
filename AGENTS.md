@@ -379,21 +379,22 @@ The rules above govern the routes that resolve tags: a dependency range against
 
 ## Branch settings
 
-State today:
+Branch protection on `main`, set 7 December 2026:
 
-- `main` has no branch protection and no required checks. Anything can be pushed
-  or merged to it.
+- Every change goes through a pull request. No approving review is required.
+- Both `checks` legs, `ubuntu-latest` and `windows-latest`, must pass, and the
+  branch must be up to date with `main` before it merges. If `main` moves first,
+  update the branch and wait for a new run.
+- Admins are held to the same rules.
+- Force-pushes to `main` and deleting `main` are refused.
 - Squash, merge-commit and rebase merges are all allowed, and auto-merge is off.
   Pull requests so far have landed as merge commits.
-- `checks` runs on every pull request, on every push to `main`, and on demand.
-  It runs on two legs, `ubuntu-latest` and `windows-latest`.
 
-Since nothing enforces it, work to this rule: change `main` through a pull
-request, and merge only when both `checks` legs are green on the branch as it
-stands against the current `main`. A `pull_request` run tests the branch merged
-into `main` as it was when the run started. If `main` moves before you merge,
-update the branch and wait for a new run. The push-to-`main` run reports only
-after a change has landed.
+`checks` runs on every pull request, on every push to `main`, and on demand. The
+push-to-`main` run reports only after a change has landed.
+
+Read the live settings with
+`gh api repos/Lexideck-Technologies/lexideck-dovetail/branches/main/protection`.
 
 Branch protection on `main` does not protect tags, and the tag ruleset does not
 protect `main`. Each needs its own setting.
