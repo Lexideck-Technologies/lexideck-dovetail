@@ -178,6 +178,13 @@ outage.
 Rules → Rulesets → New ruleset → Import a ruleset, then select the JSON. Re-import
 after any change to the file, and record when you did.
 
+**Live in this repository since 6 December 2026.** Created from this file with
+`gh api -X POST repos/Lexideck-Technologies/lexideck-dovetail/rulesets` by a
+repository admin, with one bypass actor: the repository admin role
+(`RepositoryRole`, id 5). Releases are cut by an admin until a publishing app
+exists. Read the live setting back with
+`gh api repos/Lexideck-Technologies/lexideck-dovetail/rulesets`.
+
 ## 4. Branch protection is not tag protection
 
 They are different targets with different failure modes, and a repository can
