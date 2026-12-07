@@ -1,5 +1,13 @@
 # Lexideck Dovetail Release Notes
 
+## v0.5.4 (2026-12-07)
+
+**spark-steering names its paper.**
+
+- **`CREDITS.md`** in the skill folder links the paper the SPARK axes come from, [arXiv:2508.01581](https://arxiv.org/abs/2508.01581), credits OpenCnid Labs' original skill, and says which Claude Code build the reference notes were drawn from.
+- **`SKILL.md`** ends with one line linking the paper and pointing to `CREDITS.md`, so the citation travels with every install route.
+- **README:** three known limits that were not true are gone (pull request 10).
+
 ## v0.5.3 (2026-12-07)
 
 **judge-composition: a fourth judge for proportion, and a direct rewrite.**

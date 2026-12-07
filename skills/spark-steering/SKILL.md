@@ -74,3 +74,5 @@ The last two lines are not optional. An axis named and deliberately left alone, 
 ---
 
 What a flag or setting actually does once flipped — as opposed to what its name implies — is outside this skill's scope. This one locates which axis is short; verify the mechanism of any fix against the harness itself before installing it.
+
+The SPARK axes come from [Polymorphic Combinatorial Frameworks (PCF)](https://arxiv.org/abs/2508.01581) (arXiv:2508.01581). Credits are in `CREDITS.md`.
