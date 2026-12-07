@@ -14,26 +14,29 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
   <style>
     :root {
-      --bg: #faf9f5;
-      --surface: #ffffff;
-      --border: #e8e6dc;
-      --text: #141413;
-      --text-muted: #b0aea5;
+      /* Modified by Lexideck Technologies, December 2026: page background exactly 50% grey for
+         low-vision comfort; dark panels (#121212 / #E0E0E0) keep text high-contrast. */
+      --page: #808080;
+      --bg: #1e1e1e;
+      --surface: #121212;
+      --border: #555555;
+      --text: #E0E0E0;
+      --text-muted: #B8B8B8;
       --accent: #d97757;
       --accent-hover: #c4613f;
-      --green: #788c5d;
-      --green-bg: #eef2e8;
-      --amber: #a8791f;
-      --amber-bg: #fbf3e0;
-      --red: #c44;
-      --red-bg: #fceaea;
+      --green: #9CCC65;
+      --green-bg: #1F2A1A;
+      --amber: #FFCA28;
+      --amber-bg: #2E2410;
+      --red: #EF5350;
+      --red-bg: #2E1414;
       /* The third verdict. Deliberately not green, not red, and
          not the amber the warning boxes use: an abstention is a finding, not
          a caution. Deliberately not the muted grey either — grey on this page
          means "never recorded", and an abstention is the opposite of that. The
          judge looked and declined to rule. */
-      --slate: #5b6b8a;
-      --slate-bg: #eef1f7;
+      --slate: #A9BCE0;
+      --slate-bg: #1C2230;
       /* The third abstention REASON, which is not a third verdict.
          `jurisdiction` and `evidence` are repaired by somebody other than the
          person reading this page — reassign the judge, capture the artifact —
@@ -41,8 +44,8 @@
          is repaired by rewriting the sentence, and the only person who can do
          that is whoever wrote the eval. It gets a colour of its own so it
          cannot be skimmed as a near-miss of the other two. */
-      --violet: #6b4fa0;
-      --violet-bg: #f1ecf9;
+      --violet: #C3AEEA;
+      --violet-bg: #241B33;
       --header-bg: #141413;
       --header-text: #faf9f5;
       --radius: 6px;
@@ -55,7 +58,7 @@
 
     body {
       font-family: var(--font-serif);
-      background: var(--bg);
+      background: var(--page);
       color: var(--text);
       height: 100vh;
       display: flex;
@@ -136,11 +139,11 @@
     }
     .config-badge.config-primary {
       background: rgba(33, 150, 243, 0.12);
-      color: #1976d2;
+      color: #64B5F6;
     }
     .config-badge.config-baseline {
       background: rgba(255, 193, 7, 0.15);
-      color: #f57f17;
+      color: #FFB74D;
     }
 
     /* ---- Prompt ---- */
