@@ -92,9 +92,9 @@ The rest of this page is reference. Read the parts you need.
 
 ## How the skills start
 
-The agent can start nine of the ten on its own:
+All ten can be typed. Nine of them can also start on their own:
 
-- **Eight load when your request matches their one-line description.**
+- **Most load when your request matches their one-line description.**
 - **upsum loads when you ask for a record or a handoff, or when a workflow calls for it.** If work happened and nobody asked, it offers itself in one line. By default it writes `.upsum/RECORD.md`, `.upsum/SUMMARY.md` and `TODO.md`.
 - **spark-steering is typed only.** It is a "what is actually missing?" check. Run on every turn, it would cost something on every turn. Claude Code hides it from the automatic list. Codex shows it in `/skills` but will not start it on its own.
 
