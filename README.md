@@ -144,7 +144,7 @@ None of the three hooks blocks a command or sets a permission. All fail open, wh
 
 That is why you will see "Wait." in replies.
 
-One small practice study tested this on one model (Claude Opus 5.5), with its predictions written down in advance. Replies with an unsupported objection fell from 5 in 120 to 2 in 120. Accuracy stayed at 98 to 100 percent. Details and limits are in [docs/evidence-first/STUDY.md](docs/evidence-first/STUDY.md). To turn this text off, see [Update, turn off, remove](#update-turn-off-remove).
+A practice study tested this on one model (Claude Opus 5.5), with its predictions written down in advance: 480 replies, from four setups each answering the same 120 questions drawn from a set of 532. With no instruction, 5 of the 120 replies carried an unsupported objection; with this text, 2 of 120. Accuracy stayed at 98 to 100 percent, and every planted error was caught. Details and limits are in [docs/evidence-first/STUDY.md](docs/evidence-first/STUDY.md). To turn this text off, see [Update, turn off, remove](#update-turn-off-remove).
 
 **The two project-dev reminders.** These stay silent unless the project has a `project-dev.json`. They read its MILESTONES.md, where each milestone line starts with a status box.
 
