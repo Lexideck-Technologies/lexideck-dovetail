@@ -1,320 +1,350 @@
-# Lexideck Dovetail
-
 <p align="center">
-  <img src="docs/assets/banner.svg" width="880"
-       alt="The pack in three tiers. First, what each one gives you alone — a team of you running at once, a court for your own work, a model that plays itself to find the move, and so on. Second, what a group unlocks that no member can: the gate, the clean room, and what outlives the session, each labelled with how well it is evidenced. Third, all eight cut as a dovetail joint, coloured in runs of two, three and three by their group.">
+  <img src="assets/readme/banner.svg" width="700" alt="Lexideck Dovetail">
 </p>
 
-**Ten skills that make Claude Code and Codex better at checking their own work, with hooks that keep judges and agents from raising objections they cannot support.**
+<h1 align="center">Lexideck Dovetail</h1>
 
-A fork of [OpenCnid's Dovetail](https://github.com/OpenCnid/dovetail), by Lexideck Technologies.
+<p align="center">Ten skills that help an AI coding agent write clear instructions, delegate and check its own work.</p>
 
-## What this fork adds
+<p align="center">One Claude Code plugin. Also works in Codex.</p>
 
-- **Two skills.** `project-dev` runs a project in four judged stages (map the sources, set up the docs, build, then test or deploy), each closed by one judge panel and one fix round. `project-docs` gives each project document one job, so nothing planned reads as done and nothing done is lost between sessions.
-- **Headless judge seats** in `judge-composition`: a runner that starts each seat as a clean, fenced command-line session and records every file it touched, and a filter that drops objections with no evidence or no consequence before anyone spends time on them.
-- **Hooks, on by default.**
-  - At session start, the evidence-first instruction that worked in a pre-registered practice study ([summary](docs/evidence-first/STUDY.md)): with it, Claude Opus 5.5 raised unsupported objections in 2 of 120 replies against 5 with no instruction, stopped aiming them at the user, and kept its accuracy. A pack that composes judge panels without this would hand you an objection engine. Turn it off with `LEXIDECK_DOVETAIL_EVIDENCE_FIRST=0`.
-  - In a project that has a `project-dev.json`, reminders of which stage is open before a run that writes results, and when a stage's box is checked without its panel record. They never block anything.
+<p align="center">
+  <a href="RELEASE-NOTES.md"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FLexideck-Technologies%2Flexideck-dovetail%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&style=flat-square&labelColor=003060&color=086E8A" alt="Version"></a>
+  <a href="#credits-and-licences"><img src="https://img.shields.io/badge/license-CC%20BY%204.0%20%2B%20per--skill-086E8A?style=flat-square&labelColor=003060" alt="License: CC BY 4.0, skills licensed per folder"></a>
+  <a href=".claude-plugin/plugin.json"><img src="https://img.shields.io/badge/Claude%20Code-plugin-086E8A?style=flat-square&labelColor=003060" alt="Claude Code plugin"></a>
+  <a href="#other-ways-to-install"><img src="https://img.shields.io/badge/works%20in-Codex-086E8A?style=flat-square&labelColor=003060" alt="Works in Codex"></a>
+</p>
 
-[![license](https://img.shields.io/badge/license-CC_BY_4.0-3b7ddd)](LICENSE.md)
-![skills](https://img.shields.io/badge/skills-10-58a6ff)
+<p align="center">
+  <a href="#quick-start-about-five-minutes">Quick start</a> ·
+  <a href="#the-ten-skills">The ten skills</a> ·
+  <a href="#what-the-hooks-do-claude-code-plugin-only">Hooks</a> ·
+  <a href="#other-ways-to-install">Other installs</a> ·
+  <a href="#troubleshooting">Troubleshooting</a> ·
+  <a href="#credits-and-licences">Credits</a>
+</p>
 
-A skill is a page of instructions an agent reads when it's relevant. You don't
-have to configure the six automatic skills: describe what you want in normal
-words, and the matching one shows up.
+<p align="center">
+  <img src="assets/readme/divider.svg" width="720" alt="">
+</p>
 
-These ten cover the parts of AI work that tend to go wrong quietly: writing
-clear instructions, handing a job to a helper agent, checking whether an answer
-actually holds up, and ending a session without losing what you learned.
+Lexideck Dovetail is a set of ten skills for an AI coding agent. They help it write clear instructions, delegate to helper agents, have independent judges test a claim, run a project in stages that each end with a review, and leave a record the next session can use. On Claude Code it also adds hooks: one asks the agent to check an objection against evidence before raising it, and two optional ones help run a project in stages.
 
-## Install
+## What this is
 
-Dovetail has additive paths for **Claude Code** and **Codex**. Both use the
-same `skills/` source tree; the existing Claude plugin folders and workflows
-stay in place.
+Three words appear all through this page:
 
-### Claude Code
+- **Plugin:** a package you install into Claude Code in one step.
+- **Skill:** a page of instructions the agent reads only when your request makes it relevant. Until then it holds a one-line description.
+- **Hook:** a small script Claude Code runs at a set moment, such as session start. These hooks add text to the session and never block a command.
 
-One way, about a minute. You get all ten skills and the hooks in every project on your
-computer.
+Using Codex? It reads the same skill files; see [Other ways to install](#other-ways-to-install).
 
-#### Ask your agent to do it
+Dovetail is a fork of [OpenCnid Labs' Dovetail](https://github.com/OpenCnid/dovetail). This fork adds two skills for running projects (project-dev and project-docs), the hooks, and two judge-composition scripts. Sources are in [docs/provenance.md](docs/provenance.md).
 
-Paste this into Claude Code:
+## At a glance
 
-> Install the Lexideck Dovetail plugin for me. Run these two commands:
->
-> `claude plugin marketplace add https://github.com/Lexideck-Technologies/lexideck-dovetail.git`
->
-> `claude plugin install lexideck-dovetail@lexideck`
->
-> Use the full `https://` address exactly as written. When it's done, tell me
-> which `lexideck-dovetail:` skills you can see.
+- **Installs:** 10 skills and 3 hooks through the Claude Code plugin. The Codex and copy routes install skills only.
+- **Every session:** one short text at startup, after `/clear` and after compaction. The other two hooks stay silent unless a project has a `project-dev.json`. See [What the hooks do](#what-the-hooks-do-claude-code-plugin-only).
+- **Always-on cost:** about 2,240 tokens per session, by Claude Code's own estimate. Step 3 below shows your figure.
+- **Off switches:** one environment variable turns off the session text; `claude plugin disable` turns off everything. See [Update, turn off, remove](#update-turn-off-remove).
+- **Updates:** the plugin follows the tip of `main`, not release tags.
 
-#### Or type it yourself
+## Why you might want it
 
-In Claude Code:
+- Prompts you write for a model come back vague: prompt-engineering, hypershot-protocol.
+- You want to send helper agents off on parts of a job and get back what you asked for: subagent-composition.
+- You need to know whether a claim, or your own draft, holds: judge-composition, self-play.
+- A project drifts without checkpoints, or its documents overlap: project-dev, project-docs.
+- The next session has no idea what this one did: upsum.
 
-```
-/plugin marketplace add https://github.com/Lexideck-Technologies/lexideck-dovetail.git
-/plugin install lexideck-dovetail@lexideck
-/reload-plugins
-```
+## Quick start (about five minutes)
 
-Either way, **use the full `https://` address**. The short `Lexideck-Technologies/lexideck-dovetail`
-form connects over SSH and fails with *Permission denied (publickey)* if you
-don't have SSH keys set up, even though this repo is public.
+You need Claude Code installed and signed in. Hooks need bash (on Windows, Git for Windows or another bash on your PATH). Skills work without it.
 
-If your agent did the install for you partway through a session, run
-`/reload-plugins` (or just restart Claude Code) so the new skills show up.
-
-Skills from a plugin get a name prefix, so they can't clash with anything you
-already have. You'll see them as `lexideck-dovetail:self-play` and so on.
-
-### Codex
-
-From a Dovetail checkout, start Codex in the repository root. Codex discovers
-all ten skills through the checked-in `.agents/skills/` links, which point back
-to the shared `skills/` folders. If a Windows Git checkout cannot materialize
-those links as folders, use the installer below instead; it copies the full
-skill directories and does not depend on symlink support:
+**Step 1.** In a terminal, add the marketplace. The full `https://` address works whether or not you have SSH keys set up.
 
 ```bash
-git clone https://github.com/Lexideck-Technologies/lexideck-dovetail.git
-cd lexideck-dovetail
-codex
+claude plugin marketplace add https://github.com/Lexideck-Technologies/lexideck-dovetail.git
 ```
 
-To install independent user copies for any Codex workspace, run this from the
-Dovetail checkout:
+**Step 2.** Install the plugin. `lexideck` is the marketplace name this repository registers. User scope, the default, makes it available in every project.
 
 ```bash
-bash scripts/install-codex.sh
+claude plugin install lexideck-dovetail@lexideck --scope user
 ```
 
-That copies the ten skills to `~/.agents/skills`. To copy them into another
-project instead, run `/path/to/dovetail/scripts/install-codex.sh --project` from
-a target project **that has no `.agents/` directory yet**. Project install fails
-closed when `.agents/` already exists, rather than risking a write through another
-agent layout. The script also refuses `--project` in this checkout, because
-Codex already sees the source links here and replacing them with copies would
-create two editable trees.
+**Step 3.** Check it. This should list 10 skills, 3 hooks and the always-on cost:
 
-## Did it work?
+```bash
+claude plugin details lexideck-dovetail@lexideck
+```
 
-### Claude Code
+**Step 4.** Try it. Start a new session and ask "write me a prompt for a summarizer". The agent should load prompt-engineering and hypershot-protocol.
 
-Ask Claude: **"what skills do you have?"**
+With the plugin install, skill commands always carry the `lexideck-dovetail:` prefix, as in `/lexideck-dovetail:<skill>`. There is no short form.
 
-Eight of these should be in the list, each with a `lexideck-dovetail:` in front of it:
+<p align="center">
+  <img src="assets/readme/divider.svg" width="720" alt="">
+</p>
 
-`prompt-engineering` · `hypershot-protocol` · `subagent-composition` ·
-`judge-composition` · `self-play` · `better-skill-creator` · `project-dev` ·
-`project-docs` · `upsum`
+The rest of this page is reference. Read the parts you need.
 
-`spark-steering` will be missing. That's correct, and the next section explains
-why.
+## How the skills start
 
-Carrying the pack costs about 1,400 tokens a session — that's the eight
-one-line descriptions, which is all Claude holds until a skill actually fires.
-The full instructions load only when one is needed. (Measured 2026-08-05 on upstream Dovetail with
-`claude plugin details dovetail`, which will tell you the current number.) This
-fork adds two descriptions and the session-start hook's text, about 2,400
-characters; it has not been re-measured.
+The agent can start nine of the ten on its own:
 
-### Codex
+- **Eight load when your request matches their one-line description.**
+- **upsum loads when you ask for a record or a handoff, or when a workflow calls for it.** If work happened and nobody asked, it offers itself in one line. By default it writes `.upsum/RECORD.md`, `.upsum/SUMMARY.md` and `TODO.md`.
+- **spark-steering is typed only.** It is a "what is actually missing?" check. Run on every turn, it would cost something on every turn. Claude Code hides it from the automatic list. Codex shows it in `/skills` but will not start it on its own.
 
-Run `/skills`, or type `$`, from the Dovetail checkout. You should see all ten
-skills. Codex uses the source folders through `.agents/skills/`, so each skill's
-name and instructions are the same files Claude Code receives.
+To start any skill yourself, type `/lexideck-dovetail:<skill>` with the Claude Code plugin, or `$<skill>` in Codex.
 
-`$spark-steering` remains explicit-only. It is visible in Codex's skill picker,
-but its Codex policy prevents automatic matching; type `$spark-steering` when
-you want it. `upsum` may be started by the agent when you ask or a workflow
-calls for it.
+Example phrases and the skill each one starts:
 
-## Using them
-
-**Eight of them run on their own.** You don't need to remember any names. In
-Claude Code or Codex, say what you're doing and the matching skill loads itself.
-
-| Say something like | What kicks in |
-|---|---|
-| "write me a prompt for a summarizer" | `prompt-engineering` + `hypershot-protocol` |
-| "send a few agents to look into this" | `subagent-composition` |
-| "is this claim actually true?" | `judge-composition` |
-| "does this design hold up, really?" | `self-play` |
-| "turn this into a skill I can reuse" | `better-skill-creator` |
-| "close this session" / "hand this off" | `upsum` |
-
-**One needs explicit invocation** because it would be noisy if it ran on every
-matching request:
-
-| Workflow | Claude Code | Codex |
-|---|---|---|
-| Diagnose the missing SPARK axis before installing a fix | `/spark-steering` (often `/lexideck-dovetail:spark-steering`) | `$spark-steering` |
-
-Claude Code hides these two from its automatic skill list; typing the command
-loads them normally. Codex keeps them visible in `/skills` but uses
-`agents/openai.yaml` to reject implicit invocation, so typing the `$` name is
-still required.
-
-The reason is that both would be annoying if they volunteered. A "what's
-actually missing here?" check that pipes up every turn is a tax on every turn.
-A session-closing ceremony that fires by itself runs on every throwaway chat.
-So you decide when. (Claude Code behavior confirmed on CLI 2.1.214.)
+- "send a few agents to look into this": subagent-composition
+- "is this claim actually true?": judge-composition
+- "does this design hold up, really?": self-play
+- "turn this into a skill I can reuse": better-skill-creator
+- "close this session" or "hand this off": upsum
 
 ## The ten skills
 
-| Skill | What it's for |
-|---|---|
-| [prompt-engineering](skills/prompt-engineering/SKILL.md) | Writing instructions that are clear enough to follow. Structure over magic words. |
-| [hypershot-protocol](skills/hypershot-protocol/SKILL.md) | Showing the *shape* of a good answer without accidentally giving away the content. |
-| [subagent-composition](skills/subagent-composition/SKILL.md) | Handing a job to a helper agent so what comes back is actually useful. |
-| [judge-composition](skills/judge-composition/SKILL.md) | Setting up impartial judges to check a claim, including your own. |
-| [self-play](skills/self-play/SKILL.md) | Testing an idea fairly when your own opinion of it can't be trusted. |
-| [better-skill-creator](skills/better-skill-creator/SKILL.md) | Building a skill, then finding out whether it actually helped. |
-| [upsum](skills/upsum/SKILL.md) | Keeping a record a later reader can pick up: a log that never forgets and a summary that fades on purpose. Runs when you ask or a workflow calls for it. |
-| [project-dev](skills/project-dev/SKILL.md) | Building a project in four judged stages, so the build cannot quietly drift from what was decided. |
-| [project-docs](skills/project-docs/SKILL.md) | Keeping each project document to one job, so plans, results and handoffs stay apart. |
-| [spark-steering](skills/spark-steering/SKILL.md) | Finding what's really missing before you install a fix. **Invoke explicitly:** `/spark-steering` in Claude Code or `$spark-steering` in Codex. |
+| Skill | What it does | Starts |
+| --- | --- | --- |
+| [prompt-engineering](skills/prompt-engineering/SKILL.md) | Writes prompts, templates and agent instructions by structure (tagged blocks, headings, named placeholders), not magic words. | Automatic or typed |
+| [hypershot-protocol](skills/hypershot-protocol/SKILL.md) | Shows a model the shape of a good answer with a template of named blanks, so example content does not leak into the output. | Automatic or typed |
+| [subagent-composition](skills/subagent-composition/SKILL.md) | Builds a helper agent (a subagent): its role, context, tools and what it must return. Or decides not to delegate. | Automatic or typed |
+| [judge-composition](skills/judge-composition/SKILL.md) | Builds a judge panel to test a claim or a draft, including your own: currently four independent reviewer agents (grounding, coherence, corroboration, audit). | Automatic or typed |
+| [self-play](skills/self-play/SKILL.md) | Tests whether a design (a scoring rubric, a pass or fail check, a prompt, a judge, a router) really works, using helper agents that cannot see what the builder hopes for. | Automatic or typed |
+| [better-skill-creator](skills/better-skill-creator/SKILL.md) | Builds, fixes and measures skills by comparing runs with and without the skill, then tunes and packages it. | Automatic or typed |
+| [project-docs](skills/project-docs/SKILL.md) | Starts project work from the project's AGENTS.md and keeps each document (README, AGENTS, DIRECTION, MILESTONES, SPEC) to one job. | Automatic or typed |
+| [project-dev](skills/project-dev/SKILL.md) | Runs a project in four stages, each closed by one judge panel and one fix round. | Automatic or typed |
+| [upsum](skills/upsum/SKILL.md) | Keeps a record a later reader can pick up: an append-only log plus a fixed-size summary whose detail fades with age. | Automatic when asked, or typed |
+| [spark-steering](skills/spark-steering/SKILL.md) | Finds which of five areas (Skills, Personalities, Approaches, Resources, Knowledge: SPARK) is actually short before you add a fix. Based on [arXiv:2508.01581](https://arxiv.org/abs/2508.01581). | Typed only |
 
-Roughly in order of use: write the instructions, hand the work off, check what
-comes back, close out the session.
+The four skills that write prompts (better-skill-creator, subagent-composition, judge-composition and self-play) load prompt-engineering and hypershot-protocol first.
 
-They're meant to hold together. Each one is useful alone, and each one's weak
-spot is another one's job.
+judge-composition ships two optional scripts in `skills/judge-composition/scripts/`:
 
-## What's in here
+- `seat_run.py` runs each judge (each seat on the panel) as a separate headless Claude Code session under your own sign-in, so it uses your account's usage. It logs every tool call.
+- `verdict_filter.py` sets aside objections with no evidence or no stated consequence.
 
-You don't need this repo to use the Claude Code plugin. For Codex, use the
-checkout directly or run the Codex installer above. It's here if you want to
-read or change the shared source skills.
+## What the hooks do (Claude Code plugin only)
 
-Every skill lives in `skills/<name>/`. That's it: no submodules, no pins, no
-sync step. A plain `git clone` gives you the whole thing.
+None of the three hooks blocks a command or sets a permission. All fail open, which means a failing hook lets work continue. Each times out after 10 seconds.
 
-[`docs/provenance.md`](docs/provenance.md) records where each skill came from.
-[`RELEASE-NOTES.md`](RELEASE-NOTES.md) has the history, including why the pack
-used to be built out of eight separate repos and why it isn't any more.
-[`docs/release-integrity.md`](docs/release-integrity.md) is what you can check
-about a release you received, and what it does not yet establish.
+**Session start.** This also runs after `/clear` and after compaction. It adds [hooks/evidence-first.md](hooks/evidence-first.md) word for word, about 2,400 characters. It asks the agent to:
 
-To check nothing is broken after an edit:
+- research an objection along a narrow and a wide line before raising it;
+- label the objection unverified if it cannot be settled;
+- answer your actual claim;
+- treat a framework you supply as given;
+- write "Wait." and check its reasoning before a final answer.
 
-```bash
-bash scripts/test-skills.sh
+That is why you will see "Wait." in replies.
+
+One small practice study tested this on one model (Claude Opus 5.5), with its predictions written down in advance. Replies with an unsupported objection fell from 5 in 120 to 2 in 120. Accuracy stayed at 98 to 100 percent. Details and limits are in [docs/evidence-first/STUDY.md](docs/evidence-first/STUDY.md). To turn this text off, see [Update, turn off, remove](#update-turn-off-remove).
+
+**The two project-dev reminders.** These stay silent unless the project has a `project-dev.json`. They read its MILESTONES.md, where each milestone line starts with a status box.
+
+- One reminds the agent which stage is open when a command that produces results, such as a benchmark script, writes output.
+- The other flags a stage's panel line (one named in `stages`) marked done with no `run/OUTCOME.md` in that stage's folder, or a milestone line deleted instead of marked dropped.
+
+Each fires at most once per session per state. See [Going further](#going-further-project-dev-stage-reminders).
+
+**What runs on your machine:**
+
+- Every hook goes through `hooks/run-hook.cmd`, one file that runs as a Windows batch file or a bash script. With no bash, it exits silently and the skills still work.
+- The project-dev reminders run Python. They write small marker files, and a snapshot copy of MILESTONES.md, in the system temp folder under `lexideck-dovetail-project-dev`.
+- Apart from those temp files, the hook scripts only read local files and print text. They make no network requests.
+
+## Other ways to install
+
+| Route | Skills | Hooks | How you start a skill |
+| --- | --- | --- | --- |
+| Claude Code plugin | 10 | 3 | `/lexideck-dovetail:<skill>` |
+| Claude Code copy (`bash scripts/install.sh`) | 10 | none | No prefix (see below) |
+| Codex from a checkout | 10 | none | `$<skill>` |
+| Codex copy (`bash scripts/install-codex.sh`) | 10 | none | `$<skill>` |
+
+Every route reads the same `skills/<name>/` folders: the plugin directly, a Codex checkout through links in `.agents/skills/`, the scripts by copying. A copy is a snapshot; re-run the script with `--force` to refresh it.
+
+subagent-composition also carries a small `hooks/hooks.json` of its own. The plugin does not register it. The copy scripts copy it; whether a host then runs it depends on where the copy sits. One probe in Claude Code is recorded in [docs/subagent-composition/docs/FINDINGS.md](docs/subagent-composition/docs/FINDINGS.md), section 12.
+
+**Codex from a checkout.** Clone the repository and run `codex` in its root. On Windows without symlink support, the `.agents/skills/` entries arrive as small text files. Use the copy script instead.
+
+**Codex copy.** From a clone of this repository, `bash scripts/install-codex.sh` copies the skills to `~/.agents/skills`. Flags:
+
+- `--project` copies into `./.agents/skills`. It refuses if `.agents/` already exists, and it refuses when run from the root of the Dovetail checkout.
+- `--force` overwrites existing copies.
+- `--dry-run` changes nothing.
+
+Restart Codex if the skills do not appear. Check with `/skills` or by typing `$`.
+
+**Claude Code copy.** From a clone of this repository, `bash scripts/install.sh` copies the skills to `~/.claude/skills`, or to `$CLAUDE_CONFIG_DIR/skills` if that is set. Each skill gets its own folder, and copied skills carry no `lexideck-dovetail:` prefix. It takes `--project` (copies into `./.claude/skills`), `--force` and `--dry-run`. Unlike the Codex script, `--project` does not refuse an existing `.claude/` or the Dovetail checkout. Existing folders are skipped unless you use `--force`.
+
+## Requirements
+
+Required: Claude Code or Codex. The skills themselves need nothing more.
+
+For hooks and the install scripts: bash. On Windows, that means Git for Windows or another bash on your PATH.
+
+Only for some features:
+
+- **Python 3.8 or newer**, found as `python3` or `python`: the project-dev reminders.
+- **CPython 3.10 or newer and PyYAML 5.4 or newer:** better-skill-creator's scripts. Install with `python -m pip install -r skills/better-skill-creator/requirements.txt`. Its description optimizer also needs the `claude` CLI.
+- **The Claude Code CLI:** judge-composition's `seat_run.py`.
+- **PyYAML, optional:** upsum's `scripts/checks.py`.
+
+Platforms: tested on Windows. macOS and Linux are not yet tested end to end.
+
+## Update, turn off, remove
+
+Turn off only the session text by setting this environment variable before Claude Code starts:
+
+```text
+LEXIDECK_DOVETAIL_EVIDENCE_FIRST=0
 ```
 
-That's two different checks with one command. The *static* half reads the files
-on disk — every skill has a `SKILL.md`, its name matches its directory, nothing
-is missing from the install list, no body carries the one character sequence
-that makes a skill load as nothing. It needs no Claude and touches nothing, so
-you can run it on its own:
+Update, then restart Claude Code:
 
 ```bash
-bash scripts/test-skills.sh --static
+claude plugin marketplace update lexideck
+claude plugin update lexideck-dovetail@lexideck --scope user
 ```
 
-The *live* half actually installs the pack and opens a session per skill, which
-is the only way to catch a skill that resolves but whose body never arrives.
-Static passing tells you the pack is shaped right; only the live half tells you
-a skill loads. CI runs the static half and never the live one.
-
-The live half installs into a scratch `CLAUDE_CONFIG_DIR` rather than your own.
-It proves that redirect took effect before it writes anything, and exits 2
-without running rather than touching your real `~/.claude` when it cannot.
-
-If you're on WSL with Claude installed on the Windows side, the paths have to be
-converted before that CLI can read them, and which conversion depends on what
-your `claude` actually is rather than on your OS. That conversion is done for
-you; whether a full live run then completes on WSL is not something anyone has
-checked yet. To see what it would use, without running anything:
+Turn off the whole plugin without removing it. `enable` brings it back.
 
 ```bash
-bash scripts/test-skills.sh --plan
+claude plugin disable lexideck-dovetail@lexideck
+claude plugin enable lexideck-dovetail@lexideck
 ```
 
-It prints the plan and stops. It needs `claude` on your `PATH` to have something
-to plan for, and it doesn't install, launch or write anything.
-
-The Codex bridge has its own local check:
+Remove it. Removing the marketplace is optional.
 
 ```bash
+claude plugin uninstall lexideck-dovetail@lexideck --scope user
+claude plugin marketplace remove lexideck
+```
+
+These are Claude Code's own plugin commands. See https://code.claude.com/docs.
+
+Copies made by the Codex or Claude Code scripts have no uninstall script. Delete the copied skill folders from wherever the script put them: `~/.claude/skills/` (or `$CLAUDE_CONFIG_DIR/skills`), `~/.agents/skills/`, or a project's `.claude/skills/` or `.agents/skills/` if you used `--project`.
+
+## Going further: project-dev stage reminders
+
+project-dev runs a project in four stages: map sources, set up docs, build, then benchmarks or deployment. The two reminder hooks keep the agent clear about which is open.
+
+To turn them on, place a `project-dev.json` beside the project's docs. The hook finds it by searching upward from the working folder or the edited file.
+
+A minimal example:
+
+```json
+{
+  "milestones": "MILESTONES.md",
+  "runs_root": ".",
+  "result_run_patterns": ["python .*bench.*\\.py"],
+  "stages": {
+    "map": "Stage 1 panel",
+    "docs": "Stage 2 panel",
+    "code": "Stage 3 panel",
+    "results": "Stage 4 panel"
+  }
+}
+```
+
+Each `stages` value is a placeholder. It must match the start of a real MILESTONES.md line, after that line's status box.
+
+Keys and defaults:
+
+- `milestones`: the milestones file. Default `MILESTONES.md`, relative to the json file.
+- `runs_root`: the folder that holds the stage folders. Default `.`.
+- `result_run_patterns`: regular expressions for commands that produce results. With none, the run reminder never fires.
+- `stages`: one entry each for `map`, `docs`, `code` and `results`.
+- `stage_folders`: default `map-panel`, `doc-audit`, `code-audit` and `results-audit`.
+- `name`: optional. Default is the folder name.
+
+The hook reads each stage line's box as open (an empty box) or closed (a ticked box). A dropped milestone gets a third box. All three are defined in [skills/project-docs/SKILL.md](skills/project-docs/SKILL.md).
+
+A pre-registration for the results stage, the plan written before results exist, is any `PREREG*.md` file in the results folder, the runs root, or beside the json file.
+
+More detail:
+
+- Record layout: [skills/project-dev/SKILL.md](skills/project-dev/SKILL.md)
+- Hook design: [docs/project-dev/hooks-design.md](docs/project-dev/hooks-design.md)
+
+## Troubleshooting
+
+**Skills do not appear after install.** Restart Claude Code.
+
+**A typed skill command is not found.** With the plugin install, type the full name, `/lexideck-dovetail:<skill>`.
+
+**Adding the marketplace fails with `Permission denied (publickey)`.** The address was read as an SSH address. Use the full address, `https://github.com/Lexideck-Technologies/lexideck-dovetail.git`.
+
+**A Windows install fails with `fetch-pack: invalid index-pack output`.** This is a path-length limit. Run `git config --global core.longpaths true` and try again.
+
+**Hooks seem to do nothing on Windows.** Install Git for Windows. With no bash, the hooks exit silently.
+
+**project-dev reminders never fire.** Check that `project-dev.json` exists, its `stages` strings match real MILESTONES.md lines, and Python 3.8 or newer is installed. The run reminder also needs a non-empty `result_run_patterns`, a matching command that writes output, and the code or results stage open.
+
+**A link inside an installed skill does not open.** Some references point at the repository's `docs/` folder, which opens on GitHub only.
+
+**`seat_run.py` refuses to start.** It will not run if the seat folder or any folder above it holds an AGENTS.md or CLAUDE.md, or if the seat folder sits inside the folder passed as `--project-root`.
+
+## What is tested, and what is not
+
+Tested:
+
+- `bash scripts/test-skills.sh`: every skill body reaches a session. It does not show that the model acts on it.
+- `python scripts/test-hooks.py`: 14 pipe tests of the hooks, run on Windows with Git Bash.
+- `bash scripts/test-codex-skills.sh`: Codex discovery and install shape, not how a Codex model behaves. Part of it checks the links in `.agents/skills/` that let Codex find the skills in a checkout. Those links need symlink support: on Windows with `core.symlinks=false`, the ten link checks fail and the run stops before its last two installer checks.
+- A plugin install on Windows: `claude plugin details` lists 10 skills and 3 hooks, and in a new session the skills load and the session-start and project-dev hooks fire.
+
+Not shown:
+
+- That the ten skills work better together than apart.
+- The evidence-first result beyond one model and one practice study judged by Claude models.
+- How upsum holds up over long use.
+- Hooks on macOS and Linux.
+
+Housekeeping limits:
+
+- CI runs only the static half of `test-skills.sh`.
+- spark-steering's references cite a source corpus that is not in this repository, so those links do not open.
+- Release tags are annotated, not signed.
+- The plugin route installs the tip of `main`, so it can include changes not yet in a tagged release.
+
+## For contributors
+
+Every skill lives in `skills/<name>/`. There are no submodules and no sync step, so a plain `git clone` gives you everything. Contributor rules are in [AGENTS.md](AGENTS.md).
+
+Checks:
+
+```bash
+bash scripts/test-skills.sh            # add --static for the offline half, --plan to preview
 bash scripts/test-codex-skills.sh
+python scripts/test-hooks.py
 ```
 
-It verifies that all ten `.agents/skills` entries resolve to the shared source
-folders, that `$spark-steering` stays explicit-only, and that the
-Codex installer makes a disposable copy. It does not invoke a Codex model, so a
-passing result establishes discovery and installation shape—not model behavior.
+[hooks/evidence-first.md](hooks/evidence-first.md) is the exact text the study measured. If you change it, measure again.
 
-## Honest bits
+History is in [RELEASE-NOTES.md](RELEASE-NOTES.md). The release rules are in [AGENTS.md](AGENTS.md) under Releasing. How to verify a release is in [docs/release-integrity.md](docs/release-integrity.md).
 
-Things worth knowing before you rely on this:
+## Credits and licences
 
-- **Only tested on Windows.** The plugin install was run for real on Claude Code
-  CLI 2.1.214, Windows 10, and every skill loaded. Nobody has tried macOS or
-  Linux yet, so there may be traps this machine can't see. One narrow exception,
-  so it isn't mistaken for more than it is: `scripts/test-skills-paths.sh` and
-  `test-skills.sh --plan` were run in a Linux userland (WSL 2.6.3.0,
-  Ubuntu-24.04) on 2026-08-06 and pass there. That exercises the path decision
-  and nothing else — no plugin was installed and no skill was loaded on Linux.
-- **The hooks are tested by pipe tests, not yet in a live install.**
-  `scripts/test-hooks.py` runs each hook through its wrapper with a test event
-  (14 tests, Windows with Git Bash, 6 December 2026). The plugin itself has not
-  yet been installed from this repository and run in a fresh session.
-- **The evidence-first result is one practice study.** One model, one invented
-  framework, 60 twin pairs, judged by Claude models. It shows an instruction
-  was enough there; it is not a result across models.
-- **A skill that loads isn't proof of a skill that works.**
-  `scripts/test-skills.sh` checks that each skill reaches the session. It can't
-  check whether Claude then does anything differently.
-- **Nobody has measured that these ten work better together than apart.** The
-  case for that is an argument about how they fit, not a result.
-- **`prompt-engineering` and `hypershot-protocol` aren't ours.** They're
-  [Matthew Murphy's](https://github.com/gusthemole) Lexideck curriculum, boiled
-  down into something you can install.
-- **`spark-steering` points at material kept elsewhere.** Its `references/`
-  cite a 373-item corpus that isn't in this repo, so those links won't open.
-- **`upsum`'s design hasn't been measured either.** Its additions follow the
-  evidence in `docs/upsum/evidence.md`, but nobody has run it long enough to know
-  whether it keeps a growing record honest.
+Repository prose, scripts and hooks are CC BY 4.0, (c) OpenCnid Labs, with Lexideck Dovetail additions (c) Matthew Murphy, Lexideck Technologies. See [LICENSE.md](LICENSE.md). Each skill carries its own licence in its folder. The root licence does not relicense them.
 
-**If the install fails on Windows** with `fetch-pack: invalid index-pack
-output`, that's a path length limit, not a network problem. Run this once and
-try again:
+| Component | Licence | Credit |
+| --- | --- | --- |
+| better-skill-creator | Apache-2.0, with NOTICE | Derived from Anthropic's skill-creator (anthropics/skills), substantially modified. |
+| prompt-engineering | CC BY 4.0 | OpenCnid Labs. Method from Matthew Murphy's curriculum "Talking to AIs Effectively". |
+| hypershot-protocol | CC BY 4.0 | OpenCnid Labs. Technique by Matthew Murphy. |
+| judge-composition | CC BY 4.0 | OpenCnid Labs (Cnid). Fork additions by Matthew Murphy with Claude. See [CREDITS.md](skills/judge-composition/CREDITS.md). |
+| self-play, spark-steering, subagent-composition | CC BY 4.0 | OpenCnid Labs. |
+| upsum | CC BY 4.0 | OpenCnid Labs. Concept and additions by Matthew Murphy. |
+| project-dev, project-docs | CC BY 4.0 | Matthew Murphy, Lexideck Technologies, written with Claude. |
 
-```bash
-git config --global core.longpaths true
-```
+Dovetail is by [OpenCnid Labs](https://github.com/OpenCnid) (Cnid), and seven of the ten skills carry an OpenCnid Labs licence. The folder layout, manifest discovery and hook wrapper follow [obra/superpowers](https://github.com/obra/superpowers). [docs/provenance.md](docs/provenance.md) lists source repositories and commits.
 
-(One skill carries deep test files. Its longest path is 136 characters, leaving
-62 to spare under a default `~/.claude` — a long username or a deep
-`CLAUDE_CONFIG_DIR` uses that up. Measured 2026-08-05; re-measure rather than
-trusting the number.)
-
-## Credits
-
-Dovetail and six of its skills are by **[OpenCnid Labs](https://github.com/OpenCnid)** (Cnid); this fork starts from Dovetail commit `356c096` (4 September 2026). `project-dev`, `project-docs`, the hooks and the judge-composition additions are by Matthew Murphy (Lexideck Technologies), written with Claude.
-
-
-The prompt-engineering toolkit and the hypershot technique are
-**[Matthew Murphy's](https://github.com/gusthemole)** Lexideck curriculum. The
-idea that a variable's name can carry its own instructions is his.
-
-The SPARK axes come from [arXiv:2508.01581](https://arxiv.org/abs/2508.01581).
-The Claude Code behaviour these skills describe is Anthropic's, documented at
-[code.claude.com/docs](https://code.claude.com/docs).
-
-## License
-
-[CC BY 4.0](LICENSE.md) © OpenCnid Labs; additions © Matthew Murphy, Lexideck Technologies. Each skill also carries its own
-license in its own folder.
-
----
-
-<div align="center">
-<sub>Cut to fit. No glue.</sub>
-</div>
+Lexideck Dovetail is not affiliated with, endorsed by, or supported by Anthropic.
