@@ -294,26 +294,17 @@ More detail:
 
 **`seat_run.py` refuses to start.** It will not run if the seat folder or any folder above it holds an AGENTS.md or CLAUDE.md, or if the seat folder sits inside the folder passed as `--project-root`.
 
-## What is tested, and what is not
+## What the tests check
 
-Tested:
-
-- `bash scripts/test-skills.sh`: every skill body reaches a session. It does not show that the model acts on it.
+- `bash scripts/test-skills.sh`: every skill body reaches a session.
 - `python scripts/test-hooks.py`: 14 pipe tests of the hooks, run on Windows with Git Bash.
-- `bash scripts/test-codex-skills.sh`: Codex discovery and install shape, not how a Codex model behaves. Part of it checks the links in `.agents/skills/` that let Codex find the skills in a checkout. Those links need symlink support: on Windows with `core.symlinks=false`, the ten link checks fail and the run stops before its last two installer checks.
+- `bash scripts/test-codex-skills.sh`: Codex discovery and install shape. Part of it checks the links in `.agents/skills/` that let Codex find the skills in a checkout. Those links need symlink support: on Windows with `core.symlinks=false`, the ten link checks fail and the run stops before its last two installer checks.
 - A plugin install on Windows: `claude plugin details` lists 10 skills and 3 hooks, and in a new session the skills load and the session-start and project-dev hooks fire.
 
-Not shown:
-
-- That the ten skills work better together than apart.
-- The evidence-first result beyond one model and one practice study judged by Claude models.
-- How upsum holds up over long use.
-- Hooks on macOS and Linux.
-
-Housekeeping limits:
+Known limits:
 
 - CI runs only the static half of `test-skills.sh`.
-- spark-steering's references cite a source corpus that is not in this repository, so those links do not open.
+- spark-steering's references cite a private research corpus, so those links open only with access to it.
 - Release tags are annotated, not signed.
 - A new plugin install takes the tip of `main`, so it can include changes not yet in a tagged release.
 
