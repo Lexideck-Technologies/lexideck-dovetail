@@ -1,10 +1,32 @@
 # License
 
-The prose in this repository — the README, this file, the scripts, and the hooks under `hooks/` — is
-licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**:
+This file licenses the material in this repository that sits outside `skills/`:
+
+- the root files: `README.md`, `AGENTS.md`, `RELEASE-NOTES.md`, this file, and
+  the repository configuration (`.github/`, `.gitattributes`, `.gitignore`,
+  `.version-bump.json`);
+- the plugin manifests under `.claude-plugin/` (the links under `.agents/skills/`
+  point into `skills/` and take each skill's licence);
+- `assets/` and `scripts/`;
+- the hooks under `hooks/`, except `hooks/run-hook.cmd`;
+- the parts of `docs/` that do not document a single skill: `docs/provenance.md`,
+  `docs/release-integrity.md` and `docs/evidence-first/`.
+
+That material is licensed under **Creative Commons Attribution 4.0
+International (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/
 
 (c) OpenCnid Labs. Lexideck Dovetail additions (c) Matthew Murphy, Lexideck Technologies.
+
+**`docs/<skill>/` carries the licence of `skills/<skill>/`.** The research,
+probes and records in `docs/<skill>/` document that skill and are licensed
+with it. A copy of a skill under `docs/self-play/vendor/<skill>/` carries that
+skill's licence too.
+
+**`hooks/run-hook.cmd` is MIT.** Its code is obra/superpowers'
+`hooks/run-hook.cmd` (https://github.com/obra/superpowers), Copyright (c) 2025
+Jesse Vincent, with its comments rewritten. The full MIT notice is at the head
+of the file. CC BY 4.0 does not apply to it.
 
 ## What this license does not cover
 

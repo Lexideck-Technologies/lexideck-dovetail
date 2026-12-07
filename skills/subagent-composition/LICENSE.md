@@ -1,7 +1,7 @@
 # License
 
-The prose in this repository — the README, the findings, the methodology
-documents, and the skill itself — is licensed under **Creative Commons
+The files in this folder (`SKILL.md`, `hooks/hooks.json`,
+`references/provenance.md` and `.claude-plugin/plugin.json`) are licensed under **Creative Commons
 Attribution 4.0 International (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/
 
@@ -10,6 +10,11 @@ https://creativecommons.org/licenses/by/4.0/
 You are free to share and adapt this material for any purpose, including
 commercially, provided you give appropriate credit, link to the license, and
 indicate if changes were made.
+
+The findings, the probe methodology and the probes are in
+`docs/subagent-composition/` in the Lexideck Dovetail repository
+(https://github.com/Lexideck-Technologies/lexideck-dovetail) and carry this
+licence.
 
 ## What this license does not cover
 

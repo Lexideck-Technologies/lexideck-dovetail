@@ -127,4 +127,4 @@ If the session publishes, also check that the install path works from a clean di
 
 ## Lineage
 
-The concept is Matthew Murphy's, from Lexideck's working practice: append everything, then summarize at a resolution that decays with age, so the word count stays honest. OpenCnid Labs wired it into a skill and wrote the checks ([OpenCnid/upsum](https://github.com/OpenCnid/upsum), now part of Dovetail). Lexideck Dovetail 0.5.1 generalized it to any record a later reader picks up, adding the held items, footing marks and the check before adopting; the evidence behind those additions is in `docs/upsum/evidence.md`.
+The concept is Matthew Murphy's, from Lexideck's working practice: append everything, then summarize at a resolution that decays with age, so the word count stays honest. OpenCnid Labs wired it into a skill and wrote the checks ([cnidrs/upsum](https://github.com/cnidrs/upsum), now part of Dovetail). Lexideck Dovetail 0.5.1 generalized it to any record a later reader picks up, adding the held items, footing marks and the check before adopting; the evidence behind those additions is in `docs/upsum/evidence.md`.

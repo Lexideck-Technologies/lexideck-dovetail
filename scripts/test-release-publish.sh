@@ -482,9 +482,8 @@ for required in ("creation", "update", "deletion", "non_fast_forward"):
         faults.append(f"no '{required}' rule — that route to a tag is open")
 
 # An actor id of 0 is the shape of a placeholder somebody meant to fill in, and
-# importing one grants bypass to nothing while looking configured. An empty list
-# is the honest starting state: it fails closed, and AGENTS.md says to add the
-# App after import.
+# importing one grants bypass to nothing while looking configured. This fork's
+# list holds the Admin repository role (actor_id 5); AGENTS.md says so.
 for actor in ruleset.get("bypass_actors") or []:
     if not actor.get("actor_id"):
         faults.append("a bypass actor has no actor_id — that is a placeholder, not an identity")

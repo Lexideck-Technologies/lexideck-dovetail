@@ -1,7 +1,7 @@
 # AGENTS.md
 
 > Instructions for AI agents working in or consuming this repository. Human?
-> The [README](README.md) is friendlier, and has pictures.
+> The upstream [README](https://github.com/cnidrs/self-play/blob/main/README.md) is friendlier, and has pictures.
 
 ## What this repo is
 

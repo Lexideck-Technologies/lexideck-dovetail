@@ -9,3 +9,11 @@ https://creativecommons.org/licenses/by/4.0/
 You are free to share and adapt this material for any purpose, including
 commercially, provided you give appropriate credit, link to the license, and
 indicate if changes were made.
+
+## What this license does not cover
+
+The **hypershot technique** that this skill deploys is the work of
+[Matthew Murphy](https://github.com/gusthemole), published as the Lexideck
+prompt engineering curriculum. This skill's contribution is the deployed
+artifact; the curriculum is the canonical authority on the technique. Credit
+the source of the method, not just the application. See `CREDITS.md`.

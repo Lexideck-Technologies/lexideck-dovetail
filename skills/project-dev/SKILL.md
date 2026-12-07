@@ -147,4 +147,4 @@ Report as project-docs asks, and add: the stage, the panel record path, whether 
 
 ## Lineage
 
-Designed by Matthew Murphy (Lexideck Technologies), written with Claude, December 2026. First run end to end on a small practice study (summary in the repository at `docs/evidence-first/STUDY.md`), where every panel passed after one fix round.
+Designed by Matthew Murphy (Lexideck Technologies), written with Claude, December 2026. First run end to end on a small practice study (summary in the repository at `docs/evidence-first/STUDY.md`), whose results a judge panel audited before they were reported.

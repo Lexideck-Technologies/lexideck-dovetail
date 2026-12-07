@@ -321,9 +321,9 @@ which reads judgment-relevant structure from the stream. The owner's
 ruling: this convergence is the purpose — **the assumption is tested
 empirically, not argued**; the judge experiments are the suitability
 tests and will be iteratively refined in use. The collaborator's
-framing (recorded as claimant position, not panel finding): the same
-conceptual overlay (UIT-IEG, which predicted the U-neuron) predicts
-this research aligns. If holism wins, the three entries fall together;
+framing (recorded as claimant position, not panel finding): his
+conceptual overlay predicts this research aligns. If holism wins, the
+three entries fall together;
 if decomposability wins, the core stands on demonstrated ground.
 
 **External-verification ruling (owner lean, exercised in the game):**

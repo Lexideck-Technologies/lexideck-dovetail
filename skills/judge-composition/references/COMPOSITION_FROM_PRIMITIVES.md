@@ -115,7 +115,7 @@ the topology you have, and the requirement it must satisfy is
 **coverage** — *"we need total coverage!"* The house already holds the
 other half of this: sections glue only where they agree, and
 disagreement is an output rather than an average (S10's sheaf-style
-gluing; IEG law L4; R-30's no-global-section outcome).
+gluing; the S13 teaching record's law L4; R-30's no-global-section outcome).
 
 Read that way, the design falls out:
 

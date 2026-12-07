@@ -851,12 +851,14 @@ fi
 
 # 6. The one that needed a new script. A run is recorded against the SHA it ran
 # on, so `head_sha` is the whole check: it cannot be satisfied by a green
-# ancestor. `status=success` on a workflow run is the run's conclusion, and the
-# matrix reports one run, so both legs are covered by one answer.
+# ancestor. The matrix reports one run, so its conclusion covers both legs.
+# The query leaves out `status=success` and filters on `.conclusion` in jq:
+# GitHub's status filter lagged a finished run by more than fourteen minutes
+# (measured 2026-12-07), while the run's own conclusion was already set.
 echo
 if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
-  runs="$(gh api "repos/{owner}/{repo}/actions/workflows/checks.yml/runs?head_sha=${SHA}&status=success" \
-    --jq '.workflow_runs | length' 2>/dev/null || echo error)"
+  runs="$(gh api "repos/{owner}/{repo}/actions/workflows/checks.yml/runs?head_sha=${SHA}" \
+    --jq '[.workflow_runs[] | select(.conclusion == "success")] | length' 2>/dev/null || echo error)"
   case "$runs" in
     error)  note FAIL "could not read workflow runs for $SHA" ; fail=1 ;;
     0)      note FAIL "no successful 'checks' run on this exact SHA" ; fail=1 ;;

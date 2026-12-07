@@ -1,5 +1,5 @@
 {
-  "description": "Lexideck Dovetail hooks: the measured evidence-first instruction at session start, and project-dev reminders in projects that carry a project-dev.json. None of them blocks a tool call.",
+  "description": "Lexideck Dovetail hooks: the measured evidence-first instruction at session start, project-dev reminders in projects that carry a project-dev.json, and the companion-skill instruction when /subagent-composition is typed. None of them blocks a tool call or a command.",
   "hooks": {
     "SessionStart": [
       {
@@ -37,6 +37,20 @@
             "shell": "bash",
             "timeout": 10,
             "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.cmd\" project-dev milestones"
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "matcher": "^(lexideck-dovetail:)?subagent-composition$",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "statusMessage": "Loading composition companions",
+            "timeout": 5,
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"UserPromptExpansion\",\"additionalContext\":\"Before drafting any sub-agent prompt this session, invoke the prompt-engineering and hypershot-protocol skills via the Skill tool. Both, before the first prompt bytes are written. If either is not installed, note it once and continue without it.\"}}'"
           }
         ]
       }

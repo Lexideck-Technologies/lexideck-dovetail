@@ -2,11 +2,13 @@
 
   python scripts/test-hooks.py
 
-Runs each hook the way Claude Code does, through hooks/run-hook.cmd under bash,
+Runs each hook the way Claude Code does, through hooks/run-hook.cmd under bash
+(the subagent-composition hook is a one-line echo, run as its command string),
 with a JSON event on stdin, and checks the output. Needs bash on PATH.
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -142,6 +144,42 @@ class ProjectDev(unittest.TestCase):
         ev["tool_input"]["file_path"] = str(self.dir / "SPEC.md")
         _, out = run(["project-dev", "milestones"], ev)
         self.assertIsNone(ctx(out))
+
+
+def expansion_hook(path):
+    entry = json.loads(path.read_text(encoding="utf-8"))["hooks"]["UserPromptExpansion"][0]
+    return entry["matcher"], entry["hooks"][0]["command"]
+
+
+@unittest.skipUnless(BASH, "bash not on PATH")
+class SubagentCompositionExpansion(unittest.TestCase):
+    """The UserPromptExpansion hook: matcher on command_name, then the echoed directive, piped like the others."""
+
+    def setUp(self):
+        self.matcher, self.command = expansion_hook(HOOKS / "hooks.json")
+
+    def test_matcher_takes_bare_and_plugin_names_only(self):
+        # A matcher with ":" or "^" is a JavaScript regex; Python's re reads this one the same way.
+        for name in ("subagent-composition", "lexideck-dovetail:subagent-composition"):
+            self.assertTrue(re.search(self.matcher, name), name)
+        for name in ("lexideck-dovetail:judge-composition", "other:subagent-composition", "subagent-composition-x"):
+            self.assertFalse(re.search(self.matcher, name), name)
+
+    def test_injects_the_companion_directive(self):
+        event = {"hook_event_name": "UserPromptExpansion", "expansion_type": "slash_command",
+                 "command_name": "lexideck-dovetail:subagent-composition", "command_source": "plugin"}
+        r = subprocess.run([BASH, "-c", self.command], input=json.dumps(event).encode(), capture_output=True, timeout=30)
+        self.assertEqual(r.returncode, 0)
+        obj = json.loads(r.stdout.decode("utf-8"))
+        self.assertEqual(obj["hookSpecificOutput"]["hookEventName"], "UserPromptExpansion")
+        self.assertNotIn("decision", obj)
+        text = ctx(r.stdout.decode("utf-8"))
+        self.assertIn("prompt-engineering", text)
+        self.assertIn("hypershot-protocol", text)
+
+    def test_same_directive_as_the_skill_copy(self):
+        _, nested = expansion_hook(ROOT / "skills" / "subagent-composition" / "hooks" / "hooks.json")
+        self.assertEqual(self.command, nested)
 
 
 if __name__ == "__main__":

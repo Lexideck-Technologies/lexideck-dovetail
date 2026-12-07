@@ -4,7 +4,7 @@ Credits for the Lexideck Dovetail fork of this skill.
 
 ## Original skill
 
-**Judge Composition** by OpenCnid Labs (Cnid), licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/. Original repository: https://github.com/OpenCnid/judge-composition, carried into Dovetail (cloned from https://github.com/cnidrs/dovetail; homepage https://github.com/OpenCnid/dovetail). Lexideck Dovetail starts from Dovetail commit 356c096a21f1eed35659fea577c10f51d2970c13 (4 September 2026). The prose in this skill and in `references/` derives from that work; changes are listed below.
+**Judge Composition** by OpenCnid Labs (Cnid), licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/. Original repository: https://github.com/cnidrs/judge-composition, carried into Dovetail (cloned from https://github.com/cnidrs/dovetail; formerly OpenCnid/dovetail). Lexideck Dovetail starts from Dovetail commit 356c096a21f1eed35659fea577c10f51d2970c13 (4 September 2026). The prose in this skill and in `references/` derives from that work; changes are listed below.
 
 ## Lexideck sources the skill rests on
 
@@ -18,3 +18,4 @@ Credits for the Lexideck Dovetail fork of this skill.
 - 6 December 2026: headless seats (`scripts/seat_run.py`, Step 5 § Substrate: headless seats); the `evidence` and `changes` schema fields; the model-free verdict filter (`scripts/verdict_filter.py`, Step 7). Built by Matthew Murphy with Claude (Opus 5.5).
 - 6 December 2026: `seat_run.py` takes `--project-root` (repeatable) and refuses a seat folder inside any of them, in place of a fixed path.
 - 7 December 2026: rewrite for directness; J4 Proportion seat; the audit seat renumbered J5; `empty_objection` audit class; `published text` as a material `changes` value (schema and `verdict_filter.py`); evidence-first block in every seat; anchor shape and gate from the 6 and 7 December panels. Requested by Matthew Murphy, written with Claude (Opus 5.5).
+- 7 December 2026: review fixes. The `SKILL.md` description is a quoted YAML string, so strict parsers load it. The body is tightened to 19,600 characters, under the ~19,900-character surviving prefix, and the four Step 4 design checks moved to `references/decision-rule-checks.md`. Counts corrected: eight failure modes in `references/README.md`, five seats in `references/registry-parameters.md`, the mirror total in `SKILL.md`. References to an unpublished framework removed from three mirrors (`PROGRAM_CONTEXT.md`, `COMPOSITION_FROM_PRIMITIVES.md`, `JUDGE_COMPOSITION_GAME.md`), with their blob SHAs updated and the edit recorded in `references/README.md`. Requested by Matthew Murphy, written with Claude (Opus 5.5).
