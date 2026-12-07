@@ -48,7 +48,7 @@ Dovetail is a fork of [OpenCnid Labs' Dovetail](https://github.com/OpenCnid/dove
 - **Every session:** one short text at startup, after `/clear` and after compaction. The other two hooks stay silent unless a project has a `project-dev.json`. See [What the hooks do](#what-the-hooks-do-claude-code-plugin-only).
 - **Always-on cost:** about 2,240 tokens per session, by Claude Code's own estimate. Step 3 below shows your figure.
 - **Off switches:** one environment variable turns off the session text; `claude plugin disable` turns off everything. See [Update, turn off, remove](#update-turn-off-remove).
-- **Updates:** the plugin follows the tip of `main`, not release tags.
+- **Updates:** a new install gets the tip of `main`. An existing install updates only when the version number goes up. See [Update, turn off, remove](#update-turn-off-remove).
 
 ## Why you might want it
 
@@ -214,6 +214,8 @@ claude plugin marketplace update lexideck
 claude plugin update lexideck-dovetail@lexideck --scope user
 ```
 
+`claude plugin update` compares version numbers, so it installs a change only after the version in `.claude-plugin/plugin.json` goes up. To load a checkout directly for one session instead, Claude Code has `claude --plugin-dir <path-to-checkout>`.
+
 Turn off the whole plugin without removing it. `enable` brings it back.
 
 ```bash
@@ -313,7 +315,7 @@ Housekeeping limits:
 - CI runs only the static half of `test-skills.sh`.
 - spark-steering's references cite a source corpus that is not in this repository, so those links do not open.
 - Release tags are annotated, not signed.
-- The plugin route installs the tip of `main`, so it can include changes not yet in a tagged release.
+- A new plugin install takes the tip of `main`, so it can include changes not yet in a tagged release.
 
 ## For contributors
 
