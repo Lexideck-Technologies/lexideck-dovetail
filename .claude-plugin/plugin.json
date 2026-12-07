@@ -1,14 +1,14 @@
 {
-  "name": "dovetail",
-  "displayName": "Dovetail",
-  "version": "0.4.1",
-  "description": "Eight Claude Code skills that hold together by shape: author prompts without contaminating them, compose isolated sub-agents and judge panels, verify the result in a clean room without fooling yourself, and close the session so the next one starts from what actually happened.",
+  "name": "lexideck-dovetail",
+  "displayName": "Lexideck Dovetail",
+  "version": "0.5.0",
+  "description": "Dovetail's eight skills plus project-dev and project-docs, with hooks built in: the measured evidence-first instruction at session start, so judges and agents stop raising objections they cannot support, and project-dev's stage reminders. A fork of OpenCnid's Dovetail.",
   "author": {
-    "name": "OpenCnid Labs",
-    "url": "https://github.com/OpenCnid"
+    "name": "Lexideck Technologies (Matthew Murphy)",
+    "url": "https://github.com/Lexideck-Technologies"
   },
-  "homepage": "https://github.com/OpenCnid/dovetail",
-  "repository": "https://github.com/OpenCnid/dovetail",
+  "homepage": "https://github.com/Lexideck-Technologies/lexideck-dovetail",
+  "repository": "https://github.com/Lexideck-Technologies/lexideck-dovetail",
   "license": "CC-BY-4.0",
   "keywords": [
     "prompt-engineering",
@@ -17,6 +17,8 @@
     "clean-room",
     "judge-panel",
     "skill-authoring",
-    "session-close"
+    "session-close",
+    "project-development",
+    "evidence-first"
   ]
 }

@@ -1,10 +1,10 @@
 # License
 
-The prose in this repository — the README, this file, and the scripts — is
+The prose in this repository — the README, this file, the scripts, and the hooks under `hooks/` — is
 licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/
 
-(c) OpenCnid Labs.
+(c) OpenCnid Labs. Lexideck Dovetail additions (c) Matthew Murphy, Lexideck Technologies.
 
 ## What this license does not cover
 

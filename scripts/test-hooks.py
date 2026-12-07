@@ -1,0 +1,146 @@
+"""Pipe tests for the plugin hooks (hooks/). Stdlib only.
+
+  python scripts/test-hooks.py
+
+Runs each hook the way Claude Code does, through hooks/run-hook.cmd under bash,
+with a JSON event on stdin, and checks the output. Needs bash on PATH.
+"""
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+import uuid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HOOKS = ROOT / "hooks"
+BASH = shutil.which("bash")
+
+
+def run(args, event=None, env=None):
+    e = dict(os.environ, **(env or {}))
+    r = subprocess.run([BASH, str(HOOKS / "run-hook.cmd"), *args], input=json.dumps(event or {}).encode(),
+                       capture_output=True, env=e, timeout=30)
+    return r.returncode, r.stdout.decode("utf-8")
+
+
+def ctx(out):
+    out = out.strip()
+    if not out:
+        return None
+    obj = json.loads(out)
+    assert "permissionDecision" not in json.dumps(obj), out
+    return obj["hookSpecificOutput"]["additionalContext"]
+
+
+def milestones(code="⬜", results="⬜"):
+    return ("# Milestones\n\n## Build\n\n- ✅ Parser.\n- " + code + " Code panel.\n\n## Test\n\n- " + results
+            + " Results panel.\n")
+
+
+@unittest.skipUnless(BASH, "bash not on PATH")
+class SessionStart(unittest.TestCase):
+    def test_injects_the_text_byte_for_byte(self):
+        code, out = run(["session-start"])
+        self.assertEqual(code, 0)
+        self.assertEqual(ctx(out), (HOOKS / "evidence-first.md").read_text(encoding="utf-8").rstrip("\n"))
+
+    def test_opt_out_is_silent(self):
+        code, out = run(["session-start"], env={"LEXIDECK_DOVETAIL_EVIDENCE_FIRST": "0"})
+        self.assertEqual((code, out.strip()), (0, ""))
+
+
+@unittest.skipUnless(BASH, "bash not on PATH")
+class ProjectDev(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        self.session = uuid.uuid4().hex
+        self.write_config()
+        (self.dir / "MILESTONES.md").write_text(milestones(), encoding="utf-8")
+
+    def tearDown(self):
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def write_config(self, text=None):
+        cfg = {"milestones": "MILESTONES.md", "runs_root": ".", "result_run_patterns": [r"python \S*bench\S*\.py"],
+               "stages": {"code": "Code panel", "results": "Results panel"}}
+        (self.dir / "project-dev.json").write_text(text if text is not None else json.dumps(cfg), encoding="utf-8")
+
+    def bash_event(self, command, session=None):
+        return {"tool_name": "Bash", "tool_input": {"command": command}, "cwd": str(self.dir),
+                "session_id": session or self.session}
+
+    def test_code_open_reminds_once_per_session(self):
+        _, out = run(["project-dev", "run"], self.bash_event("python bench.py --out r.json"))
+        self.assertIn("code panel (stage 3) is open", ctx(out))
+        _, out = run(["project-dev", "run"], self.bash_event("python bench.py --out r.json"))
+        self.assertIsNone(ctx(out))
+
+    def test_probe_without_artifact_is_silent(self):
+        _, out = run(["project-dev", "run"], self.bash_event("python bench.py"))
+        self.assertIsNone(ctx(out))
+
+    def test_non_matching_command_is_silent(self):
+        _, out = run(["project-dev", "run"], self.bash_event("python other.py > x.txt"))
+        self.assertIsNone(ctx(out))
+
+    def test_results_open_without_and_with_prereg(self):
+        (self.dir / "MILESTONES.md").write_text(milestones(code="✅"), encoding="utf-8")
+        _, out = run(["project-dev", "run"], self.bash_event("python bench.py > r.txt"))
+        self.assertIn("no stage 4 pre-registration", ctx(out))
+        (self.dir / "PREREG_2026-12-06.md").write_text("x", encoding="utf-8")
+        _, out = run(["project-dev", "run"], self.bash_event("python bench.py > r.txt"))
+        self.assertIn("results panel (stage 4) audits", ctx(out))
+
+    def test_all_closed_is_silent(self):
+        (self.dir / "MILESTONES.md").write_text(milestones(code="✅", results="✅"), encoding="utf-8")
+        _, out = run(["project-dev", "run"], self.bash_event("python bench.py --out r.json"))
+        self.assertIsNone(ctx(out))
+
+    def test_no_config_is_silent(self):
+        (self.dir / "project-dev.json").unlink()
+        code, out = run(["project-dev", "run"], self.bash_event("python bench.py --out r.json"))
+        self.assertEqual((code, ctx(out)), (0, None))
+
+    def test_malformed_config_fails_open(self):
+        self.write_config("{not json")
+        code, out = run(["project-dev", "run"], self.bash_event("python bench.py --out r.json"))
+        self.assertEqual((code, ctx(out)), (0, None))
+
+    def test_missing_milestones_fails_open(self):
+        (self.dir / "MILESTONES.md").unlink()
+        code, out = run(["project-dev", "run"], self.bash_event("python bench.py --out r.json"))
+        self.assertEqual((code, ctx(out)), (0, None))
+
+    def edit_event(self, old, new):
+        return {"tool_name": "Edit", "session_id": self.session, "cwd": str(self.dir),
+                "tool_input": {"file_path": str(self.dir / "MILESTONES.md"), "old_string": old, "new_string": new}}
+
+    def test_panel_box_checked_without_outcome(self):
+        (self.dir / "MILESTONES.md").write_text(milestones(code="✅"), encoding="utf-8")
+        _, out = run(["project-dev", "milestones"], self.edit_event("- ⬜ Code panel.", "- ✅ Code panel."))
+        self.assertIn("no OUTCOME.md is in code-audit/run/", ctx(out))
+
+    def test_panel_box_checked_with_outcome_is_silent(self):
+        (self.dir / "code-audit" / "run").mkdir(parents=True)
+        (self.dir / "code-audit" / "run" / "OUTCOME.md").write_text("x", encoding="utf-8")
+        (self.dir / "MILESTONES.md").write_text(milestones(code="✅"), encoding="utf-8")
+        _, out = run(["project-dev", "milestones"], self.edit_event("- ⬜ Code panel.", "- ✅ Code panel."))
+        self.assertIsNone(ctx(out))
+
+    def test_removed_milestone_line(self):
+        (self.dir / "MILESTONES.md").write_text(milestones().replace("- ✅ Parser.\n", ""), encoding="utf-8")
+        _, out = run(["project-dev", "milestones"], self.edit_event("- ✅ Parser.\n- ⬜ Code panel.", "- ⬜ Code panel."))
+        self.assertIn("milestone line was removed", ctx(out))
+
+    def test_other_file_is_silent(self):
+        ev = self.edit_event("a", "b")
+        ev["tool_input"]["file_path"] = str(self.dir / "SPEC.md")
+        _, out = run(["project-dev", "milestones"], ev)
+        self.assertIsNone(ctx(out))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

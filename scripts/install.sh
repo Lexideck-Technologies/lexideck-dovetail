@@ -49,6 +49,8 @@ SKILLS=(
   "better-skill-creator:skills/better-skill-creator"
   "upsum:skills/upsum"
   "spark-steering:skills/spark-steering"
+  "project-dev:skills/project-dev"
+  "project-docs:skills/project-docs"
 )
 
 # ---------------------------------------------------------------- completeness

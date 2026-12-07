@@ -75,6 +75,8 @@ SKILLS=(
   "better-skill-creator:skills/better-skill-creator"
   "upsum:skills/upsum"
   "spark-steering:skills/spark-steering"
+  "project-dev:skills/project-dev"
+  "project-docs:skills/project-docs"
 )
 
 fail=0
@@ -353,7 +355,7 @@ if ! add_out="$(claude plugin marketplace add "$ROOT_NATIVE" 2>&1)"; then
   printf '%s\n' "$add_out" | sed 's/^/         /' >&2
   exit 2
 fi
-if ! install_out="$(claude plugin install dovetail@opencnid 2>&1)"; then
+if ! install_out="$(claude plugin install lexideck-dovetail@lexideck 2>&1)"; then
   echo "  live layer stopped: the pack did not install" >&2
   printf '%s\n' "$install_out" | sed 's/^/         /' >&2
   exit 2
@@ -418,7 +420,7 @@ for entry in "${SKILLS[@]}"; do
   # already-native path, it suppresses the automatic conversion the MSYS runtime
   # performs for a Win32 target, which is what the cygpath branch above is
   # making explicit rather than replacing.
-  out="$(MSYS_NO_PATHCONV=1 claude -p "/dovetail:$name" --output-format json 2>/dev/null || true)"
+  out="$(MSYS_NO_PATHCONV=1 claude -p "/lexideck-dovetail:$name" --output-format json 2>/dev/null || true)"
   sid="$(printf '%s' "$out" | sed -n 's/.*"session_id":"\([^"]*\)".*/\1/p')"
   tf="$(transcript_for "$sid")"
 
