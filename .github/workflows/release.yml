@@ -30,7 +30,7 @@
 #
 # What this is *not*, now that `release-publish.yml` exists: it is not what
 # stops a bad tag. It starts from `push: tags`, so the ref is on the remote
-# before this run is, and anything resolving `dovetail--v*` can fetch it while
+# before this run is, and anything resolving `lexideck-dovetail--v*` can fetch it while
 # these checks are still starting. This audits — it is the thing that notices a
 # tag which came from somewhere other than the publish workflow, which is
 # exactly the case a tag ruleset is meant to make impossible and worth watching
@@ -41,7 +41,7 @@ name: release
 
 on:
   push:
-    tags: ['dovetail--v*']
+    tags: ['lexideck-dovetail--v*']
   workflow_dispatch:
 
 # `actions: read` is the one addition over checks.yml: reading whether a run
@@ -86,7 +86,7 @@ jobs:
       # The tag reaches the script as an argument and never as text spliced into
       # this line. `github.ref_name` is whatever the pusher named the ref, and
       # `${{ }}` substitutes into the shell source *before* bash parses it, so a
-      # tag named `dovetail--v9.9.9$(id)` -- legal to git, and a match for the
+      # tag named `lexideck-dovetail--v9.9.9$(id)` -- legal to git, and a match for the
       # trigger above -- ran `id` on the runner with the workflow's token in the
       # environment. An `env:` value is data instead: the runner sets the
       # variable, and bash expands it quoted, without parsing what it holds.

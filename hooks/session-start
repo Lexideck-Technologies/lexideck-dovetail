@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+#
+# session-start: put the evidence-first instruction in context before any work.
+#
+# evidence-first.md is the instruction from a pre-registered practice study
+# (Claude Opus 5.5, 6 December 2026, 480 calls; docs/evidence-first/STUDY.md): with it, unsupported objections
+# fell from 5 to 2 replies in 120, the attribution gap closed, and accuracy held.
+# The text is injected byte for byte; a shortened version would be untested.
+#
+# Opt out: set LEXIDECK_DOVETAIL_EVIDENCE_FIRST=0.
+
+set -euo pipefail
+
+if [ "${LEXIDECK_DOVETAIL_EVIDENCE_FIRST:-1}" = "0" ]; then
+  exit 0
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+TEXT="${SCRIPT_DIR}/evidence-first.md"
+
+if [ ! -r "$TEXT" ]; then
+  printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"lexideck-dovetail: hooks/evidence-first.md is missing; the plugin is installed incompletely."}}\n'
+  exit 0
+fi
+
+body="$(cat "$TEXT")"
+
+# Escape for a JSON string. Backslashes first, or the added escapes are re-escaped.
+escape_for_json() {
+  # Replacements come from variables: under bash 5.2's patsub_replacement a
+  # literal backslash in the replacement text is consumed, and "\n" became "n".
+  local s="$1" bs='\' q='"'
+  s="${s//"$bs"/$bs$bs}"
+  s="${s//"$q"/$bs$q}"
+  s="${s//$'\n'/${bs}n}"
+  s="${s//$'\r'/${bs}r}"
+  s="${s//$'\t'/${bs}t}"
+  printf '%s' "$s"
+}
+
+escaped="$(escape_for_json "$body")"
+
+# printf rather than a heredoc: bash 5.3+ hangs on heredocs in this position.
+printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$escaped"

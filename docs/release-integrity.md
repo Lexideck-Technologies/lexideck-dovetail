@@ -137,7 +137,7 @@ files, but a release asset is not a tracked file — it is whatever the build
 wrote — so the manifest must be generated from the same bytes that are uploaded,
 in the same job, and never regenerated from a checkout afterwards.
 
-## 3. The GitHub ruleset for `dovetail--v*` tags
+## 3. The GitHub ruleset for `lexideck-dovetail--v*` tags
 
 `.github/rulesets/dovetail-release-tags.json` is the ruleset as a reviewable
 file. **GitHub imports that file; it never reads it from this repository.** The
@@ -186,7 +186,7 @@ have either without the other.
 | | protects | against | where configured |
 |---|---|---|---|
 | branch protection | `main` | merging work the checks did not run on | repository settings; see `AGENTS.md` "The branch protecting the gate" |
-| tag ruleset | `refs/tags/dovetail--v*` | a release tag nobody's gate produced | repository settings; file at `.github/rulesets/` |
+| tag ruleset | `refs/tags/lexideck-dovetail--v*` | a release tag nobody's gate produced | repository settings; file at `.github/rulesets/` |
 
 Branch protection on `main` says nothing about tags: a tag is a pointer and can
 be pushed by hand at any commit, protected branch or not. Tag protection says

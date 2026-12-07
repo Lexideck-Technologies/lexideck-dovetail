@@ -5,9 +5,12 @@
 
 ## What this repo is
 
-**The source of truth for eight skills**, in one repository, plus a plugin
-manifest and the scripts that install and test them. No hooks: see below for
-why, and for what it would take to add one.
+**The source of truth for ten skills**, in one repository, plus a plugin
+manifest, pack-wide hooks, and the scripts that install and test them.
+
+This is Lexideck Dovetail, a fork of OpenCnid's Dovetail at commit `356c096`. It
+adds `project-dev`, `project-docs`, headless seats and a verdict filter in
+`judge-composition`, and the hooks described below.
 
 ## Codex support
 
@@ -40,7 +43,7 @@ breaks the verification the recording exists for.
 
 ## The gate binds work in this repository
 
-Across OpenCnid, a session that authors bytes which will enter a model's context
+This fork keeps upstream's house rule. Across OpenCnid, a session that authors bytes which will enter a model's context
 as instruction invokes **`prompt-engineering`** and **`hypershot-protocol`**
 first — via the Skill tool, in the session doing the writing, before its first
 authored byte — and authors against them. A README that agents read, a manifest
@@ -76,7 +79,25 @@ installing it so it can be invoked does.
   enumerates every skill explicitly, and `test-skills.sh` counts its list against
   the directories on disk — so a skill added to one and not the other fails
   loudly instead of installing on one route and not the other.
-- **This pack ships no hooks, and adding one is harder than it looks.** A
+- **This pack ships pack-wide hooks in `hooks/hooks.json`, and only the plugin
+  route carries them.** Three, none of which denies a tool call or sets a
+  permission decision, and all of which fail open:
+  - `SessionStart`: `hooks/session-start` injects `hooks/evidence-first.md`
+    byte for byte. That text is the instruction measured in a pre-registered
+    practice study (Claude Opus 5.5, 6 December 2026; `docs/evidence-first/STUDY.md`); a shortened version
+    would be untested, so edit it only with a new measurement. About 2,400
+    characters a session; `LEXIDECK_DOVETAIL_EVIDENCE_FIRST=0` turns it off.
+  - `PreToolUse` on `Bash|PowerShell` and `PostToolUse` on `Write|Edit`:
+    `hooks/project-dev` runs `hooks/project_dev_hooks.py`, which acts only
+    where a `project-dev.json` sits at or above the working folder or the
+    edited file. Design: `docs/project-dev/hooks-design.md`.
+  - `hooks/run-hook.cmd` is the polyglot wrapper from `0.3.x`, restored.
+    `scripts/test-hooks.py` pipe-tests every hook through it.
+
+  The `install.sh` route copies skill directories only, so it installs no
+  hooks. Upstream's reasoning on hook placement still holds:
+
+- **Adding a hook is harder than it looks.** A
   skill's own `.claude-plugin/plugin.json` and `hooks/` are honoured only where
   that directory is a plugin in its own right — the `install.sh` route, where it
   lands in `~/.claude/skills/<name>/` and auto-loads as `<name>@skills-dir`.
@@ -88,7 +109,10 @@ installing it so it can be invoked does.
   There was such a hook until `0.4.0`, injecting an entry skill on
   `SessionStart`. It was removed because it cost about 576 tokens of every
   session to carry one fact nothing else carried — that `upsum` exists — while
-  `upsum` is deliberately invisible so that it *does not* volunteer itself. The
+  `upsum` is deliberately invisible so that it *does not* volunteer itself.
+  This fork brings a `SessionStart` hook back for a different reason: the
+  evidence-first instruction has to be in context before the first reply, and
+  it is the one pack-wide rule with a measurement behind it. The
   companion rule it also carried is held by the four skills that author prompt
   bytes, in their own bodies, at no recurring cost. Probed on CLI 2.1.214,
   Windows 10; `git log` has the mechanism if a real pack-wide need appears.
@@ -513,7 +537,7 @@ worse than a tag nobody announced.
 **None of that stops a tag pushed by hand, and nothing committed here can.**
 That is a GitHub tag ruleset, configured in settings.
 `.github/rulesets/dovetail-release-tags.json` carries it as a reviewable file —
-target `tag`, enforcement `active`, `refs/tags/dovetail--v*`, and the `creation`,
+target `tag`, enforcement `active`, `refs/tags/lexideck-dovetail--v*`, and the `creation`,
 `update`, `deletion` and `non_fast_forward` rules — but GitHub imports that file
 rather than reading it, so the two stay in step only while somebody re-imports
 after a change. It ships with an empty bypass list, which fails closed: until the
@@ -570,10 +594,10 @@ dispatch launched from a tag ref reports `ref_type: tag` too, so `ref_type`
 cannot tell a dispatch from a push.
 
 **The tag name is input, and the gate treats it as such.** A tag has to read
-`dovetail--v<major>.<minor>.<patch>`, optionally `-<prerelease>`; anything else
+`lexideck-dovetail--v<major>.<minor>.<patch>`, optionally `-<prerelease>`; anything else
 exits 2 before a manifest is opened. That is narrower than `git` — `git` will
-happily create `dovetail--v9.9.9$(id)`, which matches the workflow's
-`dovetail--v*` trigger — and the narrowness is the point. `release.yml` hands
+happily create `lexideck-dovetail--v9.9.9$(id)`, which matches the workflow's
+`lexideck-dovetail--v*` trigger — and the narrowness is the point. `release.yml` hands
 the tag to the script through `env: RELEASE_TAG` and expands it quoted, because
 `${{ }}` inside a `run:` body substitutes into the shell source before bash
 parses it, and a tag name is chosen by whoever pushes the tag.

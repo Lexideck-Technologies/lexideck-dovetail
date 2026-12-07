@@ -5,7 +5,7 @@
 # `check-release.sh` answers "should this have shipped?". It is the right
 # question and it is asked too late: `release.yml` runs on `push: tags`, so by
 # the time it has an answer the ref is on the remote and anything resolving
-# `dovetail--v*` can already fetch it. A tag is not a proposal -- publishing it
+# `lexideck-dovetail--v*` can already fetch it. A tag is not a proposal -- publishing it
 # *is* the release, and a gate downstream of publication can only report.
 #
 # So this is the other half: the thing that makes the tag. It exists to be the
@@ -57,7 +57,7 @@
 #
 # What this cannot do, stated plainly because the whole point is prevention:
 # nothing in this repository stops somebody with write access pushing
-# `dovetail--v9.9.9` by hand. Only a tag ruleset restricting creation to this
+# `lexideck-dovetail--v9.9.9` by hand. Only a tag ruleset restricting creation to this
 # workflow's identity does that. This script is what the ruleset makes the sole
 # route; without the ruleset it is merely the tidy one. See AGENTS.md.
 #

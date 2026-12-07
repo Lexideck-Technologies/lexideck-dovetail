@@ -45,7 +45,7 @@
 #
 # On what it will say about this pack today, so nobody reads a green run as more
 # than it is: measured 2026-08-06 on git-bash 5.2.37(msys), Windows 10, all five
-# published tags (`dovetail--v0.2.0` through `dovetail--v0.4.1`) are annotated
+# published tags (`lexideck-dovetail--v0.2.0` through `lexideck-dovetail--v0.4.1`) are annotated
 # tag objects carrying no signature block at all, and the publish route cannot
 # produce one — `publish-release.sh` creates the tag through
 # `gh api --method POST repos/{owner}/{repo}/git/tags`, which has no signing

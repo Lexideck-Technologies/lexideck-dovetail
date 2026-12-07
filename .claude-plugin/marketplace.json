@@ -1,20 +1,20 @@
 {
-  "name": "opencnid",
+  "name": "lexideck",
   "owner": {
-    "name": "OpenCnid Labs",
-    "url": "https://github.com/OpenCnid"
+    "name": "Lexideck Technologies (Matthew Murphy)",
+    "url": "https://github.com/Lexideck-Technologies"
   },
   "metadata": {
-    "description": "Skills that hold together by shape: author prompts without contaminating them, compose isolated sub-agents and judge panels, verify the result without fooling yourself, and close the session on purpose.",
-    "version": "0.4.1"
+    "description": "Lexideck Dovetail: skills for checking your own work, with hooks that keep judges and agents from raising objections they cannot support.",
+    "version": "0.5.0"
   },
   "plugins": [
     {
-      "name": "dovetail",
+      "name": "lexideck-dovetail",
       "source": "./",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "strict": true,
-      "description": "Eight skills for authoring prompts, composing isolated sub-agents, verifying what comes back without fooling yourself, and closing the session so the next one starts from what happened."
+      "description": "Ten skills for authoring prompts, composing sub-agents and judge panels, building projects in judged stages, and verifying what comes back, with evidence-first and project-dev hooks built in."
     }
   ]
 }

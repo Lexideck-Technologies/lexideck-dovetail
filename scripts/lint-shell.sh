@@ -66,7 +66,11 @@ echo
 if command -v shellcheck >/dev/null 2>&1; then
   echo "shellcheck ($(shellcheck --version | awk '/version:/{print $2}'))"
   for f in "${FILES[@]}"; do
-    if shellcheck -S warning "$f" >/dev/null 2>&1; then
+    # A polyglot .cmd cannot carry a shebang (cmd.exe reads line 1 too), so
+    # name the shell for it: bash, the same reading the parse pass verifies.
+    SC=(-S warning)
+    case "$f" in *.cmd) SC+=(-s bash) ;; esac
+    if shellcheck "${SC[@]}" "$f" >/dev/null 2>&1; then
       printf '  ok    %s\n' "$f"
     else
       printf '  WARN  %s\n' "$f"
@@ -77,7 +81,7 @@ if command -v shellcheck >/dev/null 2>&1; then
       # that reported a problem and then passed is worse than no lint at all.
       # awk rather than `| head -20` for the same reason: head closing the pipe
       # early is a second way to hand set -e a non-zero status.
-      shellcheck -S warning "$f" 2>&1 | awk 'NR <= 20 { print "        " $0 }' || true
+      shellcheck "${SC[@]}" "$f" 2>&1 | awk 'NR <= 20 { print "        " $0 }' || true
       fail=1
     fi
   done

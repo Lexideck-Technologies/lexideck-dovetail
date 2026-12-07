@@ -19,3 +19,14 @@ Research that is about a skill rather than part of it landed in
 | `better-skill-creator` | https://github.com/OpenCnid/better-skill-creator | `9cd7326eb792fc3cc7b44712e84a567acf2b29ea` |
 | `upsum` | https://github.com/OpenCnid/upsum | `c70c2761181838f92323fef888c5226525bc4b89` |
 | `spark-steering` | https://github.com/OpenCnid/spark-steering | `d00a82ce8687e884ab99d15782a9670914463144` |
+
+## Lexideck Dovetail
+
+Cloned from https://github.com/cnidrs/dovetail (whose manifests name https://github.com/OpenCnid/dovetail as homepage) at commit
+`356c096a21f1eed35659fea577c10f51d2970c13` (4 September 2026), on 6 December 2026.
+
+| skill or part | origin |
+|---|---|
+| `project-dev`, `project-docs` | written for this fork by Matthew Murphy (Lexideck Technologies) with Claude, adapted from his own working copies, with names, paths and private context removed |
+| `judge-composition` additions | headless seats (`scripts/seat_run.py`), `evidence` and `changes` fields, verdict filter (`scripts/verdict_filter.py`); listed in `skills/judge-composition/CREDITS.md` |
+| `hooks/` | `run-hook.cmd` restored from this repository's `0.3.x` history; the rest new in this fork |

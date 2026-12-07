@@ -1,4 +1,14 @@
-# Dovetail Release Notes
+# Lexideck Dovetail Release Notes
+
+## v0.5.0 (2026-12-06)
+
+**The first Lexideck Dovetail release: two skills, headless judge seats, and hooks.**
+
+- **`project-dev` and `project-docs`.** Four judged stages from sources to results, and one job per project document.
+- **`judge-composition`: headless seats and a verdict filter.** `scripts/seat_run.py` starts each seat as a fenced command-line session and records every tool call and any path outside its folder; `--project-root` refuses a seat folder inside the work under review. `scripts/verdict_filter.py` demotes drawbacks with no evidence or no consequence before the fix round.
+- **Hooks are back, on the plugin route only.** The evidence-first instruction at session start, byte for byte as measured, and project-dev's two reminders. None denies a tool call. `scripts/test-hooks.py`: 14 pipe tests pass.
+- **The session-start escaper is fixed.** Under bash 5.2's `patsub_replacement`, the restored `0.3.x` escaper turned each newline into a bare `n`; its replacements now come from variables.
+- **Not yet done:** a live install from this repository; macOS and Linux runs of the hooks; the release tag ruleset is a file here, not yet applied to the repository.
 
 ## v0.4.1 (2026-08-05)
 

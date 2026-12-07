@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#
+# project-dev: reminder hooks for projects run under the project-dev skill.
+# Acts only in a project with a project-dev.json; silent everywhere else.
+# Never denies a tool call and never sets a permission decision. Fails open:
+# no Python, or any error, means no output and exit 0.
+#
+# Usage (from hooks.json): project-dev run | project-dev milestones
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+for py in python3 python; do
+  if command -v "$py" >/dev/null 2>&1 && "$py" -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then
+    "$py" "${SCRIPT_DIR}/project_dev_hooks.py" "$@" 2>/dev/null
+    exit 0
+  fi
+done
+exit 0

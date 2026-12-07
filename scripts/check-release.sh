@@ -27,7 +27,7 @@
 #
 # They were one path, and the seam leaked. The no-tag form derived a tag name
 # from the manifests and then resolved it, so from the moment
-# `dovetail--v0.4.1` existed, `bash scripts/check-release.sh` printed "checking
+# `lexideck-dovetail--v0.4.1` existed, `bash scripts/check-release.sh` printed "checking
 # HEAD" and graded `313b9e4` -- the commit that tag already pointed at. Every
 # later commit on `main` carrying the same version inherited that verdict. It
 # is the 0.4.0 failure one layer up: not a stale release this time but a stale
@@ -117,7 +117,7 @@
 # working tree as the subject of the former, so an explicit tag was graded for
 # ancestry and CI on its own commit and for version and notes on whatever was
 # checked out. With the tree bumped to 0.5.0 and uncommitted, and
-# `dovetail--v0.5.0` pointing at a commit whose manifests say 0.4.1 and whose
+# `lexideck-dovetail--v0.5.0` pointing at a commit whose manifests say 0.4.1 and whose
 # notes have no 0.5.0 entry, all five checks there were then printed `ok`. That
 # is check 2's own "a tag that says 0.4.1 and installs 0.4.0", issued by the
 # gate that exists to refuse it. So the version-bearing files come out of the
@@ -126,7 +126,7 @@
 #
 # That fix moved the version and left the pack *name* behind, and the same shape
 # came back one field over. Check 2 compared only the version, and `$PLUGIN` was
-# read off the checkout, so `dovetail--v8.8.8` at a commit whose manifests say
+# read off the checkout, so `lexideck-dovetail--v8.8.8` at a commit whose manifests say
 # `otherpack` matched on the only half anybody looked at -- and checks 1, 4 and 5
 # have no opinion about which pack they are reading. Four `ok`s for a tag that
 # installs somebody else's pack. Check 2 now grades the whole tag, both halves
@@ -185,7 +185,7 @@
 #   bash scripts/check-release.sh                     # HEAD, as the tag the
 #                                                     #   manifests imply
 #   bash scripts/check-release.sh --head              # the same, said out loud
-#   bash scripts/check-release.sh dovetail--v0.4.1    # check an existing tag
+#   bash scripts/check-release.sh lexideck-dovetail--v0.4.1    # check an existing tag
 #   bash scripts/check-release.sh --strict            # any SKIP is a failure
 
 set -euo pipefail
@@ -231,7 +231,7 @@ if [ -z "$TAG" ]; then
 fi
 
 # The pack's own name, and the one thing here read from the checkout rather than
-# from the commit under test. It is what makes `dovetail--v0.4.1` a tag *this*
+# from the commit under test. It is what makes `lexideck-dovetail--v0.4.1` a tag *this*
 # pack could have issued -- a question about the convention this script enforces,
 # not about any one commit -- and parsing the tag needs it before there is a
 # resolved commit to read it from. The version goes the other way: it is a
@@ -239,8 +239,8 @@ fi
 PLUGIN="$("$PY" -c 'import json;print(json.load(open(".claude-plugin/plugin.json"))["name"])')"
 
 # The tag is the one input here that somebody else names, and `git` accepts far
-# more in a ref than this convention does: `dovetail--v9.9.9$(id)` is a legal
-# tag name and matches the release workflow's `dovetail--v*` trigger. Nothing in
+# more in a ref than this convention does: `lexideck-dovetail--v9.9.9$(id)` is a legal
+# tag name and matches the release workflow's `lexideck-dovetail--v*` trigger. Nothing in
 # this script evaluates it -- every use below is quoted, and the workflow now
 # hands it over in an environment variable rather than splicing it into a
 # command line -- so this is the layer that means a tag whose shape cannot be
@@ -666,7 +666,7 @@ if [ "$HEAD_MODE" -eq 1 ]; then
   note ok "HEAD would ship $VERSION"
 # A tag is a pack and a version, and both halves have to be the commit's own.
 # The version half was the whole of this check, and the name half was compared
-# against nothing: `$PLUGIN` came off the checkout, so `dovetail--v0.4.1` at a
+# against nothing: `$PLUGIN` came off the checkout, so `lexideck-dovetail--v0.4.1` at a
 # commit whose manifests say `otherpack` matched on the only half that was
 # looked at, and checks 1, 4 and 5 have no opinion about which pack they are
 # reading. Four `ok`s for a tag that installs somebody else's pack -- this

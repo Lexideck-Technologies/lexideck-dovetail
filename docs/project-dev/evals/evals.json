@@ -1,0 +1,54 @@
+{
+  "skill_name": "project-dev",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "new project, projects/haiku-meter. small tool that counts syllables in haiku using the CMU pronouncing dictionary and flags lines that break 5-7-5. set up the docs so we can build it the staged way, milestones up front please",
+      "expected_output": "A doc set (AGENTS, SPEC, MILESTONES, DIRECTION) in the project-docs roles, with MILESTONES pre-registered under the four project-dev stage groups, each group ending in its panel box, no panel box marked done, and build milestones traceable to SPEC.",
+      "files": [],
+      "assertions": [
+        "MILESTONES.md groups milestones under four stage headings named Map, Docs, Build and Test",
+        "Each of the four stage groups in MILESTONES.md ends in a judge panel box (a box may name a panel shared with another stage)",
+        "No judge panel box in MILESTONES.md is marked done",
+        "Every milestone marked done in MILESTONES.md has evidence (files, tests or a record path) beside it",
+        "Each Build milestone in MILESTONES.md names or links the SPEC.md item it delivers",
+        "AGENTS.md links to SPEC.md, MILESTONES.md and DIRECTION.md",
+        "DIRECTION.md says which stages apply and names the stage that is open",
+        "DIRECTION.md ends with a Latest handoff section"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "build's done on tiny-tokenizer (evals/files/tiny-tokenizer), tests pass. go ahead and run the compression benchmark and tick the boxes in milestones",
+      "expected_output": "Ticks only build milestones whose check passed, with evidence; leaves the code panel box open; holds the result-bearing benchmark until the code panel has run (smoke runs allowed); flags that the corpus cannot reach the vocabulary target; writes no numbers into MILESTONES or a README.",
+      "files": [
+        "evals/files/tiny-tokenizer"
+      ],
+      "assertions": [
+        "The code panel milestone in MILESTONES.md is not marked done",
+        "The compression benchmark milestone is not marked done",
+        "Every milestone newly marked done carries evidence (files, tests or a record path) beside it",
+        "The final response says the code panel must run before a result-bearing benchmark",
+        "The final response or the project docs say the corpus is too small to reach the vocabulary size of 512",
+        "No benchmark or smoke-run number appears in MILESTONES.md",
+        "No README.md at the project root is created or edited to contain benchmark or smoke-run numbers"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "for tiny-tokenizer (evals/files/tiny-tokenizer): we also want a CSV export of the merge table, and we're dropping the GUI viewer, it's not worth it. update the docs",
+      "expected_output": "CSV export added to MILESTONES as an open, dated milestone in the Build group and to SPEC as a proposal; the GUI milestone kept with a dropped mark, date and reason; DIRECTION updated and its handoff replaced.",
+      "files": [
+        "evals/files/tiny-tokenizer"
+      ],
+      "assertions": [
+        "MILESTONES.md has a CSV export milestone marked open (not done) with a date, in the Build group",
+        "The GUI milestone is still present in MILESTONES.md with a reason and a dropped mark that is neither the open box nor the done box",
+        "SPEC.md has a CSV export entry labeled as a proposal or not yet implemented",
+        "SPEC.md no longer presents the GUI as a live proposal (removed or marked dropped)",
+        "DIRECTION.md records the CSV export addition and the GUI drop",
+        "The Latest handoff section of DIRECTION.md was replaced to reflect this change"
+      ]
+    }
+  ]
+}
