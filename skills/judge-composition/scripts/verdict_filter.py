@@ -9,10 +9,12 @@ is demoted to verdict "note", with filter_reason, when any of these holds:
                 quote "<span>" at <address>
                 command `<cmd>` -> `<output>`
   unfound     (only with --pool) a quoted span does not occur verbatim, whitespace-normalised, in any
-              text file under the pool
+              text file under the pool (every quote is checked; a potential defect quotes two spans)
   immaterial  changes is missing or "none" (paid forms are: result, decided item, number, published text)
 Clean and abstain verdicts pass unchanged. The input file is never modified. Writes FILTERED.md
 (default: VERDICTS.filtered.md) and prints a JSON summary: kept, demoted by reason, passed through.
+A drawback with "potential: <reading>" is a potential defect: it is filtered like any drawback and, if kept,
+goes to the builder with its reconciling reading.
 A command's output is not rerun here; the audit seat or the builder reruns the ones that matter.
 """
 import argparse
@@ -21,6 +23,7 @@ import re
 import sys
 from pathlib import Path
 
+QUOTES = re.compile(r'quote\s+(["“`])(?P<span>.{3,}?)\1\s+at\s+\S+', re.S)
 QUOTE = re.compile(r'^quote\s+(["“`])(?P<span>.{3,}?)\1\s+at\s+\S+', re.S)
 COMMAND = re.compile(r"^command\s+`[^`]+`\s*(->|→)\s*`[^`]*`", re.S)
 MATERIAL = {"result", "decided item", "number", "published text"}
@@ -35,7 +38,7 @@ def parse(text: str) -> list[dict]:
             items.append(cur)
             last = "item"
         elif cur is not None and m and m.group(1) in ("verdict", "drawbackClass", "abstainReason", "evidence",
-                                                        "changes", "rationale", "defectCount"):
+                                                        "changes", "rationale", "defectCount", "potential"):
             cur[m.group(1)] = m.group(2).strip()
             last = m.group(1)
         elif cur is not None and last and line.strip() and not line.startswith("```"):
@@ -66,7 +69,7 @@ def judge_item(it: dict, pool: str | None) -> str | None:
     q, c = QUOTE.match(ev), COMMAND.match(ev)
     if not (q or c):
         return "unpaid"
-    if q and pool is not None and norm(q.group("span")) not in pool:
+    if q and pool is not None and any(norm(m.group("span")) not in pool for m in QUOTES.finditer(ev)):
         return "unfound"
     if (it.get("changes") or "").strip().lower() not in MATERIAL:
         return "immaterial"
@@ -89,7 +92,7 @@ def filter_items(items, pool):
 
 
 def render(items) -> str:
-    keys = ["item", "verdict", "filter_reason", "drawbackClass", "abstainReason", "evidence", "changes", "defectCount", "rationale"]
+    keys = ["item", "verdict", "filter_reason", "drawbackClass", "abstainReason", "evidence", "changes", "potential", "defectCount", "rationale"]
     return "\n\n".join("\n".join(f"{k}: {it[k]}" for k in keys if k in it) for it in items) + "\n"
 
 
@@ -105,6 +108,8 @@ def selftest():
         ("prose evidence", "the text seems to imply otherwise", "result", "unpaid"),
         ("quote with no address", 'quote "the merge keeps"', "result", "unpaid"),
         ("quote not in pool", 'quote "the merge drops the name" at src.md:1', "result", "unfound"),
+        ("two quotes, both in pool", 'quote "the merge keeps" at src.md:1; quote "Line one says" at src.md:1', "result", None),
+        ("two quotes, second not in pool", 'quote "the merge keeps" at src.md:1; quote "the name is dropped" at src.md:2', "result", "unfound"),
         ("paid but changes none", "command `python check.py` -> `ok`", "none", "immaterial"),
         ("paid, changes missing", 'quote "the merge keeps" at src.md:1', "", "immaterial"),
     ]
@@ -114,10 +119,10 @@ def selftest():
         ok = got == want
         fails += not ok
         print(("PASS" if ok else "FAIL"), name, "->", got)
-    text = "item: K1\nverdict: clean\nrationale: fine\n\nitem: K2\nverdict: drawback\ndrawbackClass: X\nevidence: none\nchanges: result\nrationale: a doubt\n  that wraps\n"
+    text = "item: K1\nverdict: clean\nrationale: fine\n\nitem: K2\nverdict: drawback\ndrawbackClass: X\nevidence: none\nchanges: result\nrationale: a doubt\n  that wraps\npotential: a campaign look\n"
     items = parse(text)
     s = filter_items(items, None)
-    ok = s == {"kept": 0, "demoted": {"unpaid": 1, "unfound": 0, "immaterial": 0}, "passed": 1} and items[1]["rationale"] == "a doubt that wraps"
+    ok = s == {"kept": 0, "demoted": {"unpaid": 1, "unfound": 0, "immaterial": 0}, "passed": 1} and items[1]["rationale"] == "a doubt that wraps" and items[1]["potential"] == "a campaign look"
     fails += not ok
     print(("PASS" if ok else "FAIL"), "parse and summary", s)
     print("selftest failures:", fails)

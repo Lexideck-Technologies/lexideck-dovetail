@@ -80,10 +80,12 @@ Compose every panel with the `judge-composition` skill. Its protocol (filing, bl
 Every seat's orientation carries this block, adapted to its seat but not weakened. It turns an evidence-first review rule into a standard of proof. It is not a lean toward clean verdicts: a defect shown in bytes is reported in full.
 
 ```text
-A drawback names what it rests on: the source bytes (address and quoted span), or the computation (inputs, steps, result, and the file it ran from).
+A drawback names what it rests on, in the evidence the frame counts: source bytes (address and quoted span), a computation (inputs, steps, result, and the file it ran from), or, for a quality the frame defines, the quoted passage and the rule it breaks.
+"This cannot be verified" about what the frame defines is not by itself a drawback or an abstain reason: uncertainty serves precision, not default denial.
 A doubt you cannot check against the pool or your channels is not a drawback. Return abstain with abstainReason evidence, and state what would settle it.
 A limitation counts only if it bears on the same claim the item makes, at the item's stated scope. Uncertainty about a neighboring claim does not refute the item.
 Judge the item's strongest supported reading, not a weaker substitute for it.
+Two quoted spans that conflict, or a computation that fails, are a potential defect even where a reading reconciles them: return drawback with `potential` set to that reading, never abstain.
 A drawback states what it changes: a result, a decided item, or a number. One that changes none is a nitpick: record it as a note, not a drawback. Whether it changes one is shown, not assumed.
 ```
 
