@@ -28,7 +28,7 @@ Cloned from https://github.com/cnidrs/dovetail (whose manifests name OpenCnid/do
 | skill or part | origin |
 |---|---|
 | `project-dev`, `project-docs` | written for this fork by Matthew Murphy (Lexideck Technologies) with Claude, adapted from his own working copies, with names, paths and private context removed |
-| `judge-composition` additions | headless seats (`scripts/seat_run.py`), `evidence` and `changes` fields, verdict filter (`scripts/verdict_filter.py`); listed in `skills/judge-composition/CREDITS.md` |
+| `judge-composition` additions | headless seats (`scripts/seat_run.py`), `evidence`, `changes` and `potential` fields, verdict filter (`scripts/verdict_filter.py`), the frame section; listed in `skills/judge-composition/CREDITS.md` |
 | `upsum` (0.5.1) | concept by Matthew Murphy (credited in the archived cnidrs/upsum README); generalized in this fork with held items, footing marks, a check before adopting and the project-docs mapping; evidence in `docs/upsum/evidence.md` |
 | `hooks/` | `run-hook.cmd`: code from obra/superpowers `hooks/run-hook.cmd` (https://github.com/obra/superpowers, commit `31bbbe2dbb6ea718c410f1d858c7fdffb12ea678`), MIT, Copyright (c) 2025 Jesse Vincent, with comments rewritten in upstream Dovetail (`ef5440c`) and restored here from Dovetail's `0.3.x` history; the MIT notice was added at its head on 7 December 2026. The rest of `hooks/` is new in this fork |
 | `better-skill-creator` `eval-viewer/viewer.html` | low-vision palette (page background exactly 50% grey, dark panels with light text), `f329b5e`, 6 December 2026; marked in the file. Apache-2.0, as the rest of the skill |
