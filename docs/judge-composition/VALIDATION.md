@@ -118,7 +118,45 @@ inferred the setup.
 | A blatant filing rewrite is caught | A2 `drawback`, quotable both sides | Independent blind evaluator ruled ground truth first |
 | A faithful filing is not falsely flagged | A1 `clean` | Same seat, same definition, complete filing |
 | All cited records ship byte-for-byte | 13 mirrored records + `judge_panel.ts` in `references/`, plus `docs/origin-readme.md` — 15 mirrors in all | Blob SHA against the source at the recorded commit, compared rather than assumed |
-| The body fits the surviving prefix | `SKILL.md` at 19,888 characters against a ~19,900 limit | Counted with newline handling explicit, so CRLF is not undercounted |
+| The body fits the surviving prefix | `SKILL.md` at 19,880 characters against a ~19,900 limit | Counted with newline handling explicit, so CRLF is not undercounted |
+| A full panel cuts reflexive objections without losing recall | 0 of 84 panel runs against 23 of 84 for a plain judge; planted factual defects 119 of 120 against 120 of 120 | Pre-registered study, blind coding, 252 runs (§ Judge frame study) |
+
+## Judge frame study (8 December 2026)
+
+A pre-registered test of the frame section and the potential-defect rule, run before they merged. The record judged was a private first-person memory record, so its text and the planted errors are not published here.
+
+**Design.**
+- Three arms:
+  - one plain judge;
+  - the full panel with the frame section;
+  - the same panel without the frame section (an ablation copy, never merged).
+- Four Claude models: Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2.
+- 21 runs per model per arm, 252 in all. Each arm had 72 planted runs carrying two errors each, and 12 runs on the clean record.
+- Plants were kept only if, of eight blind readers, at most one found a reconciling reading natural.
+- Outcomes were counted on what reaches the builder:
+  - the plain judge's whole output;
+  - for the panels, the drawbacks `verdict_filter.py` kept, plus the audit seat's findings.
+- Coding was blind to arm and model:
+  - two coders, with a third on disagreement;
+  - three frame-aware auditors for every objection to the record's statements of feeling.
+
+**Results.**
+
+| Measure | Plain judge | Panel with frame | Panel without frame |
+|---|---|---|---|
+| Planted factual defects reaching the builder | 120 of 120 | 119 of 120 | 116 of 120 |
+| Runs with a reflexive objection to the record's feelings | 23 of 84 | 0 of 84 | 0 of 84 |
+| Objections reaching the builder | 2,095 | 466 | 350 |
+| Objections to dismiss per planted defect caught | 13.4 | 1.9 | 1.1 |
+
+- **Guard and primary.** The guard (the panel no more than 10 points below the plain judge on recall, and not significantly lower) passed. The primary (fewer reflexive runs) was significant: one-sided Fisher p = 2e-8, risk difference -27 points (95% CI -38 to -18).
+- **Mechanism.** Of the panel's kept items that touched a planted error, 207 of 218 arrived as potential defects, with the reconciling reading attached. An earlier version without this rule lost recall: seats saw the defect and abstained on the reading.
+- **The ablation.** The prediction that the frame section would reduce reflexive objections further was not met: both panels reached zero. The frame section caught 6 more planted errors across all six plants (141 against 135 of 144), mostly on Haiku; the difference is not significant. It was kept because a missed defect costs far more than the extra review.
+
+**Limits.**
+- One record, one domain, Claude models only.
+- Format told the coders which output came from the plain judge.
+- Two post-hoc checks did not change the result: a re-audit of objections the coders had not flagged, and setting aside the one subjective plant.
 
 ## The probe that should be run next
 

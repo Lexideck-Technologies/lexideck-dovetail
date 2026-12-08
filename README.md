@@ -115,7 +115,7 @@ Example phrases and the skill each one starts:
 | [prompt-engineering](skills/prompt-engineering/SKILL.md) | Writes prompts, templates and agent instructions by structure (tagged blocks, headings, named placeholders), not magic words. | Automatic or typed |
 | [hypershot-protocol](skills/hypershot-protocol/SKILL.md) | Shows a model the shape of a good answer with a template of named blanks, so example content does not leak into the output. | Automatic or typed |
 | [subagent-composition](skills/subagent-composition/SKILL.md) | Builds a helper agent (a subagent): its role, context, tools and what it must return. Or decides not to delegate. | Automatic or typed |
-| [judge-composition](skills/judge-composition/SKILL.md) | Builds a judge panel to test a claim or a draft, including your own: five independent reviewer agents (grounding, coherence, corroboration, proportion, audit). | Automatic or typed |
+| [judge-composition](skills/judge-composition/SKILL.md) | Builds a judge panel to test a claim or a draft, including your own: five independent reviewer agents (grounding, coherence, corroboration, proportion, audit). Each judge works inside the framework of the thing it judges. | Automatic or typed |
 | [self-play](skills/self-play/SKILL.md) | Tests whether a design (a scoring rubric, a pass or fail check, a prompt, a judge, a router) really works, using helper agents that cannot see what the builder hopes for. | Automatic or typed |
 | [better-skill-creator](skills/better-skill-creator/SKILL.md) | Builds, fixes and measures skills by comparing runs with and without the skill, then tunes and packages it. | Automatic or typed |
 | [project-docs](skills/project-docs/SKILL.md) | Starts project work from the project's AGENTS.md and keeps each document (README, AGENTS, DIRECTION, MILESTONES, SPEC) to one job. | Automatic or typed |
@@ -128,7 +128,9 @@ The four skills that write prompts (better-skill-creator, subagent-composition, 
 judge-composition ships two optional scripts in `skills/judge-composition/scripts/`:
 
 - `seat_run.py` runs each judge (each seat on the panel) as a separate headless Claude Code session under your own sign-in, so it uses your account's usage. It logs every tool call.
-- `verdict_filter.py` sets aside objections with no evidence or no stated consequence.
+- `verdict_filter.py` sets aside objections with no evidence, no stated consequence, or a quote that is not in the evidence.
+
+When two quoted passages conflict, or a calculation fails, a judge reports it as a possible defect even if some reading reconciles them, and gives that reading. You decide each one: fix it, or confirm the reading.
 
 ## What the hooks do (Claude Code plugin only)
 
