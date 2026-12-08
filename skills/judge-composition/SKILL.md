@@ -43,7 +43,7 @@ Compose J4's taxonomy per context from these shapes. When unsure, clean. Record 
 
 ## The judge always gets the frame
 
-Every seat receives the frame its object lives in: the definitions, rules and evidence standard the judged system holds itself to. Without one, a seat falls back on reflexive doubt or its own taste. The frame is structure, never the expected finding: a frame for rain carries cloud, season, dry ground; not the smell.
+Every seat receives the frame its object lives in: the definitions, rules and evidence standard the judged system keeps. Without one, a seat falls back on reflexive doubt or its own taste. The frame is structure, never the expected finding: a frame for rain carries cloud, season and dry ground, not the smell.
 
 ## What adapts per context
 
