@@ -7,7 +7,7 @@ description: "Compose a five-seat judge panel (J1 Grounding, J2 Coherence, J3 Co
 
 ## Ground
 
-- This repository is canonical for this skill and the records mirrored in [`references/`](references/) (309 KB). Read only the section a citation names.
+- This repository is canonical for this skill and the records mirrored in [`references/`](references/). Read only the section a citation names.
 - Cite the twenty rules of `JUDGE_COMPOSITION_GAME.md` §6 (a section, not a file) by number; they resolve here. A paraphrased copy is drift.
 - Thesis, standing falsifier, distillation, reconciliation, 2026-08-01 authority correction: [`references/thesis-and-provenance.md`](references/thesis-and-provenance.md), [`references/README.md`](references/README.md).
 - The mirrored records call the audit seat J4; here it is J5, and J4 is Proportion.
@@ -53,11 +53,11 @@ Every seat receives the frame its object lives in: the definitions, rules and ev
 
 ## The protocol
 
-> **Worked runner.** `complexity-convocation` runs this ceremony end to end (`JUDGE_COMPOSITION_CEREMONY.md` §3); not in this repository (record: `skills/self-play/references/COMPLEXITY_CONVOCATION_VALIDATION.md`).
+> **Worked runner.** `complexity-convocation` runs this ceremony end to end, not in this repository (record: `skills/self-play/references/COMPLEXITY_CONVOCATION_VALIDATION.md`).
 
 ### Step 0: File the claim
 
-Filing writes on someone else's idea. The composer's paraphrase corrupts: in the live run it strengthened the claimant four-for-four and produced six of the panel's eight drawbacks.
+Filing writes on someone else's idea. The composer's paraphrase corrupts: in the live run it strengthened the claimant four-for-four and produced six of eight drawbacks.
 
 - File claims as **verbatim byte spans with addresses**.
 - Decompose compound candidates (applicability gates cannot run on a conjunction) by cuts and mode tags over spans, never prose rewrite.
@@ -108,15 +108,16 @@ judge: {Purpose_Bearing_Name}
 > A doubt you cannot check against the pool or your channels is not a drawback. Return abstain with abstainReason evidence, and state what would settle it.
 > A limitation counts only if it bears on the same claim the item makes, at the item's stated scope. Uncertainty about a neighboring claim does not refute the item.
 > Judge the item's strongest supported reading, not a weaker substitute for it.
+> Two quoted spans that conflict, or a computation that fails, are a potential defect even where a reading reconciles them: return drawback with `potential` set to that reading, never abstain.
 
-**Anchors.** Compose them fresh per seat and composition from the domain's own content space; their only priors are the categories that compose them. They are calibration data, not frames: they show the seat discriminates before it judges anything load-bearing.
+**Anchors.** Compose them fresh per seat from the domain's own content space. They are calibration data, not frames: they show the seat discriminates before it judges anything load-bearing.
 
 - Ten anchors per verdict seat (J1 to J4): five drawback, three clean, two abstain-expected.
 - Anchors take the exact item shape the seat judges (whole document for whole-document seats, claim passage for per-claim seats), cut to its remit.
 - At least two drawback anchors carry two defects or one subtle one.
 - Every whole-document seat gets a jurisdiction-abstain path for passages whose only issue is another seat's.
 - J4's clean anchors include legitimate scope and safety statements a hasty reader could take for disclaimers.
-- Draw anchors from real prior-run artifacts. One-line hypotheticals test definitions, not detection in 40 KB of artifact.
+- Draw anchors from real prior-run artifacts. One-line hypotheticals test definitions, not detection.
 - Every anchor is reachable by some taxonomy class; an unreachable one only scores clean and inflates the split.
 
 ### Step 3: Gate the cover (zero-model, before judging)
@@ -132,7 +133,7 @@ judge: {Purpose_Bearing_Name}
 ### Step 4: Pre-register, separately
 
 - Pre-register expected verdicts **before** the run, timestamped, where prompts cannot see them. In a prompt, a pre-registration is a work order, not a forecast.
-- Strike from any accuracy tally predictions that restate your own gates (an unreachable claim will evidence-abstain).
+- Strike from any accuracy tally predictions that restate your own gates.
 
 **The decision rule must be able to come out the other way.**
 
@@ -155,7 +156,7 @@ Run seats headless with [`scripts/seat_run.py`](scripts/seat_run.py), not as in-
 
 - Carry only what a cold seat needs to look: `{Authorship_And_Provenance_Of_The_Bundle}`, `{Addresses_And_Where_To_Read}`, `{The_Frame_The_Object_Lives_In}`, `{What_Counts_As_Evidence_Here}`.
 - The composer's expectation is not ground: a seat handed a true one returns it, indistinguishable from a verdict.
-- Test: *does this let the seat look, or tell it what looking will turn up?* The probe the composer already ran fails it: failure mode 2's channel, moved again.
+- Test: *does this let the seat look, or tell it what looking will turn up?* The probe the composer already ran fails it too.
 - A held expectation goes to the un-tool, never a prompt: it ends the tool call and addresses the collaborator ([`references/AMBIENT.md`](references/AMBIENT.md) rule 21(a); the `spark-steering` skill, § *Ask first* (the un-tool); why: `prompt-engineering` best practice 6).
 - The run where pre-registration, clean contexts and an audit seat all missed this: [`references/substrate-and-cases.md`](references/substrate-and-cases.md).
 
@@ -168,15 +169,16 @@ drawbackClass: <closed class> | null
 abstainReason: jurisdiction | evidence | null
 evidence: quote "<span>" at <address> | command `<cmd>` -> `<output>` | null
 changes: result | decided item | number | published text | none | null
+potential: <the reading that reconciles the conflict> | null
 rationale: <shortest deciding span, plus one sentence of why>
 ```
 
 - A drawback that `changes` nothing is a note; the change is shown, not assumed (Step 7).
-- Session layer: a short rationale citing the deciding span. Record layer: **keep model prose out**; render explanations at read time over the typed fields ([`references/substrate-and-cases.md`](references/substrate-and-cases.md)).
+- Session layer: a short rationale citing the deciding span. Record layer: **keep model prose out**; render explanations at read time over the typed fields.
 
 #### Blindness
 
-- Candidate blindness holds at composition time: criteria are built without the claim under test, then applied on the forward pass, where the judge sees it. The temporal split is the safeguard.
+- Candidate blindness holds at composition time: criteria are built without the claim under test, then applied on the forward pass, where the judge sees it.
 - Two blindnesses, never conflated: evidence-facing (J3's base excludes the candidate's citation chain) and verdict-facing (no verdict seat sees another's output; only J5 does).
 
 ### Step 6: Audit
@@ -190,7 +192,7 @@ J5 runs last, over the verdict seats' prompts and records **and** the composer's
 
 ### Step 7: Compose and dispose
 
-Filter first: [`scripts/verdict_filter.py`](scripts/verdict_filter.py) `--pool <evidence>` turns unpaid, unfound or immaterial drawbacks into notes.
+Filter first: [`scripts/verdict_filter.py`](scripts/verdict_filter.py) `--pool <evidence>` turns unpaid, unfound or immaterial drawbacks into notes. The builder settles each potential defect: fix it, or confirm the reading.
 
 Then compose by the gates: registered judges only; J5 output in composition input refuses; a verdict from an excluded or inapplicable judge refuses (an inapplicable judge only jurisdiction-abstains); zero surviving verdicts is a typed refusal (selection failure, not opinion).
 
