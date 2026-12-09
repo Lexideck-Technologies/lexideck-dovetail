@@ -1,5 +1,16 @@
 # Lexideck Dovetail Release Notes
 
+## v0.5.7 (2026-12-09)
+
+**judge-composition: the judge always gets the frame.**
+
+- **The frame.** Every seat receives the frame its object lives in: the definitions, rules and evidence standard of the system being judged. The frame carries structure, never the expected finding.
+- **Evidence in the frame's terms.** The evidence-first block now counts, for a quality the frame defines, the quoted passage and the rule it breaks. "This cannot be verified" about what the frame defines is not by itself a drawback or an abstain reason.
+- **Potential defects.** Two conflicting quoted spans, or a failed computation, return as a drawback with a `potential` field holding the reconciling reading, never as an abstain. The builder fixes it or confirms the reading. project-dev's seat block carries the same lines.
+- **verdict_filter.py** parses `potential` and checks every quote in an evidence line, not only the first. Two new self-tests.
+- **The study.** `docs/judge-composition/VALIDATION.md` records the pre-registered 8 December 2026 study (252 runs, blind coding). Against a plain judge, the panel with the frame cut runs with a reflexive objection to the record's feelings from 23 of 84 to 0 of 84, kept planted-defect recall (119 against 120 of 120), and cut objections reaching the builder from 2,095 to 466 (13.4 to 1.9 to dismiss per planted defect caught).
+- **Docs.** README, CREDITS and provenance updated; the first release tag recorded in AGENTS.md and `docs/release-integrity.md`.
+
 ## v0.5.6 (2026-12-07)
 
 **A whole-repository review, fixed.**
