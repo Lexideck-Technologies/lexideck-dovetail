@@ -14,9 +14,10 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
   <style>
     :root {
-      /* Modified by Lexideck Technologies, December 2026: page background exactly 50% grey for
-         low-vision comfort; dark panels (#121212 / #E0E0E0) keep text high-contrast. */
-      --page: #808080;
+      /* Modified by Lexideck Technologies, December 2026: charcoal page background
+         (78% grey) for low-vision comfort; dark panels (#121212 / #E0E0E0) keep text high-contrast. */
+      color-scheme: dark;
+      --page: #383838;
       --bg: #1e1e1e;
       --surface: #121212;
       --border: #555555;
@@ -284,6 +285,8 @@
       color: var(--text-muted);
     }
     .feedback-textarea {
+      background: var(--bg);
+      color: var(--text);
       width: 100%;
       min-height: 100px;
       padding: 0.75rem;

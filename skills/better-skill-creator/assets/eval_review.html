@@ -16,50 +16,53 @@
     fonts silently fell back to the system serif anyway.
   -->
   <style>
+    /* Modified by Lexideck Technologies, December 2026: charcoal page (78% grey) and dark
+       panels with light text, for low-vision comfort. Same palette as eval-viewer/viewer.html. */
     :root {
+      color-scheme: dark;
       --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--font-serif); background: #faf9f5; padding: 2rem; color: #141413; }
+    body { font-family: var(--font-serif); background: #383838; padding: 2rem; color: #E0E0E0; }
     h1 { font-family: var(--font-sans); margin-bottom: 0.5rem; font-size: 1.5rem; }
-    .description { color: #b0aea5; margin-bottom: 1rem; font-style: italic; max-width: 900px; }
+    .description { color: #B8B8B8; margin-bottom: 1rem; font-style: italic; max-width: 900px; }
     .instructions { max-width: 900px; margin-bottom: 1.5rem; line-height: 1.6; font-size: 0.9375rem; }
     .controls { margin-bottom: 1rem; display: flex; gap: 0.5rem; }
     .btn { font-family: var(--font-sans); padding: 0.5rem 1rem; border: none; border-radius: 6px; cursor: pointer; font-size: 0.875rem; font-weight: 500; }
-    .btn-add { background: #6a9bcc; color: white; }
-    .btn-add:hover { background: #5889b8; }
-    .btn-export { background: #d97757; color: white; }
-    .btn-export:hover { background: #c4613f; }
-    table { width: 100%; max-width: 1100px; border-collapse: collapse; background: white; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    th { font-family: var(--font-sans); background: #141413; color: #faf9f5; padding: 0.75rem 1rem; text-align: left; font-size: 0.875rem; }
-    td { padding: 0.75rem 1rem; border-bottom: 1px solid #e8e6dc; vertical-align: top; }
-    tr:nth-child(even) td { background: #faf9f5; }
-    tr:hover td { background: #f3f1ea; }
-    .section-header td { background: #e8e6dc; font-family: var(--font-sans); font-weight: 500; font-size: 0.8rem; color: #141413; text-transform: uppercase; letter-spacing: 0.05em; }
-    .query-input { width: 100%; padding: 0.4rem; border: 1px solid #e8e6dc; border-radius: 4px; font-size: 0.875rem; font-family: var(--font-serif); resize: vertical; min-height: 60px; }
-    .query-input:focus { outline: none; border-color: #d97757; box-shadow: 0 0 0 2px rgba(217,119,87,0.15); }
+    .btn-add { background: #6a9bcc; color: #121212; }
+    .btn-add:hover { background: #8fb6dd; }
+    .btn-export { background: #d97757; color: #121212; }
+    .btn-export:hover { background: #e8957a; }
+    table { width: 100%; max-width: 1100px; border-collapse: collapse; background: #121212; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    th { font-family: var(--font-sans); background: #1e1e1e; color: #E0E0E0; padding: 0.75rem 1rem; text-align: left; font-size: 0.875rem; }
+    td { padding: 0.75rem 1rem; border-bottom: 1px solid #555555; vertical-align: top; }
+    tr:nth-child(even) td { background: #1a1a1a; }
+    tr:hover td { background: #262626; }
+    .section-header td { background: #2b2b2b; font-family: var(--font-sans); font-weight: 500; font-size: 0.8rem; color: #E0E0E0; text-transform: uppercase; letter-spacing: 0.05em; }
+    .query-input { width: 100%; padding: 0.4rem; border: 1px solid #555555; background: #1e1e1e; color: #E0E0E0; border-radius: 4px; font-size: 0.875rem; font-family: var(--font-serif); resize: vertical; min-height: 60px; }
+    .query-input:focus { outline: none; border-color: #d97757; box-shadow: 0 0 0 2px rgba(217,119,87,0.4); }
     .toggle { position: relative; display: inline-block; width: 44px; height: 24px; }
     .toggle input { opacity: 0; width: 0; height: 0; }
-    .toggle .slider { position: absolute; inset: 0; background: #b0aea5; border-radius: 24px; cursor: pointer; transition: 0.2s; }
+    .toggle .slider { position: absolute; inset: 0; background: #777777; border-radius: 24px; cursor: pointer; transition: 0.2s; }
     .toggle .slider::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.2s; }
     .toggle input:checked + .slider { background: #d97757; }
     .toggle input:checked + .slider::before { transform: translateX(20px); }
     .btn-delete { background: #c44; color: white; padding: 0.3rem 0.6rem; border: none; border-radius: 4px; cursor: pointer; font-size: 0.75rem; font-family: var(--font-sans); }
     .btn-delete:hover { background: #a33; }
-    .summary { margin-top: 1rem; color: #b0aea5; font-size: 0.875rem; }
+    .summary { margin-top: 1rem; color: #B8B8B8; font-size: 0.875rem; }
     .recovery {
-      max-width: 900px; background: #fbf3e0; border: 1px solid #a8791f; color: #6b4c11;
+      max-width: 900px; background: #2E2410; border: 1px solid #FFCA28; color: #F0DFA8;
       border-radius: 6px; padding: 1rem 1.25rem; line-height: 1.6; font-size: 0.9375rem;
     }
     .recovery h2 { font-family: var(--font-sans); font-size: 1.05rem; margin-bottom: 0.5rem; }
     .recovery textarea {
       width: 100%; min-height: 140px; margin-top: 0.75rem; padding: 0.5rem;
       font-family: 'SF Mono', SFMono-Regular, Consolas, Menlo, monospace; font-size: 0.8125rem;
-      border: 1px solid #d8c48f; border-radius: 4px;
+      border: 1px solid #555555; background: #1e1e1e; color: #E0E0E0; border-radius: 4px;
     }
-    .recovery .btn { margin-top: 0.5rem; background: #a8791f; color: white; }
-    .recovery code { background: rgba(0,0,0,0.06); padding: 0 0.25rem; border-radius: 3px; }
+    .recovery .btn { margin-top: 0.5rem; background: #FFCA28; color: #121212; }
+    .recovery code { background: rgba(255,255,255,0.1); padding: 0 0.25rem; border-radius: 3px; }
   </style>
 </head>
 <body>

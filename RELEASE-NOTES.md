@@ -1,5 +1,12 @@
 # Lexideck Dovetail Release Notes
 
+## v0.5.8 (2026-12-10)
+
+`better-skill-creator`'s three pages now share one dark palette: a charcoal
+background (78% grey), dark panels and light text. Two of them, the eval-set
+review page and the description-optimization report, were still light. The eval
+viewer had a white feedback box, and its page was a lighter grey.
+
 ## v0.5.7 (2026-12-09)
 
 **judge-composition: the judge always gets the frame.**
