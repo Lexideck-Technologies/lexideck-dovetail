@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Lexideck Dovetail: skills for checking your own work, with hooks that keep judges and agents from raising objections they cannot support.",
-    "version": "0.5.7"
+    "version": "0.5.8"
   },
   "plugins": [
     {
       "name": "lexideck-dovetail",
       "source": "./",
-      "version": "0.5.7",
+      "version": "0.5.8",
       "strict": true,
       "description": "Ten skills for authoring prompts, composing sub-agents and judge panels, building projects in judged stages, and verifying what comes back, with evidence-first, project-dev and subagent-composition hooks built in."
     }

@@ -1,7 +1,7 @@
 {
   "name": "lexideck-dovetail",
   "displayName": "Lexideck Dovetail",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "description": "Ten skills that help an AI coding agent write clear instructions, delegate and check its own work, with hooks built in: the measured evidence-first instruction at session start, project-dev's stage reminders, and a reminder to load the prompt skills when subagent-composition is typed. A fork of OpenCnid's Dovetail.",
   "author": {
     "name": "Lexideck Technologies (Matthew Murphy)",

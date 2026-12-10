@@ -78,42 +78,45 @@ def generate_html(data: dict, auto_refresh: bool = False, skill_name: str = "") 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        /* Modified by Lexideck Technologies, December 2026: charcoal page (78% grey) and dark
+           panels with light text, for low-vision comfort. */
+        :root { color-scheme: dark; }
         body {
             font-family: 'Lora', Georgia, serif;
             max-width: 100%;
             margin: 0 auto;
             padding: 20px;
-            background: #faf9f5;
-            color: #141413;
+            background: #383838;
+            color: #E0E0E0;
         }
-        h1 { font-family: 'Poppins', sans-serif; color: #141413; }
+        h1 { font-family: 'Poppins', sans-serif; color: #E0E0E0; }
         .explainer {
-            background: white;
+            background: #121212;
             padding: 15px;
             border-radius: 6px;
             margin-bottom: 20px;
-            border: 1px solid #e8e6dc;
-            color: #b0aea5;
+            border: 1px solid #555555;
+            color: #B8B8B8;
             font-size: 0.875rem;
             line-height: 1.6;
         }
         .summary {
-            background: white;
+            background: #121212;
             padding: 15px;
             border-radius: 6px;
             margin-bottom: 20px;
-            border: 1px solid #e8e6dc;
+            border: 1px solid #555555;
         }
         .summary p { margin: 5px 0; }
-        .best { color: #788c5d; font-weight: bold; }
+        .best { color: #9CCC65; font-weight: bold; }
         .table-container {
             overflow-x: auto;
             width: 100%;
         }
         table {
             border-collapse: collapse;
-            background: white;
-            border: 1px solid #e8e6dc;
+            background: #121212;
+            border: 1px solid #555555;
             border-radius: 6px;
             font-size: 12px;
             min-width: 100%;
@@ -121,18 +124,18 @@ def generate_html(data: dict, auto_refresh: bool = False, skill_name: str = "") 
         th, td {
             padding: 8px;
             text-align: left;
-            border: 1px solid #e8e6dc;
+            border: 1px solid #555555;
             white-space: normal;
             word-wrap: break-word;
         }
         th {
             font-family: 'Poppins', sans-serif;
-            background: #141413;
-            color: #faf9f5;
+            background: #1e1e1e;
+            color: #E0E0E0;
             font-weight: 500;
         }
         th.test-col {
-            background: #6a9bcc;
+            background: #2b5278;
         }
         th.query-col { min-width: 200px; }
         td.description {
@@ -147,28 +150,28 @@ def generate_html(data: dict, auto_refresh: bool = False, skill_name: str = "") 
             min-width: 40px;
         }
         td.test-result {
-            background: #f0f6fc;
+            background: #18222d;
         }
-        .pass { color: #788c5d; }
-        .fail { color: #c44; }
-        .errored { color: #b0aea5; background: #f4f1ea; }
+        .pass { color: #9CCC65; }
+        .fail { color: #EF5350; }
+        .errored { color: #B8B8B8; background: #2b2b2b; }
         .warning-banner {
-            background: #fceaea;
-            border: 1px solid #c44;
-            border-left: 5px solid #c44;
+            background: #2E1414;
+            border: 1px solid #EF5350;
+            border-left: 5px solid #EF5350;
             border-radius: 6px;
             padding: 15px;
             margin-bottom: 20px;
-            color: #7a2020;
+            color: #F5C6C5;
         }
         .warning-banner h2 { font-family: 'Poppins', sans-serif; font-size: 1rem; margin: 0 0 8px; }
         .warning-banner ul { margin: 0; padding-left: 20px; }
         .rate {
             font-size: 9px;
-            color: #b0aea5;
+            color: #B8B8B8;
             display: block;
         }
-        tr:hover { background: #faf9f5; }
+        tr:hover { background: #262626; }
         .score {
             display: inline-block;
             padding: 2px 6px;
@@ -176,12 +179,12 @@ def generate_html(data: dict, auto_refresh: bool = False, skill_name: str = "") 
             font-weight: bold;
             font-size: 11px;
         }
-        .score-good { background: #eef2e8; color: #788c5d; }
-        .score-ok { background: #fef3c7; color: #d97706; }
-        .score-bad { background: #fceaea; color: #c44; }
-        .train-label { color: #b0aea5; font-size: 10px; }
-        .test-label { color: #6a9bcc; font-size: 10px; font-weight: bold; }
-        .best-row { background: #f5f8f2; }
+        .score-good { background: #1F2A1A; color: #9CCC65; }
+        .score-ok { background: #2E2410; color: #FFCA28; }
+        .score-bad { background: #2E1414; color: #EF5350; }
+        .train-label { color: #B8B8B8; font-size: 10px; }
+        .test-label { color: #8fb6dd; font-size: 10px; font-weight: bold; }
+        .best-row { background: #1F2A1A; }
         th.positive-col { border-bottom: 3px solid #788c5d; }
         th.negative-col { border-bottom: 3px solid #c44; }
         th.test-col.positive-col { border-bottom: 3px solid #788c5d; }
@@ -191,7 +194,7 @@ def generate_html(data: dict, auto_refresh: bool = False, skill_name: str = "") 
         .legend-swatch { width: 16px; height: 16px; border-radius: 3px; display: inline-block; }
         .swatch-positive { background: #141413; border-bottom: 3px solid #788c5d; }
         .swatch-negative { background: #141413; border-bottom: 3px solid #c44; }
-        .swatch-test { background: #6a9bcc; }
+        .swatch-test { background: #2b5278; }
         .swatch-train { background: #141413; }
     </style>
 </head>
