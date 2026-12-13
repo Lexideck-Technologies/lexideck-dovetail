@@ -329,6 +329,13 @@ pre-registration and have a blind seat apply it; a cell adjudicated after
 unblinding by the person with the stake is scored by the stake, however blind the
 run that produced the items was.
 
+**A possible defect is an engineering catch.** A seat that returns *unclear*,
+*ambiguous*, or a reading that might be a defect has done its job: a plant it
+touches counts as caught, and on the candidate it is a work item the builder
+fixes or confirms, never a condemning result by itself. Pre-register "caught" as
+*possible defect or stronger*. *(A cold reader marked a planted overclaim
+"unclear"; the author: "That's enough for us to fix it.")*
+
 ## Failure modes — run this when a search feels like it is working
 
 - **Leak by evidence** — task text clean, tell in the corpus or in `CLAUDE.md`

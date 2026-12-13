@@ -1,5 +1,17 @@
 # Lexideck Dovetail Release Notes
 
+## v0.5.9 (2026-12-12)
+
+**self-play: a possible defect is an engineering catch.** A seat that returns
+"unclear", "ambiguous", or a reading that might be a defect has done its job. A
+planted defect it touches counts as caught. On the candidate it is a work item
+the builder fixes or confirms, never a condemning result by itself. Pre-registered
+cells define "caught" as possible defect or stronger. This matches
+judge-composition's `potential` drawbacks (v0.5.7). It comes from a 12 December
+2026 run that wrongly voided its status arm after a cold reader marked a planted
+overclaim "unclear". Matthew Murphy's decision: "It was unclear. That's enough
+for us to fix it."
+
 ## v0.5.8 (2026-12-10)
 
 `better-skill-creator`'s three pages now share one dark palette: a charcoal
