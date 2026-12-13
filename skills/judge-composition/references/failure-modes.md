@@ -49,7 +49,20 @@ gone. `references/` is never truncated.
 
    The parts of your instrument that did not move are where the result was
    decided. Audit silence with the same weight as findings. This is the only one
-   of the eight where the composer held the evidence to catch it and did not look.
+   of the first eight where the composer held the evidence to catch it and did not look.
+
+
+9. **The fluent key** — the composer writes and reads anchors in the same
+   compressed register as the work under test, and keys them `clean` because
+   they read fluently. A coherence seat that asks what a step refers to is then
+   scored as a miss. Bought on 13 December 2026: a coherence seat failed its gate
+   twice on a theory-paper panel. On the first run it named another seat's remit
+   and returned `clean` instead of abstaining. On the second, three of its misses
+   were real: a step whose referent the text never named, a step compressed into
+   a metaphor, and one word naming two quantities in dependent paragraphs. The
+   key had marked all three clean. Read each `clean` and `abstain` anchor in plain
+   words before scoring against it, and ask whether a reader outside the work
+   could say what each step rests on.
 
 ## Range
 
