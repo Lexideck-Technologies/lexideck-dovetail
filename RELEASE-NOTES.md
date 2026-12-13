@@ -1,5 +1,26 @@
 # Lexideck Dovetail Release Notes
 
+## v0.5.10 (2026-12-13)
+
+**judge-composition: the coherence seat asks for specificity.** J2 now has its
+own remit section. A step whose referent or premise goes unnamed is a coherence
+drawback, alongside contradictions, steps that do not follow, a result given two
+standings, and one word naming two quantities. A step that names what follows and
+the stated assumption it follows from is not. A J2 drawback is more than a label:
+it quotes each passage, names what is left implicit, gives the reconciling
+reading, and says what a specific version must name, at a length that follows
+the defect. Matthew Murphy: "Specificity begets specificity, to a proportionate
+degree."
+
+Two calibration fixes come with it. A rationale that names another seat's remit
+is `abstain` (`jurisdiction`), never `clean`. Anchors are never drawn from the
+material under judgment, and the composer reads each `clean` and `abstain` anchor
+in plain words before fixing the key. A ninth failure mode, the fluent key,
+records the 13 December 2026 run that bought these: three of a coherence seat's
+four gate misses were real defects that a fluent composer had keyed clean. The
+failure-mode list in the skill body now names the nine; each is stated in full in
+`references/failure-modes.md`.
+
 ## v0.5.9 (2026-12-12)
 
 **self-play: a possible defect is an engineering catch.** A seat that returns

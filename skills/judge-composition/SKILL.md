@@ -11,6 +11,7 @@ description: "Compose a five-seat judge panel (J1 Grounding, J2 Coherence, J3 Co
 - Cite the twenty rules of `JUDGE_COMPOSITION_GAME.md` §6 (a section, not a file) by number; they resolve here. A paraphrased copy is drift.
 - Thesis, standing falsifier, distillation, reconciliation, 2026-08-01 authority correction: [`references/thesis-and-provenance.md`](references/thesis-and-provenance.md), [`references/README.md`](references/README.md).
 - The mirrored records call the audit seat J4; here it is J5, and J4 is Proportion.
+- Standing-model reframing (20 July 2026), a ratified principle that builds nothing; the user gates whether standing moves: [`references/standing-model-reframing.md`](references/standing-model-reframing.md).
 - CC BY 4.0, OpenCnid Labs (Cnid); Lexideck Dovetail fork. Credits and changes: [`CREDITS.md`](CREDITS.md).
 
 ## The invariant skeleton
@@ -18,7 +19,7 @@ description: "Compose a five-seat judge panel (J1 Grounding, J2 Coherence, J3 Co
 The blindness structure is invariant; the cast is not. Five seats are differently blind by construction, so no failure, the composer's included, goes unobserved. All else is composed per context (§ What adapts per context). No default cast; a stored composition is a record, never a roster. Five is the current cover, not a fixed number: a cover grows only when a new seat buys a blindness the others lack (`FOUR_JUDGE_DESIGN.md` §9 falsifier; `COMPOSITION_FROM_PRIMITIVES.md`).
 
 - **J1 Grounding.** Do the cited bytes contain what the candidate claims? Fidelity only, identical across claim modes; not truth.
-- **J2 Coherence.** Does the candidate hold together internally and against the live record? Entailment only, no empirical weighing.
+- **J2 Coherence.** Does the candidate hold together internally and against the live record, and does each step name what it rests on? Entailment and reference only, no empirical weighing (remit below).
 - **J3 Corroboration.** Does evidence independent of the candidate's citation chain support it? Base: the record minus that chain, plus any external channel the user's allowlist grants.
 - **J4 Proportion.** Does the candidate engage the position actually taken, or argue to invisible critics? J1 to J3 miss this. A verdict seat in every panel (remit below).
 - **J5 Audit.** Judges the judges and the composer. Findings only: never verdicts, never gates. Name and angle compose per context; the failure taxonomy is invariant (how judges fail does not depend on what they judge): `rubric_gamed`, `convention_blind`, `systematic_drift`, `empty_objection`, plus coverage findings.
@@ -27,7 +28,7 @@ Keep seats separate: folded into grounding, corroboration makes citations self-v
 
 A judge is a sparse selection of **qualified parameters** (`registry.parameter/aspect`) from four registries (Emotional, Logical, Sensorial, Ethical; see [`references/registry-parameters.md`](references/registry-parameters.md)), plus claim modes, orientation, a closed drawback taxonomy, and an explicit blindness statement.
 
-Verdicts are ternary (`clean | drawback | abstain`); abstentions carry a typed reason (`jurisdiction | evidence`); drawbacks come only from the closed taxonomy. Qualified selections are pairwise disjoint across seats, which licenses composition: cross-seat disagreement is data and both verdicts stand (overlaps: Step 3).
+Verdicts are ternary (`clean | drawback | abstain`); abstentions carry a typed reason (`jurisdiction | evidence`); drawbacks come only from the closed taxonomy. A rationale naming another seat's remit as the issue is `abstain` (`jurisdiction`), never `clean`. Qualified selections are pairwise disjoint across seats, which licenses composition: cross-seat disagreement is data and both verdicts stand (overlaps: Step 3).
 
 ## J4 Proportion
 
@@ -40,6 +41,16 @@ J4 finds empty objections: lacking substance (rest on no bytes, computation or n
 - **Not drawbacks for J4:** instructions; preconditions; failure behaviour; safety and privacy facts a user needs; a claim's own scope, stated once with the claim; a real limit a reader can act on.
 
 Compose J4's taxonomy per context from these shapes. When unsure, clean. Record a J4 drawback as `changes: published text`.
+
+## J2 Coherence
+
+"Specificity begets specificity, to a proportionate degree." (Matthew Murphy, 13 December 2026)
+
+A step can be checked only when the text names what it rests on.
+
+- **Drawbacks:** passages that cannot both be true; a step that does not follow; one result given two standings; one word for two quantities in dependent passages; a step whose referent or premise goes unnamed ("{X} therefore follows from {Assumption_N}", with no "{X} of what").
+- **Not drawbacks:** a step naming what follows and the stated assumption, definition or identification it follows from; the truth of a premise.
+- **Shape:** more than a label. Quote each passage with its address, name what is left implicit or used two ways, give the reconciling reading in `potential`, and say what a specific version must name. Length follows the defect.
 
 ## The judge always gets the frame
 
@@ -117,7 +128,8 @@ judge: {Purpose_Bearing_Name}
 - At least two drawback anchors carry two defects or one subtle one.
 - Every whole-document seat gets a jurisdiction-abstain path for passages whose only issue is another seat's.
 - J4's clean anchors include legitimate scope and safety statements a hasty reader could take for disclaimers.
-- Draw anchors from real prior-run artifacts. One-line hypotheticals test definitions, not detection.
+- Draw anchors from real prior-run artifacts, never from the material under judgment (a seat could find plants by diffing). One-line hypotheticals test definitions, not detection.
+- Read each `clean` and `abstain` anchor in plain words before fixing the key: compressed prose the composer follows is not thereby clean for J2.
 - Every anchor is reachable by some taxonomy class; an unreachable one only scores clean and inflates the split.
 
 ### Step 3: Gate the cover (zero-model, before judging)
@@ -205,22 +217,9 @@ Dispose per item:
 - **thesis-with-falsifier**: universality claims promote carrying their standing counterexample challenge; their corroboration is failed counterexamples, honestly attempted.
 - **Construal forks** (two isolated judges resolving one ambiguity oppositely) compose like overlaps: a typed fork, never a silent blend.
 
-### Standing-model reframing (dated pointer: July 20, 2026)
-
-Ratified principle; builds nothing; **the user gates whether standing moves**. Full statement: [`references/standing-model-reframing.md`](references/standing-model-reframing.md).
-
 ## Failure modes: watch yourself
 
-Eight, each bought by a real run; in full: [`references/failure-modes.md`](references/failure-modes.md).
-
-1. **Filing inflation:** "adding rigor" to the user's claim before judging it. Most damaging; it feels like service.
-2. **Steering:** expectation content in task text, or in annotation phrasing once task text is clean. Audit for the content, not the location.
-3. **Tautological calibration:** counting your own gates' consequences as forecasts.
-4. **Designed silence read as neutrality.**
-5. **The friendlier vector:** after a harshness correction, residuals flip uniformly claimant-favorable.
-6. **The unauditable layer:** evidence-universe curation, invisible from inside the panel. That seat belongs to humans.
-7. **The salience leak:** with the direct channel closed, the candidate made conspicuous by rarity, vocabulary, or ordering.
-8. **The censored dimension:** a class that could not fire, logged as a wording error. A dead class is a filter with direction: map what it censored onto what you compare; weigh silence like findings.
+Nine, each bought by a real run and stated in full in [`references/failure-modes.md`](references/failure-modes.md): filing inflation, the most damaging because it feels like service; steering; tautological calibration; designed silence read as neutrality; the friendlier vector; the unauditable layer; the salience leak; the censored dimension; and the fluent key.
 
 ## Range
 
