@@ -204,7 +204,7 @@ J5 runs last, over the verdict seats' prompts and records **and** the composer's
 
 ### Step 7: Compose and dispose
 
-Filter first: [`scripts/verdict_filter.py`](scripts/verdict_filter.py) `--pool <evidence>` turns unpaid, unfound or immaterial drawbacks into notes. The builder settles each potential defect: fix it, or confirm the reading.
+Filter first: [`scripts/verdict_filter.py`](scripts/verdict_filter.py) `--pool <evidence>` checks each quote at the place its address names, and turns unpaid, unfound, misplaced or immaterial drawbacks into notes. The builder settles each potential defect: fix it, or confirm the reading.
 
 Then compose by the gates: registered judges only; J5 output in composition input refuses; a verdict from an excluded or inapplicable judge refuses (an inapplicable judge only jurisdiction-abstains); zero surviving verdicts is a typed refusal (selection failure, not opinion).
 

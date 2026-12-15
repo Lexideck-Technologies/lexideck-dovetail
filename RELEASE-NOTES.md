@@ -1,5 +1,53 @@
 # Lexideck Dovetail Release Notes
 
+## v0.5.11 (2026-12-15)
+
+**judge-composition: the verdict filter checks each quote at its address.**
+A third-party review of revision 15dc4ef reported that `verdict_filter.py`
+looked for a quoted span anywhere in the evidence pool and never at the place
+the judge cited, so with records "Run 41: Failed" and "Run 42: Passed",
+evidence citing "Failed" at Run 42 could pass. Rerun on 15dc4ef, the evidence
+`quote "Failed" at Run 42` was kept. The filter now resolves each address to a
+place and looks for the span there.
+
+- An address names a file, a file and lines (one range or a list), a record
+  label such as Run 42 or Test A, a marker such as [12], a heading, a label
+  under a heading or in a named file, or a paragraph number. The docstring lists
+  every form.
+- A quote that is in the pool but not at an exactly read place is demoted to a
+  note with the new reason `misplaced`, and the note says where the words are.
+  So is a quote whose address is a file, alone or with lines, that is not in
+  the pool.
+- The filter demotes only when it is sure. A place it reads loosely (a section
+  number, a heading named without its number or by its first words, a label
+  that begins more than one line) never demotes, with or without
+  `--strict-address`: a quote outside it keeps the drawback with a note that
+  the location was not checked. A quote found at a repeated label, or at a name
+  it did not read exactly, carries a note that the location is not certain. An
+  address it cannot read is reported as not checked; `--strict-address`
+  demotes those as `unlocated`.
+- Every quote written as `quote "..." at <address>` is checked, and so are the
+  bare quotes the docstring lists, such as two run together in one span. Spans
+  match whole words: "0" is not found in "0.81". A quote with escaped quote
+  marks (\") or with quotes inside it is found as written in the source, and
+  quotes inside a command's output are not read as citations.
+- `--alias NAME=FILE` names a seat's shorthand for a pool file. The JSON summary
+  adds `misplaced`, `unlocated`, `quotes_located` and `quotes_not_checked`.
+- A backwards line range or an empty span is unpaid with or without `--pool`.
+  A pool text file that is not in UTF-8 is read instead of skipped.
+  A command's evidence may note its inputs in parentheses before the arrow.
+- The filter's self-test (139 checks) now runs in CI on both legs.
+
+The design was chosen by a self-play search among five candidate filters: the
+builder's, three from blind designers, and a correction Astra 6.3 sent during
+the search. They were scored on 173 real evidence lines from past panels, 97
+synthetic cases and three rounds of blind adversary cases. On the real lines the
+new filter sets aside no quote the old filter kept. The parts taken from Astra
+6.3's correction are listed in `skills/judge-composition/CREDITS.md`. The change
+went through project-dev's docs and code panels; each passed its
+pre-registered rule after one fix round, and the code panel's findings added
+four of the self-test cases above.
+
 ## v0.5.10 (2026-12-13)
 
 **judge-composition: the coherence seat asks for specificity.** J2 now has its
