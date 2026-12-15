@@ -252,6 +252,14 @@ jobs:
         shell: bash
         run: python scripts/test-hooks.py
 
+      # The verdict filter decides which judge drawbacks reach the fix round, so
+      # a regression there changes what a panel reports. Its self-test builds a
+      # small pool in a temporary folder and checks each outcome, including a
+      # quote that is in the pool but not at the place its address names.
+      - name: Verdict filter self-test
+        shell: bash
+        run: python skills/judge-composition/scripts/verdict_filter.py --selftest
+
       # `-s tests -t .` rather than a bare `discover`: `tests/` is a package and
       # its modules import siblings as `tests.<name>`, so the top level has to
       # stay the skill root or those imports do not resolve.

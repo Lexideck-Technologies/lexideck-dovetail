@@ -128,7 +128,7 @@ The four skills that write prompts (better-skill-creator, subagent-composition, 
 judge-composition ships two optional scripts in `skills/judge-composition/scripts/`:
 
 - `seat_run.py` runs each judge (each seat on the panel) as a separate headless Claude Code session under your own sign-in, so it uses your account's usage. It logs every tool call.
-- `verdict_filter.py` sets aside objections with no evidence, no stated consequence, or a quote that is not in the evidence.
+- `verdict_filter.py` sets aside objections with no evidence, no stated consequence, or a quote that is not in the evidence. It also sets aside a quote that is not at the place it cites, when it can read that place exactly or the cited file is missing from the evidence. When it cannot be sure of the place, it keeps the objection and says so.
 
 When two quoted passages conflict, or a calculation fails, a judge reports it as a possible defect even if some reading reconciles them, and gives that reading. You decide each one: fix it, or confirm the reading.
 
