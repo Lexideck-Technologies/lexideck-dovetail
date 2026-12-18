@@ -1,6 +1,7 @@
 """Model-free filter over a seat's verdicts: a drawback stands only if it is paid for and material.
 
   verdict_filter.py VERDICTS.md [--pool PATH] [--alias NAME=FILE ...] [--out FILTERED.md] [--strict-address]
+                     [--require-rests-on]
   verdict_filter.py --selftest
 
 The pool is a folder or one file. Text files not in UTF-8 are read as Windows-1252; binary files are skipped.
@@ -9,7 +10,10 @@ is demoted to verdict "note", with filter_reason and a filter_note saying why, w
   unpaid      evidence is missing, or is in neither paid form:
                 quote "<span>" at <address>
                 command `<cmd>` -> `<output>`, optionally with a note of its inputs in parentheses before the arrow
-              or a quoted span is empty, or a line range runs backwards (checked with or without --pool)
+              or a quoted span is empty, or a line range runs backwards (checked with or without --pool).
+              A counter-case follows a quote of the spans it keeps true: quote "<span>" at <address>; case `<fills>` ->
+              `<the conclusion, now false>`. Text inside a case is never read as a citation; evidence that begins
+              with a case is unpaid.
   unfound     (only with --pool) a quoted span occurs in no file of the pool
   misplaced   (only with --pool) a quoted span is in the pool, but not at the place its address names, or its
               address names a file that is not in the pool; the note says where the span is
@@ -67,9 +71,24 @@ saying the location is not certain; one found at a section number or a heading n
 first words stands with no note.
 --strict-address demotes the unplaced ones as unlocated instead.
 
-Clean and abstain verdicts pass unchanged. The input file is never modified. Writes FILTERED.md
-(default: VERDICTS.filtered.md) and prints a JSON summary: kept, demoted by reason, passed through, and the
-number of quotes located and not checked.
+Clean and abstain verdicts keep their verdict; a clean verdict's rests_on is checked and noted. The input file is
+never modified. Writes FILTERED.md (default: VERDICTS.filtered.md) and prints a JSON summary: kept, demoted by
+reason, passed through, the number of quotes located and not checked, and the rests_on counts.
+
+rests_on names the one premise a clean or drawback verdict falls without: "<premise> <- <source>", where the source
+is a quote with its address or a command with its output; joint premises are separated by ";", and a premise that is
+a span word for word is given as the quote alone. The premise sentence is not checked, only that its source is where
+it says, by the rules above.
+  drawback    a rests_on that names no source (unpaid), or whose source is unpaid, unfound, misplaced (or unlocated
+              under --strict-address), demotes the drawback with that reason; its filter_note begins "rests_on: ".
+              "default" names no source on a drawback.
+  clean       the verdict stands; a failing source adds a filter_note and counts toward rests_on_failed.
+              "default" (a clean given by a seat's invariant default, such as J4's "when unsure, clean") is counted
+              under rests_on_default and not checked.
+  missing     a clean or drawback with no rests_on, or "null", gets the filter_note "no rests_on" and counts toward
+              rests_on_missing; with --require-rests-on such a drawback is demoted unpaid.
+  abstain     rests_on is not read.
+rests_on_checked counts the fields whose source was checked, rests_on_failed included.
 A drawback with "potential: <reading>" is a potential defect: it is filtered like any drawback and, if kept,
 goes to the builder with its reconciling reading.
 A command's output is not rerun here; the audit seat or the builder reruns the ones that matter.
@@ -89,6 +108,11 @@ INPUTS = r"(?:\((?:[^()]|\([^()]*\))*\)\s*)?"  # an optional note of the inputs 
 COMMAND = re.compile(r"^command\s+`[^`]+`\s*" + INPUTS + r"(->|→)\s*`[^`]*`", re.S)
 MATERIAL = {"result", "decided item", "number", "published text"}
 REASONS = ("unpaid", "unfound", "misplaced", "unlocated", "immaterial")
+# a counter-case: its fills and conclusion are not citations
+CASE_ANY = re.compile(r"\bcase\s+`[^`]*`\s*(?:->|→)\s*`[^`]*`")
+COMMAND_IN = re.compile(r"\bcommand\s+`[^`]+`\s*" + INPUTS + r"(->|→)\s*`[^`]*`", re.S)
+# a premise sentence and its arrow, before the source it is read from
+PREMISE = re.compile(r"(^|;)\s*[^;\"“”`]*?(?:<-|←)\s*")
 
 MARKUP = " \t#>*-+|="
 DASH = r"(?:[-–—]|to|through|thru)"
@@ -137,9 +161,9 @@ def parse(text: str) -> list[dict]:
             items.append(cur)
             last = "item"
         elif cur is not None and m and m.group(1) in ("verdict", "drawbackClass", "abstainReason", "evidence",
-                                                        "changes", "rationale", "defectCount", "potential"):
-            if m.group(1) == "evidence" and "evidence" in cur:
-                cur["evidence"] += "; " + m.group(2).strip()  # a repeated field never erases an earlier citation
+                                                        "rests_on", "changes", "rationale", "defectCount", "potential"):
+            if m.group(1) in ("evidence", "rests_on") and m.group(1) in cur:
+                cur[m.group(1)] += "; " + m.group(2).strip()  # a repeated field never erases an earlier citation
             else:
                 cur[m.group(1)] = m.group(2).strip()
             last = m.group(1)
@@ -816,6 +840,7 @@ def check_quotes(ev: str, pool: Pool, strict: bool):
     taken = []
     jobs = []
     ev = COMMAND_ANY.sub(lambda c: " " * len(c.group(0)), ev)  # a command's output is not a citation
+    ev = CASE_ANY.sub(lambda c: " " * len(c.group(0)), ev)  # nor is a counter-case's fill
     pos = 0
     while True:
         m = QUOTE_AT.search(ev, pos)
@@ -867,7 +892,36 @@ def check_quotes(ev: str, pool: Pool, strict: bool):
     return reason, "; ".join(notes) or None, located, unchecked
 
 
-def judge_item(it: dict, pool: Pool | None, strict: bool = False):
+def check_rests_on(it: dict, pool: Pool | None, strict: bool = False):
+    """Return (status, reason or None, note or None) for an item's rests_on.
+
+    status is one of: missing, default, checked (the source is where it says), failed.
+    """
+    value = (it.get("rests_on") or "").strip()
+    if value.lower() in ("", "null", "none"):
+        return "missing", None, "no rests_on"
+    if value.lower().rstrip(".") == "default":
+        if it.get("verdict", "").strip().lower() == "clean":
+            return "default", None, None
+        return "failed", "unpaid", "rests_on: default names no source; a drawback names the premise it rests on"
+    src = PREMISE.sub(lambda m: m.group(1) + " ", value).strip(" ;")
+    if not (QUOTE_AT.search(src) or COMMAND_IN.search(src)):
+        return "failed", "unpaid", "rests_on: names no source (a quote with its address or a command with its output)"
+    reason, note = None, None
+    if QUOTE_AT.search(src):
+        reason, note, located, unchecked = check_quotes(src, pool if pool is not None else Pool.empty(), strict)
+        if pool is None:
+            reason = reason if reason == "unpaid" else None  # without a pool only the form is checked
+            note = note if reason else None
+        else:
+            it["_located"] = it.get("_located", 0) + located
+            it["_unchecked"] = it.get("_unchecked", 0) + unchecked
+    if note:
+        note = "rests_on: " + note
+    return ("failed" if reason else "checked"), reason, note
+
+
+def judge_item(it: dict, pool: Pool | None, strict: bool = False, require: bool = False):
     """Return (reason, note) for a drawback that does not stand, (None, note) for one that stands."""
     ev = (it.get("evidence") or "").strip()
     if ev.lower() in ("", "null", "none"):
@@ -884,19 +938,43 @@ def judge_item(it: dict, pool: Pool | None, strict: bool = False):
         reason, note, it["_located"], it["_unchecked"] = check_quotes(ev, pool, strict)
         if reason:
             return reason, note
+    status, reason, rnote = check_rests_on(it, pool, strict)
+    it["_rests"] = status
+    note = "; ".join(n for n in (note, rnote) if n) or None
+    if reason:
+        return reason, note
+    if status == "missing" and require:
+        return "unpaid", note
     if (it.get("changes") or "").strip().lower() not in MATERIAL:
         return "immaterial", "changes names no result, decided item, number or published text"
     return None, note
 
 
-def filter_items(items, pool, strict=False):
+def filter_items(items, pool, strict=False, require=False):
     summary = {"kept": 0, "demoted": {r: 0 for r in REASONS}, "passed": 0, "quotes_located": 0,
-               "quotes_not_checked": 0}
+               "quotes_not_checked": 0, "rests_on_checked": 0, "rests_on_failed": 0, "rests_on_missing": 0,
+               "rests_on_default": 0}
+
+    def count(status):
+        if status in ("checked", "failed"):
+            summary["rests_on_checked"] += 1
+        if status in ("failed", "missing", "default"):
+            summary["rests_on_" + status] += 1
+
     for it in items:
-        if it.get("verdict", "").strip().lower() != "drawback":
+        verdict = it.get("verdict", "").strip().lower()
+        if verdict != "drawback":
             summary["passed"] += 1
+            if verdict == "clean":  # the verdict stands; its premise's source is checked and noted
+                status, _, note = check_rests_on(it, pool, strict)
+                count(status)
+                summary["quotes_located"] += it.pop("_located", 0)
+                summary["quotes_not_checked"] += it.pop("_unchecked", 0)
+                if note:
+                    it["filter_note"] = note
             continue
-        why, note = judge_item(it, pool, strict)
+        why, note = judge_item(it, pool, strict, require)
+        count(it.pop("_rests", None))
         summary["quotes_located"] += it.pop("_located", 0)
         summary["quotes_not_checked"] += it.pop("_unchecked", 0)
         if note:
@@ -910,8 +988,8 @@ def filter_items(items, pool, strict=False):
 
 
 def render(items) -> str:
-    keys = ["item", "verdict", "filter_reason", "filter_note", "drawbackClass", "abstainReason", "evidence", "changes",
-            "potential", "defectCount", "rationale"]
+    keys = ["item", "verdict", "filter_reason", "filter_note", "drawbackClass", "abstainReason", "evidence", "rests_on",
+            "changes", "potential", "defectCount", "rationale"]
     return "\n\n".join("\n".join(f"{k}: {it[k]}" for k in keys if k in it) for it in items) + "\n"
 
 
@@ -1183,12 +1261,66 @@ def selftest():
         ok = got == [None, "misplaced"]
         fails += not ok
         print(("PASS" if ok else "FAIL"), "an alias names a pool file ->", got)
+        # rests_on: the one premise a verdict falls without, and the counter-case form of evidence
+        good = 'quote "Failed" at runs.md:1'
+        rests = [
+            ("rests_on quote absent from the pool demotes the drawback",
+             {"rests_on": 'the run failed <- quote "Exploded" at runs.md:1'}, False, "unfound", "rests_on: "),
+            ("rests_on quote at the wrong place demotes the drawback",
+             {"rests_on": 'the run failed <- quote "Failed" at runs.md:2'}, False, "misplaced", "rests_on: "),
+            ("rests_on with its source in place keeps the drawback",
+             {"rests_on": 'run 41 failed <- quote "Failed" at runs.md:1'}, False, None, None),
+            ("joint premises, each with its source",
+             {"rests_on": 'run 41 failed <- quote "Failed" at runs.md:1; run 42 passed <- quote "Passed" at runs.md:2'},
+             False, None, None),
+            ("a premise that is a span word for word, given as the quote alone",
+             {"rests_on": 'quote "Passed" at Run 42'}, False, None, None),
+            ("a premise read from a command", {"rests_on": "the totals differ <- command `python t.py` -> `3 != 4`"},
+             False, None, None),
+            ("a premise with no source is unpaid", {"rests_on": "the run failed"}, False, "unpaid", "rests_on: "),
+            ("default names no source on a drawback", {"rests_on": "default"}, False, "unpaid", "rests_on: "),
+            ("no rests_on keeps the drawback, with a note", {}, False, None, "no rests_on"),
+            ("no rests_on under --require-rests-on is unpaid", {}, True, "unpaid", "no rests_on"),
+            ("null rests_on under --require-rests-on is unpaid", {"rests_on": "null"}, True, "unpaid", "no rests_on"),
+            ("a counter-case after a quote is paid, and its fill is no citation",
+             {"evidence": 'quote "Failed" at runs.md:1; case `the log reads "Passed" at runs.md:1` -> `Run 41 is not the '
+                          'only one logged`', "rests_on": 'quote "Failed" at runs.md:1'}, False, None, None),
+            ("evidence that begins with a case is unpaid",
+             {"evidence": "case `Run 42 failed` -> `Run 41 is not the only failure`"}, False, "unpaid", None),
+        ]
+        for name, extra, require, want, start in rests:
+            it = {"verdict": "drawback", "evidence": good, "changes": "result", **extra}
+            got, note = judge_item(it, pool, require=require)
+            ok = got == want and (start is None or (note or "").startswith(start) or start in (note or ""))
+            ok = ok and (start is not None or not (note or "").startswith("rests_on"))
+            fails += not ok
+            print(("PASS" if ok else "FAIL"), name, "->", got, "|", note or "")
+        cl = parse('item: C1\nverdict: clean\nrests_on: run 42 failed <- quote "Failed" at Run 42\nrationale: fine\n\n'
+                   'item: C2\nverdict: clean\nrests_on: default\n\n'
+                   'item: C3\nverdict: clean\nrests_on: run 41 failed <- quote "Failed" at Run 41\n\n'
+                   'item: C4\nverdict: abstain\nabstainReason: evidence\nrests_on: null\n')
+        s = filter_items(cl, pool)
+        ok = [c["verdict"] for c in cl] == ["clean", "clean", "clean", "abstain"] and \
+            cl[0].get("filter_note", "").startswith("rests_on: ") and "filter_note" not in cl[1] and \
+            "filter_note" not in cl[2] and "filter_note" not in cl[3] and s["rests_on_failed"] == 1 and \
+            s["rests_on_checked"] == 2 and s["rests_on_default"] == 1 and s["rests_on_missing"] == 0 and \
+            s["passed"] == 4 and "rests_on: run 42 failed" in render(cl)
+        fails += not ok
+        print(("PASS" if ok else "FAIL"), "a clean keeps its verdict; a misplaced rests_on is noted and counted ->", s)
     text = ("item: K1\nverdict: clean\nrationale: fine\n\nitem: K2\nverdict: drawback\ndrawbackClass: X\n"
             "evidence: none\nchanges: result\nrationale: a doubt\n  that wraps\npotential: a campaign look\n")
     items = parse(text)
     s = filter_items(items, None)
     want = {"kept": 0, "demoted": {"unpaid": 1, "unfound": 0, "misplaced": 0, "unlocated": 0, "immaterial": 0},
-            "passed": 1, "quotes_located": 0, "quotes_not_checked": 0}
+            "passed": 1, "quotes_located": 0, "quotes_not_checked": 0, "rests_on_checked": 0, "rests_on_failed": 0,
+            "rests_on_missing": 1, "rests_on_default": 0}
+    late = parse("item: R1\nverdict: drawback\nevidence: quote \"a b\" at x.md:1\nchanges: result\n"
+                 "rests_on: simultaneity excludes independence <- quote \"a b\" at x.md:1\n"
+                 "rests_on: a second premise <- quote \"c d\" at x.md:2\n")
+    ok = late[0]["changes"] == "result" and late[0]["rests_on"] == ('simultaneity excludes independence <- quote "a b" at '
+                                                                    'x.md:1; a second premise <- quote "c d" at x.md:2')
+    fails += not ok
+    print(("PASS" if ok else "FAIL"), "a rests_on line after changes is its own field, and a repeat joins ->", late[0])
     dup = parse("item: K3\nverdict: drawback\nevidence: quote \"a b c\" at x.md:1\nevidence: quote \"d e f\" at y.md:1\n")
     ok = s == want and dup[0]["evidence"] == 'quote "a b c" at x.md:1; quote "d e f" at y.md:1' and items[1]["rationale"] == "a doubt that wraps" and items[1]["potential"] == "a campaign look"
     fails += not ok
@@ -1204,6 +1336,8 @@ if __name__ == "__main__":
     ap.add_argument("--pool")
     ap.add_argument("--out")
     ap.add_argument("--strict-address", action="store_true")
+    ap.add_argument("--require-rests-on", action="store_true",
+                    help="demote as unpaid a drawback with no rests_on (for seats whose schema carries the field)")
     ap.add_argument("--alias", action="append", default=[], metavar="NAME=FILE",
                     help="a short name the seats use for a pool file, e.g. MS=manuscript.txt (repeatable)")
     ap.add_argument("--selftest", action="store_true")
@@ -1215,7 +1349,8 @@ if __name__ == "__main__":
     src = Path(a.verdicts)
     items = parse(src.read_text(encoding="utf-8"))
     aliases = dict(x.split("=", 1) for x in a.alias)
-    summary = filter_items(items, Pool(Path(a.pool), aliases) if a.pool else None, a.strict_address)
+    summary = filter_items(items, Pool(Path(a.pool), aliases) if a.pool else None, a.strict_address,
+                           a.require_rests_on)
     out = Path(a.out) if a.out else src.with_suffix(".filtered.md")
     out.write_text(render(items), encoding="utf-8")
     summary["out"] = str(out)

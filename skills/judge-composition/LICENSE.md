@@ -13,15 +13,16 @@ indicate if changes were made.
 
 ## What this license does not cover
 
-The **mirrored records under `references/`** (the twelve files with recorded blob
-SHAs in [`references/README.md`](references/README.md), plus `judge_panel.ts`)
+The **mirrored records under `references/records/`** (the twelve files with recorded
+blob SHAs in [`references/records/README.md`](references/records/README.md), plus
+`judge_panel.ts`)
 and `docs/judge-composition/docs/origin-readme.md` are copied from
 cnidrs/trellis (https://github.com/cnidrs/trellis) at commits
 `65fdb1f6b7c40fd3702ec60cf7f75cdcae9087e6` and
 `07bd7441e832aaa582a6d93e374c2e2334729830`. They are licensed under that
 repository's MIT License, reproduced below, not under CC BY 4.0. Three of them
-were edited in this fork on 7 December 2026; `references/README.md` lists the
-edits.
+were edited in this fork on 7 December 2026; `references/records/README.md` lists
+the edits.
 
 ```
 MIT License

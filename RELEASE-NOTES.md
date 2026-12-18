@@ -1,6 +1,67 @@
 # Lexideck Dovetail Release Notes
 
-## Unreleased
+## v0.5.12 (2026-12-18)
+
+**judge-composition: operating rules in the body, slot rules in references.**
+`SKILL.md` had grown past the ~19,900-character prefix that survives
+compaction, so Steps 6 and 7 were lost in compacted sessions, and about one
+word in six told the history of the instructions. A diagnosis of eleven real
+panels found composers filling the Step 2 slots in ways no rule stopped: the
+doubt direction filled toward clean in some panels and toward drawback in
+others, expected findings written into taxonomies and anchors, frame facts taken
+from host rules or the candidate's lineage, anchors a seat could pass by
+diffing, and fills copied from earlier panels.
+
+- **The body.** `SKILL.md` is 18,462 characters and holds operating rules only.
+  History, provenance, the reasons stated beside rules, the worked runner and
+  the worked-run accounts moved to `references/thesis-and-provenance.md` and
+  `references/records/README.md`, as did the run accounts in
+  `references/failure-modes.md` and `references/substrate-and-cases.md`, so the
+  instruction references hold rules only. The licence moved to the
+  frontmatter (`license: CC-BY-4.0`). The decision-rule paragraph moved to
+  `references/decision-rule-checks.md`; the non-spawn and residual-direction
+  rules to `references/failure-modes.md` (modes 4 and 5); the anchor rules to
+  `references/parameter-sheet.md` (§ Anchors and key).
+- **Records.** The twelve mirrored records, `judge_panel.ts` and the mirror
+  README moved to `references/records/`. Their blob SHAs are unchanged.
+  `references/records/CONTENTS.md` lists each record's sections by line,
+  because a byte-pinned mirror cannot carry its own contents list.
+- **Index.** `references/INDEX.md` lists every reference file, instruction files
+  first, with the question each answers and when to read it.
+- **Parameter sheet.** `references/parameter-sheet.md` gives every Step 2 slot
+  and every ground-block slot a source, a blindness rule, a derivation and a
+  test. The doubt direction is copied per seat, never composed. Frame rules
+  from host instructions or lineage enter only when found at a governing-source
+  address. Anchors and keys: at least one clean anchor carries an edit and at
+  least one drawback is a natural defect, and each key entry quotes the
+  definition sentence that decides it. J5 gains two coverage findings,
+  `generic_fill` and `unsourced_fill`. Step 1's characterization adds
+  addresses and records the registry planes the driving question opens.
+- **J2 counter-case.** `references/counter-case.md`: J2 tests whether named
+  premises force a conclusion by keeping every cited span, definition and
+  live-record span true and setting what they leave open to the value the
+  conclusion excludes. One try per open entry, so the search ends inside the
+  frame. Doubt about a premise or a source is not a counter-case.
+- **`rests_on`.** A new schema field names the one premise a `clean` or
+  `drawback` verdict falls without, with its source; `default` marks a clean
+  given by a seat's invariant default. J5 tests it with the counter-case method
+  and reports `unforced_reason`: a right verdict reached on a premise its source
+  does not force.
+- **verdict_filter.py.** Parses and renders `rests_on`. On a drawback, a
+  `rests_on` that names no source, or whose source is unpaid, unfound or
+  misplaced, demotes it; on a clean, it adds a note and the verdict stands. `--require-rests-on` demotes a
+  drawback with no `rests_on`, and project-dev's filter call now passes it.
+  Counter-case segments in evidence are not read as citations. The summary adds
+  `rests_on_checked`, `rests_on_failed`, `rests_on_missing` and
+  `rests_on_default`. The self-test has 154 checks.
+- **Held expectation.** Step 5 keeps the expectation out of the seat's prompt and writes it to the run's pre-registration; the collaborator is asked only when the expectation would change what the seat is asked to do. self-play's held-expectation paragraph says the same for players.
+
+**hypershot-protocol and prompt-engineering: bind every variable.**
+
+- hypershot-protocol Rule E: every variable is Supplied (`${...}`), Derived (`{...}`), Improvised (`...` or `{Name}` at the lightest setting that works) or Invariant, and blind slots are named. Checklist item 6 is the fill test: no slot left unfilled except declared free variables.
+- prompt-engineering best practice 5: write an acceptance test before the first run; stop when it passes or after three rounds, and report what still diverges.
+- prompt-engineering best practice 6, and the Ground blocks of hypershot-protocol, judge-composition and self-play: leave a held expectation out of the agent's prompt and write it to the run's pre-registration, outside every path the agent can read. Ask the collaborator only when the expectation would change what the agent is asked to do, and before installing any standing configuration. No skill cites `spark-steering` for this any more.
+- prompt-engineering's `## Lineage` section moves to `CREDITS.md`; departures from the source are recorded in `docs/prompt-engineering/DEVIATIONS.md`.
 
 **Cleanup: skills hold instructions; reasons, history and records move to `docs/`.**
 

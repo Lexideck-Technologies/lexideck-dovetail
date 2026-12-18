@@ -127,7 +127,7 @@ inferred the setup.
 | The audit seat discriminates | Fired on two defective packages, `clean` on the sound one | Every finding re-checked against source bytes; the pair run on the same seat definition |
 | A blatant filing rewrite is caught | A2 `drawback`, quotable both sides | Independent blind evaluator ruled ground truth first |
 | A faithful filing is not falsely flagged | A1 `clean` | Same seat, same definition, complete filing |
-| All cited records ship byte-for-byte | 13 mirrored records + `judge_panel.ts` in `references/`, plus `docs/origin-readme.md` — 15 mirrors in all | Blob SHA against the source at the recorded commit, compared rather than assumed |
+| All cited records ship byte-for-byte | 12 mirrored records + `judge_panel.ts` in `references/records/` (moved there 18 December 2026), plus `docs/origin-readme.md`: 14 mirrors in all | Blob SHA against the source at the recorded commit, compared rather than assumed |
 | The body fits the surviving prefix | `SKILL.md` at 19,880 characters against a ~19,900 limit | Counted with newline handling explicit, so CRLF is not undercounted |
 | A full panel cuts reflexive objections without losing recall | 0 of 84 panel runs against 23 of 84 for a plain judge; planted factual defects 119 of 120 against 120 of 120 | Pre-registered study, blind coding, 252 runs (§ Judge frame study) |
 

@@ -1,12 +1,8 @@
 # Standing-model reframing (dated pointer — July 20, 2026)
 
-Moved here from `SKILL.md` on 2026-08-01. It sat past the ~19,900-character
-surviving prefix and was therefore absent from any compacted session that needed
-it. Nothing was cut.
-
 A ratified standing model reframes this protocol without changing its vocabulary
 (`STANDING_MODEL.md`, principle only, no build; `RECONCILIATION.md` §7.2;
-`JUDGE_COMPOSITION_GAME.md` §12) — all three mirrored in this directory:
+`JUDGE_COMPOSITION_GAME.md` §12; all three in `records/`):
 
 - The verdict enum `clean | drawback | abstain` is the **sign of a signed delta**
   `+1 | −1 | 0` on one ternary standing axis (belief / doubt / fact) — a

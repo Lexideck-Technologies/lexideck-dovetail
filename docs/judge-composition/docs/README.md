@@ -36,7 +36,7 @@ authority that will not be present cannot settle anything, and a document that
 defers to it has no way to resolve a reading at all.
 
 **This repository is canonical for this skill and for the records mirrored in
-`skills/judge-composition/references/`** — including
+`skills/judge-composition/references/records/`**, including
 `JUDGE_COMPOSITION_GAME.md` itself, which ships there byte-for-byte at the commit
 it was verified against. What was canonical there is what is canonical here. The
 authority moved; the bytes did not.
@@ -54,12 +54,12 @@ Those resolve to nothing in this repository and would 404 against the origin onc
 it is archived.
 
 Every document it names by filename is mirrored in
-[`skills/judge-composition/references/`](../skills/judge-composition/references/).
+[`skills/judge-composition/references/records/`](../../../skills/judge-composition/references/records/).
 **Read the filename, ignore the path**: `JUDGE_COMPOSITION_GAME.md`,
 `PROGRAM_CONTEXT.md`, `COMPOSITION_FROM_PRIMITIVES.md`,
 `JUDGE_COMPOSITION_CEREMONY.md` and `STANDING_MODEL.md` are all there, with their
 verified blob SHAs recorded in that directory's
-[`README.md`](../skills/judge-composition/references/README.md).
+[`README.md`](../../../skills/judge-composition/references/records/README.md).
 
 ## What is not superseded
 
