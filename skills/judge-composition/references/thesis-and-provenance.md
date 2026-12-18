@@ -151,7 +151,7 @@ instruction files, kept here with the rule each explains.
 
 `complexity-convocation`, a skill outside this repository, runs this ceremony end
 to end. Its validation record ships with self-play:
-`skills/self-play/references/COMPLEXITY_CONVOCATION_VALIDATION.md`.
+`docs/self-play/records/COMPLEXITY_CONVOCATION_VALIDATION.md`.
 
 ## The originating engine's record layer
 

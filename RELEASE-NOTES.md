@@ -12,7 +12,7 @@ others, expected findings written into taxonomies and anchors, frame facts taken
 from host rules or the candidate's lineage, anchors a seat could pass by
 diffing, and fills copied from earlier panels.
 
-- **The body.** `SKILL.md` is 18,462 characters and holds operating rules only.
+- **The body.** `SKILL.md` is 18,965 characters and holds operating rules only.
   History, provenance, the reasons stated beside rules, the worked runner and
   the worked-run accounts moved to `references/thesis-and-provenance.md` and
   `references/records/README.md`, as did the run accounts in
@@ -54,6 +54,7 @@ diffing, and fills copied from earlier panels.
   Counter-case segments in evidence are not read as citations. The summary adds
   `rests_on_checked`, `rests_on_failed`, `rests_on_missing` and
   `rests_on_default`. The self-test has 154 checks.
+- **Salience.** Step 3 opens with a host check: you hold the Step 1 sub-claims, so search every composed fill for their terms, values, quantifiers and qualifiers, and return a matching fill to the composer by seat and slot only. Every fill drawn from a characterization field reads true for any item of that field, and every example of form in a brief uses placeholders. Step 1 again says why the characterization stays descriptive.
 - **Held expectation.** Step 5 keeps the expectation out of the seat's prompt and writes it to the run's pre-registration; the collaborator is asked only when the expectation would change what the seat is asked to do. self-play's held-expectation paragraph says the same for players.
 
 **hypershot-protocol and prompt-engineering: bind every variable.**

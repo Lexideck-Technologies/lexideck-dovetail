@@ -19,7 +19,7 @@ Fill each slot from its row: Source (where the fill comes from), Blind (what the
 - **Coined.** The composer's own term or wording, marked `# coined` on its line.
 - **Filing.** The Step 0 bundle. Ground block only: the host fills it at Step 5, never the composer.
 
-Blindness in every Step 2 row: a fill never contains a proposition of the pool asserted true or false, an expected finding, a verdict, or anything that singles out one item of the pool (the salience leak). Each row adds only what is particular to its slot.
+Blindness in every Step 2 row: a fill never contains a proposition of the pool asserted true or false, an expected finding, a verdict, or anything that singles out one item of the pool (the salience leak). Each row adds only what is particular to its slot. Every fill drawn from a characterization field reads true for any item of that field, the candidate included. An example of form anywhere in a brief (an address, a quote, a value, a schema field) is written with placeholders such as `<file>:<line>`, never with content from the pool.
 
 ## Step 2 slots
 
@@ -61,8 +61,8 @@ Blindness in every Step 2 row: a fill never contains a proposition of the pool a
 
 ### orientation.uncertainty_posture
 - Source: Invariant direction per seat, from SKILL.md. J1 to J3: evidence-first lines 6 and 3, in that order (Step 2). J4: "When unsure, clean." (§ J4 Proportion). J5: "Findings only: never verdicts, never gates." (§ The invariant skeleton). Precision terms from `C.evidence_shapes`.
-- Blind: no reconciling reading, list of acceptable explanations, or characterization item written as a reason to return clean. A reconciling reading goes in `potential` on a verdict, never in the posture.
-- Derive: copy the seat's direction, then state when a paraphrase, a narrower reading or a number counts as the same as its source: tolerances in the units `C.evidence_shapes` uses, which qualifiers are load-bearing, what counts as an exact match.
+- Blind: no reconciling reading, list of acceptable explanations, or characterization item written as a reason to return clean. A reconciling reading goes in `potential` on a verdict, never in the posture. No shape, qualifier, count or grouping singled out as load-bearing.
+- Derive: copy the seat's direction, then state, for every shape in `C.evidence_shapes` alike, when a paraphrase, a narrower reading or a number counts as the same as its source: tolerances in that shape's units and what counts as an exact match.
 - Test: the direction matches its SKILL.md text byte for byte, and no J1 to J3 posture sentence ends in clean on a reading the bytes do not force.
 
 ### orientation.temporal_horizon
@@ -73,7 +73,7 @@ Blindness in every Step 2 row: a fill never contains a proposition of the pool a
 
 ### orientation.stakeholder_scope
 - Source: Coined, from `C.authority` and `C.claim_kinds`.
-- Blind: no claimant, user or author by name; authorship is never a parameter.
+- Blind: no claimant, user or author by name; authorship is never a parameter. No reader or action that only one item's claims would bring about.
 - Derive: name the reader who acts on what this seat checks without checking it, and the action taken.
 - Test: the fill names a role and an action taken on trust.
 
@@ -85,8 +85,8 @@ Blindness in every Step 2 row: a fill never contains a proposition of the pool a
 
 ### orientation.contradiction_sensitivity
 - Source: `C.vocabulary`.
-- Blind: lists terms, never which use of a term is correct in the pool.
-- Derive: pick the `C.vocabulary` terms whose substitution changes a result (two conventions, two units, two quantities under one word) and mark them high; mark layout, naming and style low.
+- Blind: lists terms, never which use of a term is correct in the pool, and never a term chosen because one item turns on it.
+- Derive: mark high every `C.vocabulary` term whose substitution changes a result (two conventions, two units, two quantities under one word); mark layout, naming and style low.
 - Test: at least two terms from `C.vocabulary` appear in the fill.
 
 ### orientation.abstention_boundary
@@ -136,9 +136,9 @@ The host fills these at Step 5 from the filing and the composition record. The c
 
 ### Addresses_And_Where_To_Read
 - Source: `C.addresses`, resolved to paths in the masked copy that `seat_run.py` fences.
-- Blind: no address ranked, highlighted or flagged.
+- Blind: no address ranked, highlighted or flagged. Each form is shown with placeholders, never with an address from the pool.
 - Derive: give the address form for each source (marker, line number, path with function and commit) and the masked path that holds it.
-- Test: every address in the seat's items resolves in the masked copy by the stated form.
+- Test: every address in the seat's items resolves in the masked copy by the stated form, and no address outside the items appears in the brief.
 
 ### The_Frame_The_Object_Lives_In
 - Source: the frame's own documents, located through `C.domains`, `C.claim_kinds` and `C.authority`: its definitions, rules and evidence standard, quoted or cited by address.

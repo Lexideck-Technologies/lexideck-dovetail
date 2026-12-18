@@ -79,7 +79,7 @@ Every seat receives the frame its object lives in: the definitions, rules and ev
 
 **The composer composes from the domain, never the candidate.**
 
-- An isolated characterizer reads the fact and belief space and returns a **descriptive, not expository, summary** (domains, vocabulary, claim kinds, evidence shapes, authority structure, addresses).
+- An isolated characterizer reads the fact and belief space and returns a **descriptive, not expository, summary** (domains, vocabulary, claim kinds, evidence shapes, authority structure, addresses). An expository one carries claims the composer would build criteria around.
 - Keep the candidate's *domain* in scope, or the cover has a hole there. Withhold *which* claim is under test (no marking, weight, or position): **anonymity, not exclusion**, keeps the composer from tailoring criteria to the claim.
 
 ### Step 2: Compose seats and anchors, blind to the candidate
@@ -122,6 +122,7 @@ judge: {Purpose_Bearing_Name}
 
 ### Step 3: Gate the cover (zero-model, before judging)
 
+- **Salience.** You hold the Step 1 sub-claims; the composer does not. Search every composed fill for each sub-claim's terms, values, quantifiers and qualifiers. Return each fill that contains one to the composer by seat and slot only, never the matched term, to be refilled so it reads true for every item of its field. Record the matches in the pre-registration; J5 audits them.
 - **Validity.** Score each verdict seat (J1 to J4) on its anchors against a held-out key, order shuffled and recorded. Pass: at least 8 of 10 verdicts, 4 of 5 drawbacks, 1 of 2 abstentions. Positive control: a seat that cannot fire on its own anchors is blind; its `clean` is noise. J5 renders findings and is not gated.
 - **Recompose once.** A seat failing twice is absent, not clean. Record the absence; disclose its remit as untestable as composed (abstain-disclosed).
 - **Coverage.** The seats cover the characterized domain, which contains the candidate by construction; the check never privileges the claim.
