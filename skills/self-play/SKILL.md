@@ -224,10 +224,11 @@ separates that from a finding. One question sorts them: *does this let the playe
 look, or does it tell the player what looking will turn up?* **The probe you
 already ran falls on the second side.**
 
-A held expectation has one destination and it is not a prompt: the un-tool
-(`spark-steering` § *Ask first — the un-tool*), which ends the tool call and puts
-the question to the collaborator rather than settling it by installing standing
-configuration. Why, in full: `prompt-engineering` best practice 6.
+Leave what you expect a player to find out of its prompt. Write it to the run's
+pre-registration, outside every path the player can read. Ask the collaborator
+only when the expectation would change what the player is asked to do, and ask
+before installing any standing configuration. Why, in full: `prompt-engineering`
+best practice 6.
 
 *(A ceremony had every artifact this skill asks for — pre-registration held
 separate, isolated players, an audit seat — and its independence was still ruled

@@ -1,8 +1,18 @@
-# Reference material
+# Mirrored records: provenance and verification
+
+## Contents
+
+- [How to read these](#how-to-read-these)
+- [These are mirrors, and they are now the record](#these-are-mirrors-and-they-are-now-the-record)
+- [Provenance](#provenance)
+- [Moves and relocations](#moves-and-relocations)
+- [Verifying a mirror](#verifying-a-mirror)
 
 The records this skill cites, mirrored **byte-for-byte** from the originating
 repository, [cnidrs/trellis](https://github.com/cnidrs/trellis) (MIT; see
-[`../LICENSE.md`](../LICENSE.md)), so the skill travels intact. Three mirrors
+[`../../LICENSE.md`](../../LICENSE.md)), so the skill travels intact. They live in
+`references/records/`; [`CONTENTS.md`](CONTENTS.md) lists each one's sections,
+and [`../INDEX.md`](../INDEX.md) says which question each answers. Three mirrors
 were edited in the fork; they are listed under § *Fork edits, 7 December 2026*.
 Lift this skill's directory out of the repo and every document it cites comes
 with it. That repository is deprecated; these copies are what remain, and they are what the skill's claims resolve
@@ -14,7 +24,7 @@ Pull the cited section; leave the rest on disk. Several of these run past 40 KB,
 and loading one whole spends the context the skill exists to spend well.
 
 ```
-Grep "{Section_Number_Or_Exact_Heading}" references/{Mirrored_File} -A 40
+Grep "{Section_Number_Or_Exact_Heading}" references/records/{Mirrored_File} -A 40
 ```
 
 The skill body names the section it wants at each step. That name is the read
@@ -109,9 +119,10 @@ each edited file's new blob SHA, with the source blob beside it. These three
 files are no longer byte-identical to the source; the SHA-256 column in the
 first table describes the source snapshot only.
 
-`DOUBTS_WORKSPACE.md` carries the same blob SHA in the `self-play` skill, which
-mirrors it from the same content at a different commit. Two skills arriving at
-one hash for one record is the property this column exists to make visible.
+The same blob SHA is recorded for the copy of `DOUBTS_WORKSPACE.md` in
+`skills/self-play/references/`, which mirrors it from the same content at a different
+commit. Two copies arriving at one hash for one record is the property this
+column exists to make visible.
 
 ### Added 2026-08-01
 
@@ -126,30 +137,9 @@ Its working-copy SHA-256 is
 `926388b10416eb7e3369e01b67d77d70a6bcd12da3372a263c124044ea7eab3d`, subject to
 the same line-ending caution as above.
 
-**Authored here, not mirrored** — these carry no byte-identity claim and are this
-repository's own work:
-
-| File | What it is |
-|---|---|
-| `registry-parameters.md` | What the four registries are, why no enumeration was ever written, and the fourteen-parameter working set recovered from `judge_panel.ts`. Read it as a record, never as a roster. |
-| `thesis-and-provenance.md` | Distillation, reconciliation, the adopted thesis and its standing falsifier, and the authority correction in full. Moved out of `SKILL.md`. |
-| `failure-modes.md` | The eight failure modes at full length, plus § *Range*. Moved out of `SKILL.md`. |
-| `standing-model-reframing.md` | The July 20 standing-model pointer at full length. Moved out of `SKILL.md`. |
-| `substrate-and-cases.md` | The two substrate-conditional notes and the worked ground-block case. Moved out of `SKILL.md`. |
-| `decision-rule-checks.md` | The four Step 4 design checks (aggregation trap, detectable separation, resolution, ceiling). Moved out of `SKILL.md` on 2026-12-07. |
-
-The four "moved out of `SKILL.md`" files were relocated on 2026-08-01 to bring the
-body under the ~19,900-character surviving prefix. **Nothing was deleted** — every
-one of those sections already sat past the cut, so in any compacted session they
-were gone. `references/` is never truncated.
-
-The 0.5.3 J4 Proportion additions took the body back over, to 21,129
-characters. On 2026-12-07 it was tightened to 19,600 characters and the Step 4
-design checks moved to `decision-rule-checks.md`.
-
 ### A fourteenth mirror lives outside this directory
 
-[`docs/origin-readme.md`](../../../docs/judge-composition/docs/origin-readme.md) is also a
+[`docs/origin-readme.md`](../../../../docs/judge-composition/docs/origin-readme.md) is also a
 byte-for-byte mirror — of `.claude/skills/judge-composition/README.md` at
 `65fdb1f`, blob `573dc53f4f97c539b8aa76b94978c02fef940efe`, verified the same
 way. It shipped with the first publish of this repository and went unrecorded
@@ -158,15 +148,49 @@ here until 2026-08-01.
 It is listed now because an unregistered mirror is the worst of both kinds: it
 carries byte-identity that nobody knows to preserve, and it reads as this
 repository's own prose when it is not. **It is a historical artifact, and two
-things in it are superseded** — see [`docs/README.md`](../../../docs/judge-composition/docs/README.md),
+things in it are superseded** — see [`docs/README.md`](../../../../docs/judge-composition/docs/README.md),
 which states the correction without touching the mirrored bytes.
+
+## Moves and relocations
+
+The authored files in `references/` carry no byte-identity claim and are this
+repository's own work. [`../INDEX.md`](../INDEX.md) lists each one and when to
+read it. Their history:
+
+- 1 August 2026: `thesis-and-provenance.md`, `failure-modes.md` (eight modes and
+  § Range), `standing-model-reframing.md` and `substrate-and-cases.md` moved out
+  of `SKILL.md` to bring the body under the ~19,900-character prefix that
+  survives compaction. Nothing was deleted; each section already sat past the
+  cut. `registry-parameters.md` was written the same day, while the originating
+  repository was still readable.
+- 4 August 2026: the eighth failure mode, the censored dimension.
+- 0.5.3: the J4 Proportion additions took the body to 21,129 characters.
+- 7 December 2026: the body tightened to 19,600 characters; the four Step 4
+  design checks moved to `decision-rule-checks.md`, each keeping the body's
+  wording with a label added.
+- 13 December 2026: the ninth failure mode, the fluent key.
+- 18 December 2026 (0.5.12): the twelve mirrors, `judge_panel.ts` and this file
+  moved from `references/` to `references/records/`. Their blob SHAs are
+  unchanged, because a move changes no content. `SKILL.md` now holds operating
+  rules only. From it: the authority statement, the live-run filing figures, the
+  § Range account, the worked-runner pointer, the headless-seat case and the
+  reasons stated beside rules went to `../thesis-and-provenance.md` (§ Reasons
+  behind the rules, § Worked cases); the non-spawn and residual-direction rules
+  to `../failure-modes.md` (modes 4 and 5); the decision-rule paragraph to
+  `../decision-rule-checks.md`; seven Step 2 anchor rules to
+  `../parameter-sheet.md` (§ Anchors and key). The engine history and the worked
+  ground-block case moved from `../substrate-and-cases.md`, and the run accounts
+  and explanations in failure modes 1, 7, 8 and 9 from `../failure-modes.md`, to
+  `../thesis-and-provenance.md`, so the instruction files hold rules only. The
+  "moved here" notes that headed the instruction files are recorded in this list
+  and were removed from them.
 
 ## Verifying a mirror
 
 Check any mirror from inside this repository, with nothing else installed:
 
 ```
-git hash-object references/{Mirrored_File}
+git hash-object references/records/{Mirrored_File}
 ```
 
 Equal to its recorded blob SHA, or it is not the record. This works on any
