@@ -30,23 +30,19 @@ it" — do that. The loop is a default, not a gate.
 
 ## Read this before you trust a number
 
-The costliest failure here is not a crash but a measurement that looks fine and means nothing — a
-benchmark computed from zero discovered runs, a trigger score from probes that never executed, a
-token column derived from character counts.
-
-The tooling refuses instead of guessing: zero runs exits non-zero, unmeasured values render `—` and
-never `0`, an errored probe is recorded as an error and not as a clean negative. So **if a number
-looks surprising, check it came from data before acting on it**, and when you report results say what
-was measured and what wasn't. "The benchmark shows no difference" and "the benchmark found no runs"
-are different sentences, and only one is about the skill.
+A measurement can look fine and mean nothing: a benchmark computed from zero discovered runs, a
+trigger score from probes that never executed. The tooling refuses instead of guessing: zero runs
+exits non-zero, unmeasured values render `—` and never `0`, an errored probe is recorded as an error
+and not as a clean negative. So **if a number looks surprising, check it came from data before acting
+on it**, and when you report results say what was measured and what wasn't. "The benchmark shows no
+difference" and "the benchmark found no runs" are different sentences, and only one is about the
+skill.
 
 ## Talking to the person you're helping
 
-The people who use this span a wide range — some write software for a living, some opened a terminal
-for the first time last week. Read the cues in how they write and match them. Rough calibration:
-"evaluation" and "benchmark" are usually fine; "JSON", "assertion", and "held-out set" want either
-evidence they know the term or a half-sentence of explanation the first time. Explaining briefly
-costs almost nothing; a term that lands as noise costs you their attention.
+Users range from professional developers to people new to a terminal. Read the cues in how they write
+and match them. "Evaluation" and "benchmark" are usually fine; "JSON", "assertion", and "held-out set"
+want either evidence they know the term or a half-sentence of explanation the first time.
 
 ---
 
@@ -81,9 +77,8 @@ the two that carry the weight are:
 - **`description`** — the entire mechanism by which Claude decides to consult the skill. Nothing
   else in the file participates in that decision.
 
-Quote the description. An unquoted colon-space makes YAML parse it as a nested mapping, and the body
-then loads with empty metadata — so typing `/your-skill` works while auto-triggering silently never
-fires, and you go tune a description that was never read at all.
+Quote the description. An unquoted colon-space breaks the YAML, and the skill then works by
+`/name` while auto-triggering silently never fires.
 
 ### Validate before you spend anything
 
@@ -92,13 +87,8 @@ python -m scripts.quick_validate <path-to-skill>
 ```
 
 Run it the moment a draft exists, and again after any frontmatter edit. It reports every problem at
-once rather than the first, and names which target each finding came from.
-
-That last part matters, because there is no single frontmatter spec — Claude Code recognizes 31 keys
-and ignores unknown ones, the portable agentskills.io set is 6 keys and rejects the rest, and
-claude.ai caps descriptions at 200 characters. A skill can be valid for where it's going and still
-fail a checker aimed somewhere else, so use `--target` and read each finding as "wrong *for this
-target*" rather than "wrong." `references/frontmatter.md` has the per-target table.
+once and names the target each finding came from. Pass `--target` for where the skill is going and
+read each finding as wrong *for that target*; `references/frontmatter.md` has the per-target table.
 
 ### What makes a skill work
 
@@ -110,31 +100,25 @@ skill-name/
 └── assets/           files used in output
 ```
 
-**Only a prefix of SKILL.md survives.** When the conversation compacts, Claude Code re-attaches
-roughly the **first 19,900 characters** of each invoked skill. It's a character slice: it cuts
-mid-sentence, with no marker, and what falls off is gone at exactly the moment a long session needs
-it.
-
-So character count is the check that matters, and **order is a design decision**:
+**Only the first ~19,900 characters of SKILL.md survive compaction**, cut mid-sentence with no
+marker. Count characters, not `wc -c` bytes:
 
 ```bash
 python -c "print(len(open('SKILL.md',encoding='utf-8').read()))"
 ```
 
-Count characters, not bytes — `wc -c` reports bytes, and substantial non-ASCII content makes the two
-diverge enough to send you cutting material that was never at risk.
+Put the load-bearing workflow early. Move conditional, environment-specific and reference material
+into `references/`, which costs nothing until read, and say in SKILL.md *when* to read each file.
+`references/how-skills-load.md` has the rest: precedence, the listing budget, what sub-agents inherit.
 
-Put the load-bearing workflow early. Push conditional branches, environment-specific instructions, and
-reference material into `references/`, where it costs nothing until read and is never truncated.
-Moving content out is close to free — say clearly in SKILL.md *when* to go read each file.
+**Write it for a model that will reason about it.** Give each rule its reason: a model that knows the
+reason handles the case you didn't anticipate, and one following a bare imperative doesn't. Reaching
+for ALWAYS or NEVER in caps usually means the reason is missing, and the reason is more useful than
+the emphasis.
 
-`references/how-skills-load.md` has the rest of the runtime behavior: discovery and precedence, the
-description listing budget, what sub-agents inherit, and what skills are genuinely bad at.
-
-**Write it for a model that will reason about it.** Explain *why* something matters instead of
-issuing a rule: a model that understands the reason handles the case you didn't anticipate, and one
-following a bare imperative doesn't. Reaching for ALWAYS or NEVER in caps usually means you haven't
-articulated the reason yet, and the reason is more useful than the emphasis.
+**Keep it instruction-only.** A SKILL.md and the references a model reads mid-task hold the rules the
+model follows; credit and provenance go to CREDITS.md or NOTICE, history and measurements to a record
+outside the skill. Test each sentence: would a model doing the task act differently without it?
 
 Skills must not do anything the person would be surprised by if you described it plainly. Roleplay
 and persona skills are fine. Anything that quietly exfiltrates, escalates, or misleads is not.
@@ -165,12 +149,11 @@ The layout is fixed, and every tool reads exactly this:
         └── <config>/              with_skill | without_skill | old_skill
             └── run-<K>/           always present — a single run is run-1
                 ├── outputs/
+                ├── transcript.md  the run's step log
+                ├── user_notes.md  the run's uncertainties and workarounds
                 ├── grading.json
                 └── timing.json
 ```
-
-That `run-<K>` level is what lets repeated runs mean anything, and its absence used to make the
-aggregator silently find nothing.
 
 ### 1. Spawn everything at once
 
@@ -182,9 +165,15 @@ Execute this task:
 - Skill path: <path-to-skill>
 - Task: <eval prompt>
 - Input files: <files, or "none">
-- Save outputs to: <workspace>/iteration-<N>/eval-<ID>-<slug>/with_skill/run-1/outputs/
+- Save outputs to: <run-dir>/outputs/
 - Outputs to save: <what the person actually cares about>
+- Transcript: write a log of the steps you took to <run-dir>/transcript.md
+- Notes: write your uncertainties and workarounds to <run-dir>/user_notes.md
 ```
+
+`<run-dir>` is `<workspace>/iteration-<N>/eval-<ID>-<slug>/<config>/run-1`. Drop the Transcript and
+Notes lines only when no assertion concerns how the work was done; without them every such assertion
+abstains on `evidence`.
 
 The baseline depends on what you're doing:
 
@@ -218,7 +207,7 @@ nothing downstream can tell the difference.
 python -m scripts.preflight <workspace>/iteration-N
 ```
 
-Cheap, and it refuses early. Layout problems used to surface only after the whole budget was spent.
+Cheap, and it refuses layout problems before the grading budget is spent.
 
 ### 5. Grade, aggregate, show
 
@@ -228,7 +217,7 @@ python -m scripts.aggregate_benchmark <workspace>/iteration-N --skill-name <name
 ```
 
 Grade each run with a **composed panel** — three seats, each answering one question, composed fresh
-for this skill's domain. `references/grading-panel.md` has the six steps, the scripts, and the spawn
+for this skill's domain. `references/grading-panel.md` has the steps, the scripts, and the spawn
 contracts. It costs about six sub-agents per graded run against one, so say that out loud before
 spending it: the panel when the number will be acted on, `agents/grader.md`'s single judge when you
 are sanity-checking your own draft.
@@ -237,7 +226,8 @@ Where an assertion can be checked by a script, write the script — faster, repe
 
 Sub-agents land cold, and **a parameter you don't pass reads as "that file does not exist for this
 run"**, not as "go find it." `eval_prompt` is the one people skip; without it a judge cannot tell
-genuine completion from output that merely has the right shape.
+genuine completion from output that merely has the right shape. Pass `transcript_path` and
+`user_notes_path` whenever the run wrote them.
 
 Then the analyst pass: read `agents/analyzer.md` (Mode 1) for what to look for — assertions that pass
 regardless of the skill and so discriminate nothing, high-variance evals, time and token trade-offs.
@@ -260,9 +250,7 @@ blocks, so launch it through your harness's own background facility, never `nohu
 breaks every Windows user — `references/environments.md` says why. With no display, use
 `--static <path>` and hand them the file.
 
-Use this viewer rather than hand-written HTML — it carries the outputs, the previous iteration's
-outputs for comparison, the grades, and the benchmark in one place.
-
+Use this viewer, not hand-written HTML.
 Tell them what to expect, and **check that it opened before saying it did**: two tabs, Outputs for
 clicking through cases and leaving feedback, Benchmark for the numbers. Then wait.
 
@@ -271,23 +259,16 @@ clicking through cases and leaving feedback, Benchmark for the numbers. Then wai
 `feedback.json` has one entry per run. Empty feedback means they were fine with it — focus on the
 ones with actual complaints.
 
-Stop the viewer when you're done. Leaving it running holds the port, so the next iteration either
-fails to bind or quietly serves stale results while you both discuss the new ones.
+Stop the viewer when you're done; a running one holds the port, so the next iteration fails to bind
+or serves stale results.
 
 ---
 
 ## Improving the skill
 
-**Generalize past the examples.** You're iterating on two or three cases the person knows intimately
-because that's fast, but the skill will run on prompts nobody has seen. A change that fixes this case
-by naming this case has made the skill worse everywhere else. When something is stubborn, don't reach
-for a more specific rule — try a different framing, a different metaphor, a different way of
-describing the work. That's cheap to test and occasionally lands something much better.
-
-**Explain why, don't tighten screws.** When the instinct is to add ALWAYS or a rigid template, ask
-what you actually know that the model doesn't, and write *that* down instead. Models have good
-theory of mind and will do sensible things with a stated reason. Rigid structure only covers the
-cases you enumerated.
+**Generalize past the examples.** The skill will run on prompts nobody has seen, so a change that
+fixes this case by naming this case makes it worse everywhere else. When something is stubborn, try a
+different framing or a different way of describing the work, not a more specific rule.
 
 **Cut what isn't working.** Read the transcripts, not just the outputs. If the skill is sending the
 model down unproductive paths, remove the part causing it and see what happens. Length is not
@@ -303,8 +284,11 @@ Draft the revision, then read it again cold and improve it before running anythi
 
 Apply the changes, re-run every test case into `iteration-<N+1>/` including baselines, launch the
 viewer with `--previous-workspace`, and read the new feedback. Keep going until they're happy, the
-feedback comes back empty, or you've stopped making progress. Then widen the test set and see
-whether it still holds up — that's the step that catches overfitting, and it's the one people skip.
+feedback comes back empty, or you've stopped making progress.
+
+Then widen the test set, which catches overfitting: add 2 to 3 new prompts the person did not see
+during tuning and run one iteration. Stop if pass rate and feedback hold; if they drop, return to
+Improving once more.
 
 ---
 
@@ -313,17 +297,14 @@ whether it still holds up — that's the step that catches overfitting, and it's
 Triggering is worth measuring rather than guessing. Offer this once the skill itself is in good
 shape.
 
-Build ~20 queries, half should-trigger and half not, and make them real: file paths, job context,
-casual phrasing, typos. The should-not cases carry the value — make them **near-misses** sharing
-vocabulary with the description.
-
-Read `references/description-optimization.md` before starting. It has how to write and hold out the
-query set, the review UI, the loop, and its cost controls — and the loop spawns nested `claude -p`
-sessions that can spend real money, so show the person the cost it projects. Those sessions are driven
-by the eval set and by the SKILL.md under test, so they run under `--permission-mode dontAsk`, which
-the CLI documents as auto-denying any call the session was not pre-approved for. Widening that —
-to inherit this machine's permission settings, or to any other mode — takes `--allow-host-permissions`
-as well. A mode changes model behaviour, so report which one a score was measured under.
+Read `references/description-optimization.md` before starting: it has how to write and hold out the
+~20 queries (half of them near-miss should-not cases), the review UI, the loop, and its cost controls.
+The loop spawns nested `claude -p` sessions that spend real money, so show the person the cost it
+projects. Those sessions run under
+`--permission-mode dontAsk` by default, which the CLI documents as auto-denying any call the session
+was not pre-approved for. `dontAsk`, `default` and `manual` run without opt-in; `inherit`,
+`acceptEdits`, `auto`, `bypassPermissions` and `plan` also need `--allow-host-permissions`. A mode
+changes model behaviour, so report which one a score was measured under.
 
 ---
 
@@ -338,47 +319,45 @@ cp -r my-skill .claude/skills/         # project, committed with the repo
 ```
 
 For claude.ai, the API, or wider sharing, run `python -m scripts.package_skill <path-to-skill>` and
-read what it reports including and excluding — that report exists because packagers silently sweeping
-up `.env` files were shipping people's secrets. `references/distribution.md` has every route.
+read the included and excluded lists it prints before sharing the archive. `references/distribution.md`
+has every route.
 
 **If the skill lives under `~/.claude/plugins/cache/`, do not edit it there.** Edits to that managed
-copy appear to work and then vanish on the next plugin update. Copy it somewhere the person controls
-first, and tell them you did and why.
+copy appear to work and then vanish on the next plugin update. Copy it to `~/.claude/skills/<name>/`
+or the project's `.claude/skills/<name>/` first, and tell the person you did and why. The copy does
+not replace the plugin skill: both stay listed, so disable the plugin skill if only the copy should
+trigger.
 
 ---
 
-## Environments
-
-The workflow above assumes Claude Code. `references/environments.md` covers the differences —
-Claude.ai has no sub-agents, Cowork has them but no display and needs `--static`, and the description
-optimizer needs the `claude` CLI. Read it if something in the main flow isn't available to you.
-
 ## Bundled files
 
-**Sub-agent prompts** — read the relevant one before spawning:
-- `agents/grader.md` — evaluating assertions against outputs
-- `agents/analyzer.md` — Mode 1 benchmark analysis; Mode 2 post-hoc comparison
-- `agents/comparator.md` — blind A/B between two versions. It is **two documents**: a caller protocol
+**Sub-agent prompts**: read the one you are about to spawn.
+- `agents/grader.md`: single-judge grading, for sanity checks
+- `agents/analyzer.md`: Mode 1 benchmark notes; Mode 2 post-hoc comparison
+- `agents/comparator.md`: blind A/B between two versions. It is **two documents**: a caller protocol
   you perform, then the judge's prompt from the `# Blind Comparator Agent` heading down. Paste only
   that second part — the protocol names where the answer lives.
+- `agents/panel/`: characterizer, composer, seat frame, audit. The default grading path; run them in
+  the order `references/grading-panel.md` gives.
 
-**References** — read when relevant, not upfront:
-- `references/frontmatter.md` — every field, the three targets, YAML hazards
-- `references/how-skills-load.md` — compaction, budgets, precedence, limitations
-- `references/schemas.md` — every JSON artifact
-- `references/grading-panel.md` — the default grading path, its cost, its known limits
-- `references/judge-registries.md` — the vocabulary a panel composes from
-- `references/distribution.md` — installation routes
-- `references/description-optimization.md` — the triggering loop
-- `references/environments.md` — Claude.ai, Cowork, headless
+**References**: read each when its condition holds, not upfront.
+- `references/frontmatter.md`: before writing or fixing frontmatter, or reading a validator finding
+- `references/how-skills-load.md`: when deciding what stays in SKILL.md, or why a skill is not seen
+- `references/schemas.md`: before writing or reading any workspace JSON file
+- `references/grading-panel.md`: before grading with the panel
+- `references/judge-registries.md`: handed to the composer; read it to check a composition
+- `references/distribution.md`: when the skill has to reach other people
+- `references/description-optimization.md`: before the triggering loop
+- `references/environments.md`: when sub-agents, a display, or the `claude` CLI is missing
 
-**Scripts** — run as modules from the skill root:
-- `scripts.quick_validate <skill-dir> [--target ...]` — frontmatter; run early and often
-- `scripts.preflight <workspace-dir>` — workspace layout, before spending
-- `scripts.validate_grading <dir>` — grading files, before aggregating
+**Scripts**: run as modules from the skill root.
+- `scripts.quick_validate <skill-dir> [--target ...]`: frontmatter; run early and often
+- `scripts.preflight <workspace-dir>`: workspace layout, before spending
+- `scripts.gate_panel` / `scripts.render_seats`: panel gate and seat prompts (grading-panel.md)
+- `scripts.validate_grading <dir>`: grading files, before aggregating
 - `scripts.aggregate_benchmark <iteration-dir> --skill-name <name> [--notes <path>]`
 - `scripts.package_skill <skill-dir> [output-dir]`
-- `scripts.run_loop` / `scripts.run_eval` — description triggering
+- `scripts.run_loop` / `scripts.run_eval`: description triggering
 
-Track the loop in your todo list if you have one, so the review step doesn't get skipped — getting
-results in front of a human early is the part that makes the rest worth doing.
+Track the loop in your todo list if you have one, so the review step is not skipped.

@@ -1,5 +1,15 @@
 # Validation: the clean-room test of this rebuild
 
+Contents:
+- Iteration 1
+  - [Pre-registration](#pre-registration)
+  - [Result](#result)
+- [Iteration 2: the ground-block dose](#iteration-2--the-ground-block-dose)
+  - [What round 1 could not reach, and why](#what-round-1-could-not-reach-and-why)
+  - [Pre-registration: written 2026-07-31, before any rung prompt existed](#pre-registration--written-2026-07-31-before-any-rung-prompt-existed)
+  - [A contamination found in this round's own composition](#a-contamination-found-in-this-rounds-own-composition)
+  - [Result: the positive control did not fire, so this run publishes a floor](#result--the-positive-control-did-not-fire-so-this-run-publishes-a-floor)
+
 [`FINDINGS.md`](FINDINGS.md) records what running the *method* established.
 This file records what testing *this repository* established — a different
 subject, so a different file. The primary exemplar this repository follows keeps
@@ -21,7 +31,7 @@ player prompt, every ground block, and every document any player was given.
 ### Target
 
 The rebuilt repository at `github.com/OpenCnid/self-play`, principally
-[`skills/self-play/SKILL.md`](../skills/self-play/SKILL.md).
+[`skills/self-play/SKILL.md`](../../../skills/self-play/SKILL.md).
 
 ### Stated engineering targets
 
@@ -50,7 +60,7 @@ probes. The reader arms are **version A against version B** — the origin skill
 body against the rebuilt one, both shipped artifacts each carrying its own spec.
 **No arm is the skill's absence.** A null baseline is barred here for the reason
 given in
-[`references/measurement-bounds.md`](../skills/self-play/references/measurement-bounds.md).
+[`references/measurement-bounds.md`](../../../skills/self-play/references/measurement-bounds.md).
 
 ### Controls
 

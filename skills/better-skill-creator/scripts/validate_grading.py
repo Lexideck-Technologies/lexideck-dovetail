@@ -143,8 +143,8 @@ VERDICTS = ("pass", "fail", "abstain")
 #: interchangeable and they are not free text - each one names a different
 #: repair, performed by a different person. Which one applies is settled by a
 #: procedure, not by which description reads closest; the procedure is stated in
-#: full in references/schemas.md ("Typing an abstention") and in the same words
-#: in agents/grader.md and agents/panel/seat-frame.md. In brief - three
+#: full in agents/grader.md ("Typing an abstention") and in the same words in
+#: agents/panel/seat-frame.md; references/schemas.md points to both. In brief - three
 #: questions, first `yes` decides:
 #:
 #:   1. is something THIS RUN could have produced missing?   -> evidence

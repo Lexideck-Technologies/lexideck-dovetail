@@ -1,5 +1,28 @@
 # Steer 3 — What capabilities charge after they're installed
 
+## Contents
+
+Read this first, then grep the one heading you need. The cost-class headings
+are the values for `Spends:` in the `SKILL.md` self-check.
+
+- Cost classes:
+  - `### 1. Context-Tax-Per-Turn`
+  - `### 2. Retrieval/Dispatch Dilution`
+  - `### 3. Permission-Rule Evaluation Surface`
+  - `### 4. Approval/Interruption Load (on the user)`
+  - `### 5. Autonomous-Action Audit Burden`
+  - `### 6. Hook Execution Overhead Per Matching Event`
+  - `### 7. MCP/Tool-Surface Registration Overhead`
+  - `### 8. Subagent/Orchestration Token Multiplier`
+  - `### 9. Persistent-State Accretion`
+  - `### 10. Settings-Layer Reasoning Cost`
+  - `### 11. New Failure-Mode Surface From Escalation/Bypass Flags`
+  - `### 12. Compaction/Recovery Overhead From Larger Loaded State`
+- `## Saturation symptoms`: eight self-observable signs, each naming the
+  oversubscribed axis
+- `## The cheap move first`: six expensive reaches and the cheaper lever for each
+- `## Uncovered`
+
 Source: `ALL-PRIMITIVES.json` (373 primitives, 7 wave files, CLI 2.1.215). Every claim below traces to a primitive heading in that corpus; heading names are exact and greppable.
 
 Framing debt this file pays down: installation is a one-time line item and gets scrutinized like one. The recurring charge — paid on every subsequent turn whether or not the capability does anything that turn — is the one nobody budgets for. Twelve classes below; none is free, none scales to zero.
@@ -110,7 +133,7 @@ A session can notice each of these about itself, from inside, without instrument
 
 ## Uncovered
 
-- **Quantified retrieval-accuracy degradation.** No primitive measures how much larger a skill/command/MCP-tool catalog actually degrades correct dispatch; the corpus documents the mechanism (flat, undifferentiated, re-injected listing) but never a rate or threshold. This is precisely the SPARK-paper territory (tier collapse under complexity) the Ground section forbids importing as evidence for this system.
+- **Quantified retrieval-accuracy degradation.** No primitive measures how much larger a skill/command/MCP-tool catalog actually degrades correct dispatch; the corpus documents the mechanism (flat, undifferentiated, re-injected listing) but never a rate or threshold.
 - **Hook/classifier latency in wall-clock terms.** Timeout *ceilings* are documented (`Hook_Command_Type`'s `timeout` field); typical observed run time, and how much of perceived turn latency hooks/classifiers actually add in practice, is not.
 - **Plugin/marketplace supply-chain review cost.** `Plugin_Marketplace_Managed_Restrictions` documents the *controls* an org can apply (allowlist marketplaces, block sideload flags) but nothing on the recurring human cost of vetting a plugin before installation.
 - **Disk-growth rate for persistent state.** `Session_Filesystem_Persistence`, `Externalized_Tool_Result_Blobs`, and `Per_Project_Memory_Directory` establish that these stores exist and grow unbounded absent `Memory_Consolidation_Skill`, but no primitive gives a size/session or a point at which the accretion becomes operationally expensive (slow search, slow load) rather than merely present.

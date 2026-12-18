@@ -31,37 +31,34 @@ suggestions — patterns, anomalies, and the things an average conceals.
 
 2. **`runs[].result` carries exactly seven keys — `pass_rate`, `passed`, `failed`, `abstained`,
    `total`, `time_seconds`, `tokens`.** There is no output-volume column, no tool-call count, and no
-   error count anywhere in `benchmark.json`. Their only source was an `execution_metrics` block fed by
-   a `metrics.json` that no step in this workflow has ever written, so they were **removed rather than
-   nulled**: a field that is permanently `null` reads as "measured, and the answer was nothing,"
-   which is the same class of falsehood as a `0`. `null` is for data that could have been there this
-   run and was not; absence is for data that can never be there. Their absence is pinned by
-   `tests/test_benchmark_contracts.py`. Read the seven keys above; there is no eighth, and a note
-   reporting one as unmeasured is a finding about a measurement that does not exist.
+   error count anywhere in `benchmark.json`, because nothing in this workflow can measure them. Read
+   the seven keys above; there is no eighth, and a note reporting one as unmeasured is a finding about
+   a measurement that does not exist.
 
 3. **`pass_rate` is `passed / (passed + failed)` and can legitimately be `null`.**
    Verdicts are ternary — `pass`, `fail`, `abstain` — and an abstention is a check the judge declined
-   to rule on, tagged `jurisdiction` (outside what it could rule on) or `evidence` (in scope, but the
-   run did not produce what a ruling needed). Abstentions are in neither side of the rate. A run whose
+   to rule on, tagged `jurisdiction` (a standard exists and the judge does not hold it), `evidence` (in
+   scope, but the run did not produce what a ruling needed) or `underspecified` (the assertion names
+   no property anyone could check). Abstentions are in neither side of the rate. A run whose
    expectations all abstained has **no** pass rate, contributes to no mean and to no delta, and is not
    a 0% run. Do not write a note that reads a `null` rate as a failure; it is the absence of a
    measurement, and the reason is in the abstention counts.
 
-3. **`null` is the aggregator's word for unmeasured, and it is never zero.** `time_seconds` and
+4. **`null` is the aggregator's word for unmeasured, and it is never zero.** `time_seconds` and
    `tokens` are `null` in any run whose `timing.json` was absent; a whole `run_summary` metric is
    `null` when nothing in that configuration measured it; and a `delta` with an unmeasured side reads
    `"value": null`, `"formatted": "—"`, `"better": null`. Do not difference a `null`, do not round it
    to zero, and do not report it as a result. "Unmeasured for two of the four runs" is itself a
    finding worth a note.
 
-4. **A `stddev` of `null` means one sample, not perfect reproducibility.**
+5. **A `stddev` of `null` means one sample, not perfect reproducibility.**
    `run_summary.<configuration>.runs` and `metadata.runs_per_configuration_by_config` give you the
    real counts. No claim about variance,
    flakiness, or stability is available from a configuration with a single run — say the repeats are
    missing instead of inventing the conclusion they would have supported. A `stddev` of `0.0` with
    `n` of 2 or more is a real zero: those runs genuinely agreed.
 
-5. **`exclusions` names runs that were dropped before aggregation.** Each entry is
+6. **`exclusions` names runs that were dropped before aggregation.** Each entry is
    `{path, reason, errors}`. A configuration with entries there has a mean over fewer runs than it
    appears to have. Check that array before comparing configurations, and name any imbalance it
    creates.
@@ -107,7 +104,7 @@ Read these before drawing conclusions from the structure.
   say which of the two you are quoting.
 - **`run_summary.<configuration>.abstention` is how you catch a judge that has drifted.** It carries
   `abstained`, `graded`, `total`, `rate`, a `reasons` split into `jurisdiction` / `evidence` /
-  `untyped`, `runs`, and `runs_without_pass_rate`. Three notes are worth writing from it, and nobody
+  `underspecified` / `untyped`, `runs`, and `runs_without_pass_rate`. Three notes are worth writing from it, and nobody
   else is positioned to write them:
 
   - **A high rate over a small graded fraction is a weak result, not a strong one.** 100% over two
@@ -123,9 +120,10 @@ Read these before drawing conclusions from the structure.
   produces a benchmark measuring nothing while looking rigorous, and a judge that never abstains
   counts unverifiable checks as failures. Do not recommend a direction. Report the number, and where
   the `reasons` split points at a fix, say which: heavy `jurisdiction` means the assertions are asking
-  the judge questions it cannot answer, and heavy `evidence` means the runs are not capturing what a
+  the judge questions it cannot answer, heavy `evidence` means the runs are not capturing what a
   ruling needs — a transcript, a wider `outputs/`, something the eval should ask the agent to write
-  down.
+  down; and heavy `underspecified` means the assertions name nothing checkable and need rewriting.
+  `untyped` counts abstentions with no valid reason and is `0` in practice.
 - **`metadata.runs_per_configuration` is `null` when the configurations ran different numbers of
   times**, and the real counts are in `metadata.runs_per_configuration_by_config`. That `null` is an
   imbalance signal rather than a missing measurement, and an unequal comparison is worth a note.
@@ -161,7 +159,7 @@ direction? An eval whose configurations both score the same tells you something 
 
 ### Step 4: Look at the cost columns
 
-`time_seconds` and `tokens` per run, with the `null` rule from constraint 3 applied throughout. These
+`time_seconds` and `tokens` per run, with the `null` rule from constraint 4 applied throughout. These
 two are the whole cost story the benchmark carries; constraint 2 says why there is no third. A single
 run that departs sharply from its siblings moves the mean it is averaged into; say by how much, and
 say whether the departure is in one metric or both.
@@ -229,6 +227,9 @@ a table.
 
 Explain why a blind comparison came out the way it did, and turn that into concrete changes to the
 losing skill.
+
+**On a `TIE`, do not run Mode 2.** It needs a winner and a loser; say the comparator returned a tie and
+stop.
 
 ## Role
 

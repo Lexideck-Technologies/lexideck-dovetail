@@ -59,7 +59,7 @@
 # nothing in this repository stops somebody with write access pushing
 # `lexideck-dovetail--v9.9.9` by hand. Only a tag ruleset restricting creation to this
 # workflow's identity does that. This script is what the ruleset makes the sole
-# route; without the ruleset it is merely the tidy one. See AGENTS.md.
+# route; without the ruleset it is merely the tidy one. See docs/release-integrity.md.
 #
 # Usage:
 #   RELEASE_SHA=<40-hex> RELEASE_VERSION=<x.y.z> bash scripts/publish-release.sh --dry-run

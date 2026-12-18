@@ -1,19 +1,17 @@
 # The cases behind disciplines 6 and 10
 
-`SKILL.md` carries all ten disciplines with the failure each was bought by. Two
-of those cases are long enough to crowd the body out of its loadable size, so
-their full elaboration lives here. Read this when designing controls, or when
-building ground truth for an effect you suspect is subtle.
-
-The rules themselves are in `SKILL.md`. Nothing here replaces them.
+Read this when designing controls, or when building ground truth for an effect
+you suspect is subtle. The rules are in `SKILL.md`; this file holds the cases
+behind them.
 
 ---
 
 ## Discipline 6 — the control that never fired
 
-**The rule:** run the negative and control cases before the live ones. A control
-failing is the signal to stop, not to push on. A positive control that will not
-fire across escalating designs is itself the finding.
+**The rule:** run the control cases before the live ones. A negative control
+that fires: stop, the test is broken. A positive control that stays silent: stop
+the live run and change the instrument; if it stays silent when the search's stopping
+rule (`SKILL.md` § Across iterations) is met, report *no detectable effect*.
 
 **The case.** The question was whether the word `affirmation` biased grounding
 judgments. The positive control chosen was `proof` — the most auto-validating

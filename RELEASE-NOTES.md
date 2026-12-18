@@ -1,5 +1,40 @@
 # Lexideck Dovetail Release Notes
 
+## Unreleased
+
+**Cleanup: skills hold instructions; reasons, history and records move to `docs/`.**
+
+- Root `AGENTS.md` keeps the rules. Reasons, history and measurements move to `docs/repo-history.md`; release, branch-settings, tag-ruleset and supply-chain procedure moves to `docs/release-integrity.md`.
+- `docs/self-play/AGENTS.md` and `docs/subagent-composition/AGENTS.md` are renamed `UPSTREAM-AGENTS.md`. The only rule file is the root `AGENTS.md`, apart from the `tiny-tokenizer` eval fixture.
+- New `docs/README.md` indexes every file under `docs/`. New `INDEX.md` files in `docs/better-skill-creator/`, `docs/project-dev/`, `docs/upsum/` and `docs/self-play/records/`.
+- New `docs/prompt-engineering/EDITING.md` states the six editing invariants for the prompt-engineering skill. `DEVIATIONS.md` keeps the original section as a dated record.
+- Long records in `docs/` gain contents lists.
+- self-play: the four trellis mirrors move from `skills/self-play/references/` to `docs/self-play/records/`, byte for byte; blob SHAs re-verified. Their provenance and MIT notice are in `docs/self-play/records/INDEX.md` and `docs/self-play/records/LICENSE.md`.
+- self-play: `skills/self-play/references/measurement-and-reporting.md` is removed. Its one rule not stated elsewhere, 19(c), is in `skills/self-play/references/measurement-bounds.md`.
+- self-play: dated accounts and measurements move from `SKILL.md` to `docs/self-play/records/skill-body-accounts.md`. Lineage moves to the new `CREDITS.md`.
+- self-play: a player that must be fully closed runs headless with `judge-composition`'s `scripts/seat_run.py`. The project `CLAUDE.md` audit applies to `Agent`-path players.
+- self-play: the `vendor/` pin history moves from `docs/self-play/docs/DEPENDENCIES.md` to `docs/provenance.md`.
+- better-skill-creator: history, measured cases and design reasons move from the agent and reference files to `docs/better-skill-creator/DESIGN-RECORD.md`. Lineage moves to the new `CREDITS.md`.
+- better-skill-creator: the panel's eight-step running order is stated once, in `skills/better-skill-creator/references/grading-panel.md`.
+- better-skill-creator: the manifest template's help text says `statements` and `no-material` exist for `inputs` entries that describe no file (a tool, or the statements themselves).
+- project-dev: design reasoning moves to `docs/project-dev/rationale.md`; lineage moves to the new `CREDITS.md`.
+- project-dev hook: the removed-milestone reminder treats a line whose old text is a prefix of a new line as kept, so closing a box with its evidence appended no longer reads as a removal, and a line replaced by another still does. Tests cover both.
+- project-docs: lineage moves to the new `CREDITS.md`.
+- upsum: design reasons and history move to `docs/upsum/design-notes.md`; lineage moves to the new `CREDITS.md`. The failure-modes section is removed as a duplicate of the steps.
+- upsum `checks.py`: what a check skips by design (archival folders, non-markdown files, fenced blocks, the remote) is reported as scope and no longer sets exit 1. Only a needed input the check could not read does. A file with no fence is no longer counted as fenced.
+- New `scripts/test-upsum-checks.py` tests `checks.py` exit codes 0, 1 and 2; it runs in CI.
+- subagent-composition: hook mechanics and the disproving-arm provenance move from `SKILL.md` to the provenance record, which moves from `skills/subagent-composition/references/provenance.md` to `docs/subagent-composition/provenance.md`. The skill no longer ships a `references/` folder; `SKILL.md` links the record by repository URL.
+- subagent-composition: the `Agent` call's accepted parameters are stated without a CLI version, and the tool's own schema wins where it lists more. Only the project `CLAUDE.md` leg of the ledger is probed, so a build that depends on another leg plants a canary in it.
+- self-play: a gate skill (`prompt-engineering` or `hypershot-protocol`) that does not load after one re-invocation, or is not installed, now stops the run: author no player prompts and report which skill did not load. `SKILL.md`, `docs/self-play/docs/INTERFACE.md`, `DEPENDENCIES.md` and root `AGENTS.md` agree.
+- self-play: `DEPENDENCIES.md` and `INTERFACE.md` name four dependencies; a held expectation goes to the run's pre-registration, and `spark-steering` is no longer a dependency. `references/README.md` links `docs/self-play/docs/RUNBOOK.md` by repository URL.
+- spark-steering: "Weight against R" asks the model to rule out the other four axes before settling on R; the primitive counts behind it, and the corpus derivation in `references/steer-1-levers.md`, move to `CREDITS.md`.
+- better-skill-creator: three measured or historical sentences in `references/grading-panel.md`, `agents/panel/seat-frame.md` and `references/description-optimization.md` are restated as rules; their evidence is in `docs/better-skill-creator/DESIGN-RECORD.md`.
+- better-skill-creator: rule changes. A gluing rule that cannot decide now composes to `abstain`/`jurisdiction` (was `evidence`). The comparator stops only on a leak in a path, a file name or a run-record file; a marker inside a file's contents is reported in `reasoning`. The analyzer skips Mode 2 on a `TIE`. The grader accepts `inspection_tools`. Run sub-agents write `transcript.md` and `user_notes.md`.
+- project-dev, subagent-composition, spark-steering, upsum: rule changes. The evidence-first block is pasted word for word into every seat, and panel boxes go last in their stage group. The results panel's uncovered items stay on its "Not covered" line and are never reported as checked. The return frame gains a `Stop when` line, and clean-room seats get no prior decisions. A P call that the user can answer within the task is asked in chat. upsum fills Left every time.
+- Root `AGENTS.md`: the never-edit-a-mirror rule covers any file whose SHA is recorded beside it, wherever it lives, rather than one folder.
+- spark-steering: the un-tool lineage moves from `skills/spark-steering/references/steer-1-levers.md` to `skills/spark-steering/CREDITS.md`.
+- Release scripts and `.github/workflows/release-publish.yml`: comments and one failure message now name `docs/release-integrity.md` instead of `AGENTS.md`. The workflow comment records the tag ruleset as live (id 28907179).
+
 ## v0.5.11 (2026-12-15)
 
 **judge-composition: the verdict filter checks each quote at its address.**

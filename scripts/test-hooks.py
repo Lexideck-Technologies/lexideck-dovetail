@@ -139,6 +139,20 @@ class ProjectDev(unittest.TestCase):
         _, out = run(["project-dev", "milestones"], self.edit_event("- ✅ Parser.\n- ⬜ Code panel.", "- ⬜ Code panel."))
         self.assertIn("milestone line was removed", ctx(out))
 
+    def test_replaced_milestone_line_is_a_removal(self):
+        (self.dir / "MILESTONES.md").write_text(milestones().replace("- ⬜ Code panel.", "- ⬜ Other panel."),
+                                                encoding="utf-8")
+        _, out = run(["project-dev", "milestones"], self.edit_event("- ⬜ Code panel.", "- ⬜ Other panel."))
+        self.assertIn("milestone line was removed", ctx(out))
+
+    def test_box_closed_with_evidence_is_not_a_removal(self):
+        (self.dir / "code-audit" / "run").mkdir(parents=True)
+        (self.dir / "code-audit" / "run" / "OUTCOME.md").write_text("x", encoding="utf-8")
+        closed = "- ✅ Code panel. Evidence: code-audit/run/OUTCOME.md."
+        (self.dir / "MILESTONES.md").write_text(milestones().replace("- ⬜ Code panel.", closed), encoding="utf-8")
+        _, out = run(["project-dev", "milestones"], self.edit_event("- ⬜ Code panel.", closed))
+        self.assertIsNone(ctx(out))
+
     def test_other_file_is_silent(self):
         ev = self.edit_event("a", "b")
         ev["tool_input"]["file_path"] = str(self.dir / "SPEC.md")

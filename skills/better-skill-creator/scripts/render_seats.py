@@ -1052,7 +1052,8 @@ def manifest_template(composition: dict, items: list[dict],
             "reaches a seat through a channel nobody meant to give it.",
             "`provides` is one of: paths (default), statements, no-material. "
             "The last two exist because a composer writes `inputs` entries "
-            "that name no file; both are recorded and warned about.",
+            "that describe no file (a tool, or the statements themselves); "
+            "both are recorded and warned about.",
             "`present: false` says this run has no such channel. It resolves "
             "to nothing and is omitted silently, per the frame.",
             "Do not edit `entry` - it is quoted from the composition and is "

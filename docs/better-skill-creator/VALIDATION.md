@@ -91,5 +91,5 @@ findings were partitioned. Naming a file `SEALED` is not a mechanism.
 
 Everything is in the bundle under `skills/better-skill-creator/`: `agents/panel/`,
 `scripts/gate_panel.py`, `scripts/render_seats.py`, `references/grading-panel.md`. The run itself is
-the six steps in that reference. From that directory, `python -m unittest discover tests` covers the
+the eight steps in that reference's Running order. From that directory, `python -m unittest discover tests` covers the
 contracts.

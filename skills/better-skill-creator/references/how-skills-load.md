@@ -1,7 +1,6 @@
 # How skills actually load, and what that means for how you write them
 
-Most authoring advice about skill length is stated in lines. Lines are a proxy. The mechanisms below
-are what actually operate on your file, and once you know them the size advice stops being arbitrary.
+The mechanisms that operate on a skill file at runtime, and what each one means for how you write it.
 
 ## Contents
 
@@ -48,8 +47,6 @@ When the conversation is compacted, Claude Code re-attaches the most recent invo
 but only **the first ~19,900 characters** of each. All re-attached skills share a combined budget of
 about 25,000 tokens, filled most-recently-invoked first, so older skills can be dropped whole.
 
-Two things follow, and they are the whole reason this document exists.
-
 **First, the cap is a character slice, not a semantic one.** It cuts mid-sentence. There is no "…and
 the rest was omitted" marker. The model simply has a truncated document and no way to know it.
 
@@ -79,7 +76,8 @@ the model can re-derive or look up, never material it must have.
 
 Enterprise → personal → project → bundled, by name. A same-named skill at any level silently shadows
 the one below it, including bundled skills. Plugin skills are namespaced `plugin-name:skill-name` and
-cannot collide.
+cannot collide: a personal or project copy of a plugin skill does not replace it, and both stay listed
+and compete for triggering.
 
 Nested skills (v2.1.203+): a skill at `apps/web/.claude/skills/deploy` appears as `apps/web:deploy`.
 Invoking the unqualified `deploy` loads the project-root one and appends a harness-generated
@@ -115,12 +113,8 @@ prompt you construct or in a file you point it at — it cannot see the conversa
 
 ## Editing a skill that a plugin installed
 
-A skill living under `~/.claude/plugins/cache/…` is not your file. Editing it appears to work — the
-change takes effect live in the session — and is then **wiped by the next plugin update**, with no
-warning.
-
-Copy it to `~/.claude/skills/<name>/` (personal) or the project's `.claude/skills/<name>/` first, which
-also shadows the plugin copy. Then edit the copy, and tell the user you did and why.
+Do not edit a skill under `~/.claude/plugins/cache/`; the next plugin update wipes the edit. SKILL.md
+§ *Packaging and handing it over* has the copy-first rule and what the copy does to triggering.
 
 ## What skills are bad at
 

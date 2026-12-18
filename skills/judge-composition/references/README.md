@@ -109,7 +109,7 @@ each edited file's new blob SHA, with the source blob beside it. These three
 files are no longer byte-identical to the source; the SHA-256 column in the
 first table describes the source snapshot only.
 
-`DOUBTS_WORKSPACE.md` carries the same blob SHA in the `self-play` skill, which
+`DOUBTS_WORKSPACE.md` carries the same blob SHA in `docs/self-play/records/`, which
 mirrors it from the same content at a different commit. Two skills arriving at
 one hash for one record is the property this column exists to make visible.
 

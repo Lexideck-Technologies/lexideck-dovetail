@@ -1,69 +1,53 @@
 # Dependencies
 
+Contents: [Installing them](#installing-them) · [The dependency set](#the-dependency-set) · [Pins](#pins) · [What was not vendored](#what-was-not-vendored) · [Rules this skill depends on](#rules-this-skill-depends-on) · [Records that stayed behind](#records-that-stayed-behind) · [A rule the origin skill did not cite](#a-rule-the-origin-skill-did-not-cite)
+
 Every skill, rule, and record `SKILL.md` names, where its pinned copy came from,
 and what stops working without it.
 
-**Vendored copies are derived artifacts.** On any drift between a copy under
-`vendor/` and its source, the source wins and the copy is regenerated. A copy
-here is never an authority over the thing it was copied from, and a reader
-resolving a disputed claim goes to the source.
-
-Vendored 2026-07-31. Verify a copy with:
+**`vendor/` is a frozen snapshot.** Each `vendor/<name>/SKILL.md` is the copy
+cnidrs/self-play carried at commit `492a29c`, when the skill moved into this
+repository. It is not regenerated, not edited, not installed, and not an
+authority over the skill it copies; the maintained skill is in `skills/<name>/`.
+Its history is in [`docs/provenance.md`](../../provenance.md). Verify a copy
+from `docs/self-play/` with:
 
 ```bash
-sha256sum vendor/<name>/SKILL.md
+sha256sum -c vendor/HASHES.txt
 ```
 
 ## Installing them
 
-**The maintained way to install this skill and all five dependencies at once is
-[OpenCnid/dovetail](https://github.com/OpenCnid/dovetail)** — a pack that holds
-each of them as a git submodule pinned to a commit, with no copies at all. Every
-dependency now has its own public repository, which the pack pins and this
-document records.
+The Lexideck Dovetail plugin installs `self-play` and all four dependencies; see
+the README Quick start. Do not copy `vendor/` into a skills directory: the copies
+are stale and would install bare-named duplicates beside the plugin's skills.
 
-The commands below remain the fallback for installing from this repository
-alone.
-
-**Reading a vendored copy does not open the gate; installing it does.** The
-gate is opened by *invoking* a skill, and a skill can only be invoked once it is
-in a skills directory. The vendored bytes are the same bytes — what changes is
-whether the harness can load them.
-
-The two hard requirements:
-
-```bash
-cp -r vendor/prompt-engineering  ~/.claude/skills/
-cp -r vendor/hypershot-protocol  ~/.claude/skills/
-```
-
-All five, if you want the skill's claims fully grounded:
-
-```bash
-cp -r vendor/*/ ~/.claude/skills/
-```
-
-Claude Code picks them up live, with no restart. Use `.claude/skills/` instead of
-`~/.claude/skills/` to install them per-project and commit them with a repo.
-
-**These are pinned copies, not upstream.** Where a dependency has a public home —
-`subagent-composition` does — prefer installing from there and treat the copy
-here as a fallback and a record of what this skill was built against.
+**Reading a vendored copy does not open the gate; invoking an installed skill
+does.**
 
 ## The dependency set
 
-Read off `SKILL.md` by grep, not inherited from a list. Five skills, and nothing
+Read off `SKILL.md` by grep, not inherited from a list. Four skills, and nothing
 else that a stranger would need to install.
 
 | Skill | Role in this skill | What breaks without it |
 |---|---|---|
-| `prompt-engineering` | **Gate skill, hard.** Opens the gate for authoring player prompt bytes. | Player prompts get authored ungated. The skill's own § *House note* becomes a sentence the repository does not honour. |
+| `prompt-engineering` | **Gate skill, hard.** Opens the gate for authoring player prompt bytes. | Player prompts get authored ungated. The skill's own § *Before you author a player prompt* becomes a sentence the repository does not honour. |
 | `hypershot-protocol` | **Gate skill, hard.** The player prompt frame *is* a hypershot. | The frame reads as a template with odd naming instead of a contamination-control device, and filled-in examples creep back into player prompts — the exact leak the method exists to close. |
 | `subagent-composition` | The **spawn gate** (§ *When to use*) and the **isolation ledger** (§ *The players*). | Two load-bearing claims lose their grounding: that a spawn is the expensive path, and that your reasoning does not cross into a player unless you put it there. Without the second, isolation is an assumption rather than a mechanism. |
-| `judge-composition` | The clean-context principle this skill generalizes, and the source of the judging seats that score utility. | § *What this is* loses its lineage, and "judges score utility" has no composition method behind it. |
-| `spark-steering` | § *Ask first — the un-tool*, behind the "a held expectation goes to the collaborator" rule. | The ground-block rule names a destination for a held expectation and cannot say what that move is or why it precedes installing configuration. |
+| `judge-composition` | The clean-context principle this skill generalizes, and the source of the judging seats that score utility. | The judge seat (§ *The players*, Judge row) has no composition method behind it, and the run returns a verdict rather than a utility score. |
+
+A held expectation needs no skill: `SKILL.md` § *The `## Ground` block carries
+relevant context only* sends it to the run's pre-registration, outside every
+path a player can read, and asks the collaborator only when the expectation
+would change what a player is asked to do. `spark-steering` is not a
+dependency.
 
 ## Pins
+
+Frozen at `492a29c`. The last column names where each source lived upstream at that time.
+The snapshot carries `spark-steering` because the skill named it at that
+commit; it no longer does.
 
 | Skill | SHA-256 (first 16) | chars | Vendored copy | Canonical authority |
 |---|---|---|---|---|
@@ -76,73 +60,14 @@ else that a stranger would need to install.
 Full hashes are in [`vendor/HASHES.txt`](../vendor/HASHES.txt), verifiable with
 `sha256sum -c vendor/HASHES.txt`.
 
-**Refreshed 2026-08-01, and two things were wrong before it.** The
-`judge-composition` and `subagent-composition` copies were stale — both skills
-had been rewritten the same day and the pins still described the previous bodies.
-And **five of the six recorded hashes did not verify on a fresh clone**: they had
-been computed against CRLF working copies on Windows, while `.gitattributes`
-(`eol=lf`) checks the files out as LF everywhere, so `sha256sum` on a clean
-checkout produced six different digests and the manifest's own verify instruction
-failed. Every hash above is now over LF content and checks out on any platform.
-
-The vendored copies are derived artifacts. On any divergence the source
-repository named in the last column wins and the copy here is regenerated —
-never the reverse.
-
-### Drift note — `subagent-composition` — **RESOLVED 2026-07-31**
-
-The published repository carried a 13,548-byte `SKILL.md` at commit `06ad525`,
-behind the copy vendored here: it predated the § *The disproving arm* section.
-
-**Upstream is now level.** The content was ported and merged as
-[OpenCnid/subagent-composition#1](https://github.com/OpenCnid/subagent-composition/pull/1),
-and `main` carries it at `c5ab4fa`. The repair went to the source rather than to
-this copy, which is the direction the rule requires.
-
-*This note previously warned that the vendored copy was CRLF while upstream
-normalises to LF, so the recorded SHA-256 would not match a fresh clone and
-readers should compare content rather than digests.* **That is fixed rather than
-still true.** Every vendored copy is LF, matching what `.gitattributes` checks
-out on any platform, and the digests in `vendor/HASHES.txt` now verify with
-`sha256sum -c` on a clean checkout anywhere.
-
-### Pin note — the copies are refreshed, and the policy changed to say so
-
-**Superseded 2026-08-01, at owner instruction.** This section previously read:
-
-> **This is not regenerated here on purpose.** The maintained install path is
-> [OpenCnid/dovetail](https://github.com/OpenCnid/dovetail), which pins the
-> current skill as a submodule; the copies under `vendor/` are the record of what
-> this skill was built and tested against, and rewriting that record to look
-> current would defeat its only job.
-
-That reading is retired. It also contradicted [`AGENTS.md`](../AGENTS.md), which
-states the rule the other way — vendored copies are derived, and on drift the
-source wins and the copy is regenerated. Two rules in one repository pointing
-opposite ways is worse than either rule alone, and the one that survives is the
-one the rest of the house follows.
-
-**The copies under `vendor/` now track their sources.** They are a convenience
-snapshot so a reader can see what each named dependency says without installing
-it — not an authority, and not a historical record. What this skill was built and
-tested against is recorded where evidence belongs: in
-[`FINDINGS.md`](FINDINGS.md) and [`VALIDATION.md`](VALIDATION.md), with commits
-and addresses, which is a better record than a frozen file copy because it says
-*when* and *what changed*.
-
-Regenerate with the source repositories checked out beside this one, then rerun
-`sha256sum` and update the table above and `vendor/HASHES.txt` together.
-
-### What was not vendored
+## What was not vendored
 
 Only `SKILL.md` is vendored for each dependency, because that is the file
-`SKILL.md` cites. Two dependencies carry more:
+`SKILL.md` cited at `492a29c`. Two of the snapshot's skills carry more:
 
-- `spark-steering/references/` — not vendored, including
-  `steer-1-levers.md` § *The un-tool*, which the body cites for the
-  construction and its provenance. The body carries enough to act on; a reader
-  wanting the derivation needs the source.
-- `judge-composition/README.md` — not vendored.
+- `spark-steering/references/`: not vendored. The skill no longer cites
+  `spark-steering`.
+- `judge-composition/README.md`: not vendored.
 
 ## Rules this skill depends on
 
@@ -165,10 +90,10 @@ guaranteed to be there.
 
 | Rule | Where it was cited | Disposition here |
 |---|---|---|
-| Measurement doctrine — instructions are specifications; a null needs a discriminating control; correctness is the whole score | § *When to use*, discipline 6, § *The cell that matters* | **Restated in full** at [`skills/self-play/references/measurement-bounds.md`](../skills/self-play/references/measurement-bounds.md). That file is what the skill cites. |
-| The authoring gate — the two protocols run before the bytes | § *House note* | **Restated in full** in [`AGENTS.md`](../AGENTS.md) § *The authoring gate*. It is house-wide, so it binds work in this repository directly. |
+| Measurement doctrine — instructions are specifications; a null needs a discriminating control; correctness is the whole score | § *When to use*, discipline 6, § *The cell that matters* | **Restated in full** at [`skills/self-play/references/measurement-bounds.md`](../../../skills/self-play/references/measurement-bounds.md). That file is what the skill cites. |
+| The authoring gate — the two protocols run before the bytes | § *Before you author a player prompt* | **Restated in full** upstream in [`UPSTREAM-AGENTS.md`](../UPSTREAM-AGENTS.md) § *The authoring gate*. In this repository the gate is in the root [`AGENTS.md`](../../../AGENTS.md). |
 | The positive-control duty — *a null result is meaningless until the experiment has demonstrated it can produce a positive one* | discipline 6 | **Restated verbatim in the discipline itself.** The origin citation is dropped; the sentence is load-bearing and now travels with the rule that uses it. |
-| Ask-the-collaborator — put an underdetermined call to the collaborator rather than settling it with standing configuration | § *The `## Ground` block* | **Restated in full** in the section, with the reason attached. Also carried in [`AGENTS.md`](../AGENTS.md). |
+| Ask-the-collaborator — put an underdetermined call to the collaborator rather than settling it with standing configuration | § *The `## Ground` block* | **Narrowed in the section.** A held expectation goes to the run's pre-registration; the collaborator is asked only when the expectation would change what a player is asked to do. The upstream form is carried in [`UPSTREAM-AGENTS.md`](../UPSTREAM-AGENTS.md). |
 
 ## Records that stayed behind
 

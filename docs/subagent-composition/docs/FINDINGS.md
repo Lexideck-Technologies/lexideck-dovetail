@@ -1,5 +1,26 @@
 # Findings: the Claude Code sub-agent boundary
 
+Contents:
+- [1. What crosses the boundary](#1-what-crosses-the-boundary)
+- [2. Frontmatter reference](#2-frontmatter-reference)
+- [3. skills: accepts every YAML form ✅](#3-skills-accepts-every-yaml-form-)
+- [4. tools: is enforced, not advisory ✅](#4-tools-is-enforced-not-advisory-)
+- [5. ⚠️ --agent {name} silently ignores skills:](#5----agent-name-silently-ignores-skills)
+- [6. ⚠️ Agent registration lags the filesystem: both ways](#6--agent-registration-lags-the-filesystem--both-ways)
+- [7. ⚠️ The ephemeral Agent call is a smaller surface than the file](#7--the-ephemeral-agent-call-is-a-smaller-surface-than-the-file)
+- [8. Hooks observe skill invocation, and the path decides the event ✅](#8-hooks-observe-skill-invocation-and-the-path-decides-the-event-)
+- [9. ⚠️ if cannot discriminate on skill name](#9--if-cannot-discriminate-on-skill-name)
+- [10. A hook-delivered directive changes what the model invokes ✅](#10-a-hook-delivered-directive-changes-what-the-model-invokes-)
+- [11. ⚠️  !command  in a skill body: renders everywhere, aborts hard](#11---command--in-a-skill-body-renders-everywhere-aborts-hard)
+- [12. ⚠️ A plugin manifest in a skill directory does not rename the skill](#12--a-plugin-manifest-in-a-skill-directory-does-not-rename-the-skill)
+- [13. ⚠️ Hooks fire in an untrusted workspace; permissions.allow does not](#13--hooks-fire-in-an-untrusted-workspace-permissionsallow-does-not)
+- [14. Skill bodies measured against the documented hook output cap](#14-skill-bodies-measured-against-the-documented-hook-output-cap)
+- [15. Doc-cited: the whole CLAUDE.md hierarchy crosses into sub-agents](#15-doc-cited-the-whole-claudemd-hierarchy-crosses-into-sub-agents)
+- [16. Doc-cited: skills after auto-compaction](#16-doc-cited-skills-after-auto-compaction)
+- [17. ⚠️ Doc-cited: DirectoryAdded is documented and absent from the binary](#17--doc-cited-directoryadded-is-documented-and-absent-from-the-binary)
+- [18. Not probed](#18-not-probed)
+- [Sources](#sources)
+
 **Probed:** 2026-07-19 (§1–§7) · 2026-08-02 (§8–§14) · **Claude Code:** 2.1.214
 **Platform:** Windows 10, PowerShell + Git Bash
 **Reproduce:** `bash probes/run-probes.sh` — covers §1–§6. §7 and §8–§14 are

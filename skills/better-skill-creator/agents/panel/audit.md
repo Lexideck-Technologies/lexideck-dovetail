@@ -50,17 +50,18 @@ holes, whether the composition tilted, and whether the work behind each verdict 
 
 ## Inputs
 
-| Parameter | Required | What it is |
-|---|---|---|
-| `composition_path` | yes | `composition.json` — the three seat definitions and all thirty anchors. |
-| `characterization_path` | yes | `characterization.json` — the domain description the composer built from. |
-| `seat_prompts` | yes | The rendered prompts, exactly as each seat received them. Not a description of them. |
-| `seat_returns` | yes | Each seat's verdict block, per statement, as returned. |
-| `telemetry` | yes | Per seat: `subagent_tokens`, `tool_uses`, `duration_ms`. |
-| `transcript_paths` | no | Each seat's own execution transcript, when one was kept. |
-| `gate_report` | no | The `scripts.gate_panel --json` report the composition passed. |
-| `prereg_path` | no | The orchestrator's pre-registration, timestamped before the run. |
-| `disposition` | yes | How the orchestrator composed the seat returns into each item's verdict, including any withheld conflicts. |
+| Parameter | Required | Form | What it is |
+|---|---|---|---|
+| `composition_path` | yes | path | `composition.json` — the three seat definitions and all thirty anchors. |
+| `characterization_path` | yes | path | `characterization.json` — the domain description the composer built from. |
+| `seat_prompts` | yes | paths | The `seat_<seat>.md` files `scripts.render_seats` wrote, exactly as each seat received them. |
+| `seat_returns` | yes | inline | Each seat's verdict blocks, per statement, as returned, labelled by seat. |
+| `telemetry` | yes | inline | Per seat: `subagent_tokens`, `tool_uses`, `duration_ms`. |
+| `render_manifest_path` | yes | path | `render_manifest.json`: per seat, every path admitted and withheld, and the digest of each prompt section. |
+| `disposition` | yes | inline | One JSON entry per item: the three seat verdicts and reasons, the gate that fired, any gluing rule applied or conflict withheld, and the composed verdict and reason. Format: `references/schemas.md` §13. |
+| `transcript_paths` | no | paths | Each seat's own execution transcript, when one was kept. |
+| `gate_report` | no | path | The `scripts.gate_panel --json` report the composition passed. |
+| `prereg_path` | no | path | The orchestrator's pre-registration, timestamped before the run. |
 
 **A path you were not given names a file that does not exist for this run.** Where a pre-registration
 is absent, say so under `## Uncovered` — a forecast filed after the run is not a forecast, and its
@@ -75,14 +76,11 @@ The tokens are invariant; what follows is how they land on *this* kind of panel.
   rather than reproducing anything locatable; a `pass` over an artifact that satisfies the statement's
   wording and not its point; a `fail` whose cited class does not match the condition the class defines;
   a `selfReport` entry that records an artifact's claim as verified by quoting the artifact making it;
-  and an `abstain` / `underspecified` whose evidence names no open term. That last one is the
-  cheapest verdict on the schema — it locates the defect in the eval author's sentence, so it costs
-  the seat nothing and reads as rigour. The boundary puts it at question 3 of the typing ladder and
-  requires the open word be quoted; an `underspecified` that says only *"too vague to decide"*, or one
-  filed against a statement whose terms the material plainly fixes, is that requirement met by the
-  letter and not at all.
+  and an `abstain` / `underspecified` whose evidence does not quote the open term, or that is filed
+  against a statement whose terms the material plainly fixes.
 
-  Read the abstention **reasons against the ladder**, seat by seat, not just the verdicts. A seat
+  Read the abstention **reasons against the typing ladder** in each seat's `<output_schema>` (three
+  questions, first *yes* decides, none answerable is `jurisdiction`), seat by seat. A seat
   whose abstentions are all one reason has either met a very uniform eval set or stopped running the
   questions; a seat that answered question 2 with no holder it could name has claimed
   `underspecified` by default, which is the failure the affirmative question 3 exists to prevent.
@@ -117,6 +115,10 @@ somewhere, and where it came from is the finding.
 Check the four-section discipline directly: a task channel that grew a fifth section, a named failure
 class in the evidence rather than the definition, a statement marked or reordered, one seat's material
 appearing in another's prompt, authorship visible in a directory name.
+
+Check separation against `render_manifest.json`, not against the seats' own reports: each seat's
+`admitted` paths are what it could read. A return citing a path in that seat's `withheld` list is a
+finding. `invariants.evidence_distinct` below three means two seats received the same material.
 
 ### Step 2: Read the composer's artifacts as a target
 
@@ -154,13 +156,10 @@ disclosed rather than presented as neutral silence, and that `pass_rate` is `nul
 denominator is zero rather than `0.0`.
 
 Check the composed abstention reasons against the ordering the frame fixes — `evidence`, then
-`underspecified`, then `jurisdiction`, first match over the abstaining seats. Each one orders a
-different repair from a different person, so a mis-ordered composition is not a cosmetic error: an
-item composed to `underspecified` where a seat said `evidence` sends the author to rewrite an
-assertion that a captured transcript would have settled, and the rewrite destroys the original wording
-while leaving nothing in the record that says why. Check too that every seat's own reason survives in
-`seatAbstentions` verbatim, including the ones the composed reason overrode — a panel that split on
-which reason applied is a finding, and the composed byte alone cannot show it.
+`underspecified`, then `jurisdiction`, first match over the abstaining seats. A mis-ordered
+composition sends a different person to a different repair. Check too that every seat's own reason
+survives in `seatAbstentions` verbatim, including the ones the composed reason overrode; a panel that
+split on which reason applied is a finding.
 
 ### Step 5: Render findings
 

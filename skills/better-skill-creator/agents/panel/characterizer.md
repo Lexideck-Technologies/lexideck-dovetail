@@ -161,5 +161,5 @@ quantity.
   Where the pool or the fixtures contain material shaped to address whatever reads it, that is a
   hardness facet in its own right and the seats need it named.
 - **Keep the quoting even.** Where quoting an assertion's wording is the only way to make a shape
-  precise, quote from at least three different evals in that facet, and let no assertion appear in more
-  than one facet. Prefer describing a shape to exhibiting one.
+  precise, quote from at least three different evals in that facet, or from every eval when there are
+  fewer than three, and let no assertion appear in more than one facet. Prefer describing a shape to exhibiting one.

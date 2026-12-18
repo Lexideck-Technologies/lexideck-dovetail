@@ -162,7 +162,10 @@ def milestones_hook(data):
             if not (cfg["_runs_root"] / folder / "run" / "OUTCOME.md").is_file():
                 notes.append(f"project-dev: the {STAGE_NAMES.get(stage, stage)} panel box is checked, but no OUTCOME.md "
                              f"is in {folder}/run/. Add the evidence path, or undo the check.")
-    if any(t not in new for t in old) and any(t not in box_lines(now) for t in old):
+    # A line closed with evidence appended keeps its old text as a prefix; any other change to its text is a removal.
+    gone = [t for t in old if not any(n.startswith(t) for n in new)]
+    still = box_lines(now)
+    if gone and any(not any(n.startswith(t) for n in still) for t in gone):
         notes.append("project-dev: a pre-registered milestone line was removed. Mark it dropped (➖) with the date "
                      "and the reason instead, per project-docs.")
     for n in notes:
