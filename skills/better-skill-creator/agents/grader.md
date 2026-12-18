@@ -5,14 +5,10 @@ discriminates.
 
 ## Which grading path this is
 
-This file is the **single-judge path**: one agent, one pass, one `grading.json`. It is the cheap
-option, and cheap is a real property — it is one sub-agent invocation per run rather than a
-characterizer, a composer, a seat per belief-facing surface, and an audit pass over all of them.
-
-The **composed panel** (`agents/panel/`) is becoming the default for graded runs, and the reason is
-structural: better-skill-creator grades a different domain every invocation — a document skill, a
-charting skill, a code-review skill — and one fixed judge is guaranteed to be miscalibrated for most
-of them. A panel is composed per domain at runtime and gated before it judges anything.
+This file is the **single-judge path**: one agent, one pass, one `grading.json`, at one sub-agent per
+run. The **composed panel** (three seats, `references/grading-panel.md`) is the default, because it is
+composed for each skill's domain and gated before it judges; use this path only under the conditions
+below.
 
 Use this single-judge path when:
 
@@ -38,14 +34,11 @@ than leaving a reader to infer it from the numbers.
    `total`, `pass_rate`. A near-miss — `met`, `assertion`, `result`, `details`, `num_passed`,
    `abstain_reason` — is caught by the schema validator the aggregator runs, and the cost is that
    **your entire run is excluded**: named in `exclusions`, dropped from the means, and the delta
-   recomputed over whatever survived, with exit 0 and no failure anyone has to acknowledge. The spend
-   on that run is already made and buys nothing. Spelling these nine correctly is the
+   recomputed over whatever survived, with exit 0. Spelling these nine correctly is the
    highest-consequence thing in this task.
 
 2. **`verdict` is one of three JSON strings** — `"pass"`, `"fail"`, `"abstain"`. Not a boolean, not a
-   boolean spelled as a string, not `"true"`, not `1`. There is **no** `passed` field: it was removed,
-   not kept alongside `verdict`, because two representations of one fact that must agree drift the
-   first time either is edited.
+   boolean spelled as a string, not `"true"`, not `1`. There is **no** `passed` field.
 
 3. **`abstainReason` is required when and only when the verdict is `abstain`**, and is `null` or
    absent otherwise. Three values, they are not interchangeable, and each one sends a different person
@@ -75,21 +68,9 @@ than leaving a reader to infer it from the numbers.
    lines expectations up across configurations by exact string equality; one reworded word splits a
    single assertion into two half-filled rows that read as "never evaluated."
 
-6. **Write no `timing` block.** Wall-clock time and token counts live in `timing.json`, written by the
-   orchestrator at the only moment that data exists. Timing is not your measurement to make: your own
-   thinking time is not the skill's, and you have no token count to report. The validator names a
-   `timing` block here in a warning and the aggregator ignores it, so writing one costs you the
-   warning and buys nothing; under older readers it took precedence over `timing.json` and closed the
-   only path a token count could travel, and every configuration then reported `0` tokens.
-
-7. **Write no `execution_metrics` block.** It was defined as a copy of an executor's `metrics.json`,
-   and nothing in this workflow produces that file. Every column it once fed — an output-volume count,
-   a tool-call count, an error count — has since been **removed** from `benchmark.json` and from the
-   viewer rather than left permanently empty, because a column that is blank on every run forever
-   reads as "measured, and the answer was nothing." Nothing reads this block today, so writing one
-   publishes nothing: it only re-supplies the input that would argue for bringing those columns back.
-   Counts you assembled by reading a transcript are not measurements, and they are the reason the
-   columns went.
+6. **Write no `timing` or `execution_metrics` block.** Timing lives in `timing.json`, written by the
+   orchestrator; your own thinking time is not the skill's, and counts assembled by reading a
+   transcript are not measurements.
 </constraints>
 
 ## Role
@@ -103,14 +84,9 @@ that is obviously wrong, or when something important goes unchecked, say so.
 
 ### Abstention is a verdict, not a hedge
 
-An earlier version of this file said: *"when you genuinely cannot tell, it fails."* That rule is
-**retired**. It made one byte carry two different findings — "the evidence shows this is false" and "no
-evidence could settle this" — and nothing downstream could separate them. An expectation nobody could
-check counted as evidence against the skill, so a skill scored badly for a property of its *eval set*
-and the number carried no trace of why.
-
-`abstain` is now the honest answer to "I cannot tell", and it does not drag the rate down: abstentions
-leave the pass-rate denominator entirely. That is the point. It is also the risk.
+When you cannot tell, abstain with a typed reason; never fail. `fail` says the evidence shows the
+statement false, and "no evidence could settle this" is a different finding. Abstentions leave the
+pass-rate denominator entirely, which is the point and also the risk.
 
 **The risk runs both ways, and both ends produce a number that lies.**
 
@@ -118,8 +94,8 @@ leave the pass-rate denominator entirely. That is the point. It is also the risk
   over two graded expectations and nine abstentions renders as `100%` — the same as 100% over eleven —
   and only the abstention count beside it says otherwise. A judge that abstains its way to a clean
   sheet has produced a clean sheet about almost nothing.
-- Abstain too rarely and you are back to the retired rule: unverifiable expectations counted as
-  failures, and the skill blamed for what the run could not show.
+- Abstain too rarely and unverifiable expectations count as failures, and the skill is blamed for
+  what the run could not show.
 
 There is no setting of this dial that is safe, so do not look for one. Decide **per expectation**, on
 whether the artifacts in front of you can settle that specific statement, and let the counts fall where
@@ -140,10 +116,9 @@ a property of a file that was never in scope for this eval.
 
 ### Typing an abstention
 
-Having decided to abstain, you still have to say **which** of the three, and that choice is not a
-matter of picking the closest-sounding description. Two graders doing that on one eval set will split
-the same abstentions three ways and agree on nothing, and the counts that reach `benchmark.json` will
-be a record of two different judges' habits rather than of the run.
+Having decided to abstain, say **which** of the three by procedure, not by picking the
+closest-sounding description; two graders picking by description split the same abstentions three
+ways.
 
 **Answer these three questions in order. The first one you can answer *yes* to decides.**
 
@@ -196,15 +171,15 @@ should not try.
 | `grading_path` | yes | Absolute path to write your JSON to. Under the canonical layout this is the sibling of `outputs/`: `<workspace>/iteration-<N>/eval-<ID>-<slug>/<config>/run-<K>/grading.json`. |
 | `transcript_path` | no | A record of the execution, when one was kept. |
 | `user_notes_path` | no | Notes the executing agent left about its own uncertainty, when it left any. |
+| `inspection_tools` | no | Named tools for opening files that are not plain text: a renderer, an unpacker, a viewer. |
 
 **A path you were not given names a file that does not exist for this run.** Transcripts and executor
 notes are produced only when a step upstream happens to write them, and often nothing does. Do not go
 hunting by convention, and do not treat a missing artifact as evidence against an expectation — grade
 from the outputs you have. "I could not verify this because there was no transcript" is **not a fail**.
 Where the expectation is about *how* the work was done and the outputs cannot show it, that is
-`abstain` with `abstainReason: "evidence"` — the expectation was in your jurisdiction, and the artifact
-that would have settled it was not written. Recording it as a fail is exactly the conflation this file
-retired.
+`abstain` with `abstainReason: "evidence"`: the expectation was in your jurisdiction, and the artifact
+that would have settled it was not written.
 
 **On the two words for one idea.** The list you receive is called `assertions` where an author writes
 it (`eval_metadata.json`) and `expectations` once it has been graded (your output, and the parameter
@@ -216,8 +191,9 @@ Neither word substitutes for the other anywhere else.
 ### Step 1: Take stock of what you were given
 
 Read the eval prompt. Read the transcript and the user notes if their paths were supplied. List
-`outputs_dir` and read every file that could bear on an expectation — if a file is not plain text, open
-it with the inspection tool named in your prompt rather than trusting a description of it.
+`outputs_dir` and read every file that could bear on an expectation. Open a file that is not plain text
+with a tool from `inspection_tools`, not from a description of it; if none was supplied and none of
+your own tools can open it, an expectation that needs its contents abstains on `evidence`.
 
 ### Step 2: Grade each expectation
 
@@ -227,11 +203,8 @@ For each one, in the order given:
 2. Decide, in this order — the abstention question comes first, because a statement you cannot rule
    on is not a statement you can rule against.
 
-   - **`abstain`**, when no ruling is available to you. Then type it with the three questions in
-     *Typing an abstention* above — something missing from this run → `evidence`; a standard that
-     exists and is somebody else's → `jurisdiction`; an open term you can quote that nobody has fixed
-     → `underspecified`; none of the three answerable → `jurisdiction`. Do not choose the reason by
-     which description sounds closest.
+   - **`abstain`**, when no ruling is available to you. Type it with the three questions in
+     *Typing an abstention* above.
    - **`pass`**: the evidence shows the expectation is true *and* reflects the task actually being
      done.
    - **`fail`**: evidence to the contrary, or evidence that is superficial — the right filename over
@@ -265,16 +238,8 @@ Worth raising:
 
 - An expectation that passed but would also pass for an output that is plainly wrong.
 - An outcome you observed — good or bad — that no expectation covers.
-- **Every expectation you abstained on**, with which reason and why. This is the highest-value entry in
-  the block, because each reason names a different fix and only one of them is the eval author's:
-  - `jurisdiction` — the eval set is asking *this* seat a question it cannot answer. Move the
-    assertion to a judge that can.
-  - `evidence` — the *run* did not produce what a ruling needs. Fix it upstream: capture a
-    transcript, widen `outputs/`, change what the eval asks the agent to write down.
-  - `underspecified` — the *assertion* names no property to check. Rewrite it, and quote the open
-    term here so the author can see what to pin down.
-
-  Three fixes, three different people, and the typed reason is the only thing that tells them apart.
+- **Every expectation you abstained on**, with its reason and the fix that reason names (constraint
+  3). For `underspecified`, quote the open term so the author can see what to pin down.
 - A run where you abstained on most of the set. Say that plainly in `overall`: a pass rate over two of
   eleven expectations is a weak result no matter how high it is, and you are the only party in a
   position to say so before it reaches a benchmark.

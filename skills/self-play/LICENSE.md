@@ -1,7 +1,7 @@
 # License
 
-The prose in this skill (`SKILL.md`, this file, and the files under
-`references/` other than the four mirrors named below) is licensed under
+The prose in this skill (`SKILL.md`, `CREDITS.md`, this file, and the files
+under `references/`) is licensed under
 **Creative Commons Attribution 4.0 International (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/
 
@@ -21,19 +21,16 @@ application of that method to clean-room evaluation of LLM-assisted features, an
 the record of what running it produced. Credit the source of the method, not just
 the application.
 
-The **mirrored records under `references/`** (`DOUBTS_WORKSPACE.md`,
-`earth_figure_factbase.md`, `PRIMITIVE_ENCODING_AUDIT.md` and
-`COMPLEXITY_CONVOCATION_VALIDATION.md`) are copied byte-for-byte from
-cnidrs/trellis (https://github.com/cnidrs/trellis) at commit
-`07bd7441e832aaa582a6d93e374c2e2334729830`, so that a claim and the bytes it was
-written against travel together. They are licensed under that repository's MIT
-License, reproduced below, not under CC BY 4.0.
-[`references/README.md`](references/README.md) says which files are mirrors and
-which are this skill's own prose, and records a blob SHA for each mirror. Each
-mirror is byte-identical to its source at the recorded commit and is the
-surviving copy: on what a mirrored record says, the copy here is the answer. Its
-internal links point at the layout it came from rather than this one, because
-repairing one would end the byte-identity the recorded SHA exists to verify.
+The **mirrored records** (`DOUBTS_WORKSPACE.md`, `earth_figure_factbase.md`,
+`PRIMITIVE_ENCODING_AUDIT.md` and `COMPLEXITY_CONVOCATION_VALIDATION.md`), kept
+in `docs/self-play/records/` in the Lexideck Dovetail repository, are copied
+byte-for-byte from cnidrs/trellis (https://github.com/cnidrs/trellis) at commit
+`07bd7441e832aaa582a6d93e374c2e2334729830`. They are licensed under that
+repository's MIT License, reproduced below and in
+`docs/self-play/records/LICENSE.md`, not under CC BY 4.0.
+`docs/self-play/records/INDEX.md` records a blob SHA for each mirror. Each
+mirror's internal links point at the layout it came from, because repairing one
+would end the byte identity the recorded SHA exists to verify.
 
 ```
 MIT License
@@ -58,10 +55,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-
-This paragraph used to describe vendored skills under `vendor/`, pointing at a
-`NOTICE` and a `docs/DEPENDENCIES.md`. None of the three ship with this skill;
-the clause covered nothing and is replaced rather than kept.
 
 The **Claude Code sub-agent mechanics** the probes exercise are Anthropic's
 product behavior, documented at https://code.claude.com/docs/en/sub-agents.

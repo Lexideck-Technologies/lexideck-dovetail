@@ -28,17 +28,10 @@ capabilities is checkable, and it's the same decision:
 Everything below is a consequence of one of those four being absent. If you have all four, you're in
 the main flow and don't need this file.
 
-One version fact rides on the third row rather than on PATH alone: the optimization scripts pass
-`--permission-mode dontAsk` by default, which `claude --help` lists on 2.1.223. A CLI old enough to
-reject that value fails loudly rather than silently — a probe whose child exits non-zero is recorded
-as an `error`, not as a non-trigger, and on the improvement call the non-zero exit becomes a
-`RuntimeError` that stops the loop. Either way it reads as a broken harness, which is what it is.
-
-`--permission-mode default` is the fallback there, not `manual`: `manual` is only an alias, and it
-"require[s] Claude Code v2.1.200 or later", so a CLI too old for `dontAsk` is likely too old for
-`manual` too. `default` is the config-value spelling of the same mode and has no version floor.
-(Checked 2026-08-06 on 2.1.223: `claude --permission-mode default --help` exits 0, though `claude
---help` does not list `default` among the choices it prints.)
+The third row also needs a CLI that accepts `--permission-mode dontAsk`, the optimization scripts'
+default. An older CLI fails loudly: each probe is recorded as an `error`, and the improvement call
+raises and stops the loop. Fall back to `--permission-mode default`, not `manual`: `manual` is an alias
+that needs Claude Code v2.1.200 or later, and `default` has no version floor.
 
 ## Claude.ai
 
@@ -73,9 +66,8 @@ you hit timeouts, running the test prompts in series is a fine trade.
 `"Submit All Reviews"` button downloads `feedback.json` rather than posting it; copy that file into
 the workspace for the next iteration to pick up. You may need to request access to read it.
 
-**Generate the viewer.** This is worth stating plainly because it's the step most often skipped here:
-after running tests, produce the review viewer and put it in front of the person *before* you form
-your own opinion about the outputs. Your read of the results is not a substitute for theirs — they
+**Generate the viewer.** After running tests, produce the review viewer and put it in front of the
+person *before* you form your own opinion about the outputs. Your read of the results is not a substitute for theirs — they
 know what they wanted. Use `generate_review.py`, not hand-written HTML.
 
 **Dynamic context is disabled.** `` !`command` `` substitution doesn't run in Cowork. If a skill you
@@ -115,10 +107,7 @@ skill is `research-helper`, you ship `research-helper` — not `research-helper-
 people and the harness both refer to it.
 
 **Check whether it's plugin-managed first.** A skill under `~/.claude/plugins/cache/` is not the
-person's file. Edits there take effect live, which makes them look durable, and then get wiped
-wholesale by the next plugin update with no warning. Fork it to somewhere they control —
-`~/.claude/skills/<name>/` for personal use, or the project's `.claude/skills/<name>/` — which also
-shadows the plugin copy. Tell them you did this and why; discovering it later costs an afternoon.
+person's file; follow SKILL.md § *Packaging and handing it over* before editing it.
 
 **Copy before editing** in general. Installed skill directories may be read-only. Work in a scratch
 copy and package from there.

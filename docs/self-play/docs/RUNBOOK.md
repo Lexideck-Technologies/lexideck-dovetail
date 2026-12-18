@@ -1,5 +1,7 @@
 # Runbook: running one iteration
 
+Contents: [Before move 1](#before-move-1--the-three-gates) · [Move 1](#move-1--pre-register) · [Move 2](#move-2--build-the-ground-blind) · [Move 3](#move-3--compose-the-players) · [Move 4](#move-4--controls-first-then-evaluate-blind) · [Move 5](#move-5--calibrate-then-name-the-next-variable) · [Reading a return](#reading-a-return) · [The self-audit](#the-self-audit)
+
 `SKILL.md` carries the method at invocation size. This is the same five moves at
 operational depth — what you actually type, in what order, and where each move
 goes wrong. Read it the first time you run a search, and when a run returns
@@ -8,7 +10,7 @@ something you cannot interpret.
 The exemplar this repository follows keeps its method record beside its findings
 rather than restating its skill body; this file is that record. The disciplines
 are not repeated here. They live in
-[`skills/self-play/SKILL.md`](../skills/self-play/SKILL.md) and
+[`skills/self-play/SKILL.md`](../../../skills/self-play/SKILL.md) and
 are cited by number.
 
 ---
@@ -37,7 +39,7 @@ nothing.
 Write the forecast **before any prompt or any evidence exists**. Not "before the
 run"; before the artifacts the run is made of.
 
-Record four things:
+Record five things:
 
 ```md
 prediction: {What_You_Expect_The_Search_To_Return}
@@ -127,7 +129,7 @@ isolated players, an audit seat — a documented ceremony had all three and had
 its independence ruled unestablishable, because one seat was handed the probe by
 which the composer had already obtained a finding. Handing over the method hands
 over the finding with one step of deniability attached. The full case is in
-[`ground-block-failure.md`](../skills/self-play/references/ground-block-failure.md).
+[`ground-block-failure.md`](../../../skills/self-play/references/ground-block-failure.md).
 
 ---
 

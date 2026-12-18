@@ -450,7 +450,7 @@ echo "settings — the documented ruleset matches the pack it protects"
 RULESET=".github/rulesets/dovetail-release-tags.json"
 
 if [ ! -f "$RULESET" ]; then
-  note FAIL "$RULESET is missing — the ruleset AGENTS.md describes has no file"
+  note FAIL "$RULESET is missing — the ruleset docs/release-integrity.md describes has no file"
   fail=1
 else
   ruleset_report="$("$PYJSON" - "$RULESET" .claude-plugin/plugin.json <<'PY'
@@ -470,7 +470,7 @@ include = (ruleset.get("conditions") or {}).get("ref_name", {}).get("include", [
 if wanted not in include:
     faults.append(f"does not target {wanted} — this pack's tags are unprotected")
 
-# `non_fast_forward` is in this list because AGENTS.md names all four rules and
+# `non_fast_forward` is in this list because docs/release-integrity.md names all four rules and
 # the check named three, so the file could have lost the fourth and this would
 # still have reported the ruleset as matching the documentation it is checked
 # against. The three cover creating, moving and removing a ref; that one covers
@@ -483,7 +483,7 @@ for required in ("creation", "update", "deletion", "non_fast_forward"):
 
 # An actor id of 0 is the shape of a placeholder somebody meant to fill in, and
 # importing one grants bypass to nothing while looking configured. This fork's
-# list holds the Admin repository role (actor_id 5); AGENTS.md says so.
+# list holds the Admin repository role (actor_id 5); docs/release-integrity.md says so.
 for actor in ruleset.get("bypass_actors") or []:
     if not actor.get("actor_id"):
         faults.append("a bypass actor has no actor_id — that is a placeholder, not an identity")

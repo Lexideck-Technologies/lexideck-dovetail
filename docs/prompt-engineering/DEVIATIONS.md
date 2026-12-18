@@ -1,5 +1,25 @@
 # Deviation register
 
+> Upstream register, closed at fork commit `356c096`. In Lexideck Dovetail,
+> Matthew Murphy decides both columns of the Authorities table. The rules for
+> editing the skill are in [`EDITING.md`](EDITING.md).
+
+Contents:
+- [Why this file exists](#why-this-file-exists)
+- [The curriculum, as read](#the-curriculum-as-read)
+- [How entries are classified](#how-entries-are-classified)
+- [Authorities](#authorities)
+- [Ruling log](#ruling-log)
+- [Disposition of Class A](#disposition-of-class-a--2026-08-03)
+- [Class A: internal contradictions](#class-a--internal-contradictions)
+- [Class B: house additions shipped without a mark](#class-b--house-additions-shipped-without-a-mark)
+- [Class C: proposed departures](#class-c--proposed-departures)
+- [Class D: provenance unknown](#class-d--provenance-unknown)
+- [Class E is not blocked](#class-e-is-not-blocked-and-never-was)
+- [Class E: source material the compression dropped](#class-e--source-material-the-compression-dropped)
+- [Invariants: origin record](#invariants-origin-record)
+- [Status](#status)
+
 *Working document. It records where the shipped artifact stands relative to the
 work it credits, who has ruled on what, and what remains open — so a later
 session can act without re-deriving any of it. Entries are closed by a named
@@ -71,7 +91,8 @@ group, and it is the one a reader of the skill alone cannot detect at all.
 
 ## Authorities
 
-Two people close entries in this register, and they close different things.
+Upstream, two people closed entries in this register, and they closed different
+things. In Lexideck Dovetail, Matthew Murphy decides both columns.
 
 | Authority | Governs | Basis |
 |---|---|---|
@@ -231,7 +252,7 @@ The three artifacts are therefore one lineage rather than three neighbours:
 WonderPrompt's open variables → hypershot's continuum → this skill's §C fills.
 That relationship is currently stated nowhere.
 
-### Open — awaiting Cnid
+### Open: awaiting Cnid upstream (in Lexideck Dovetail, Matthew Murphy)
 - **Licence: WonderSuite is GPL-3.0; this repository is CC BY 4.0.** Practices 1
   and 3 descend from `WonderPrompt.txt` (public, at `OpenCnid/axes-of-wonder`)
   from `gusthemole/WonderSuite` under GPL-3.0. The skill reproduces none of that
@@ -876,10 +897,12 @@ restoration**.
 
 ---
 
-## Invariants any future edit must preserve
+## Invariants: origin record
 
-Recorded so that a later session does not have to rediscover them, and so a diff
-can be checked against them mechanically.
+The rules now live in [`EDITING.md`](EDITING.md), anchored by structure. This
+section is the 2026-08-03 record they came from; its line numbers describe
+`SKILL.md` as it stood that day and are not current. Check diffs against
+`EDITING.md`, not against the line numbers below.
 
 1. **Boundary occupancy.** `SKILL.md:17` (the core axiom) and `SKILL.md:102`
    (the credit) occupy the two positions the file's own §E identifies as

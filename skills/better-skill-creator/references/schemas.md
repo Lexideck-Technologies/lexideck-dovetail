@@ -25,6 +25,7 @@ Sections run in the order you meet the artifacts.
 | [10](#10-description-optimization-artifacts) | trigger eval set, optimizer `results.json` | `assets/eval_review.html`, `scripts.run_loop` | none |
 | [11](#11-assertions-vs-expectations) | the one word that means two things | — | — |
 | [12](#12-what-is-checked-and-what-is-not) | checker coverage | — | — |
+| [13](#13-panel-artifacts) | `material.json`, `render_manifest.json`, the disposition | you, `scripts.render_seats` | `scripts.render_seats` |
 
 **How to read the examples.** Braced names like `{Assertion_Copied_Character_For_Character}` are
 **slots, not values** — replace each with a value of the type its field description names. Field
@@ -56,6 +57,8 @@ One layout. `run-<K>/` is always present — a single run is `run-1/`, never a f
         └── <config>/                     # with_skill | without_skill | old_skill
             └── run-<K>/                  # ALWAYS present, even for one run: run-1
                 ├── outputs/
+                ├── transcript.md         # optional, see §4
+                ├── user_notes.md         # optional, see §4
                 ├── grading.json
                 └── timing.json
 ```
@@ -121,10 +124,12 @@ it survives across iterations and across workspaces.
   `eval_metadata.json`'s `assertions`, and the grader returns the same statements as
   `grading.json`'s `expectations`. See [§11](#11-assertions-vs-expectations).
 
-**Who reads it:** no script and no agent prompt. It is read by you, at the start of the next
-iteration, which is the whole point of keeping it. Copy `assertions` from here into each
-`eval_metadata.json` rather than re-drafting them — re-drafting is how assertion text drifts, and
-drifted text splits one assertion into two half-empty rows in the comparison table.
+**Who reads it:** `scripts/render_seats.py`, which numbers the panel's items `E1`, `E2`, … in the
+order the evals and their assertions appear here; `agents/panel/characterizer.md`, as `evals_path`;
+and you, at the start of the next iteration. Do not reorder it between rendering and composing the
+seat returns, or the item ids no longer name the same statements. Copy `assertions` from here into
+each `eval_metadata.json` rather than re-drafting them; re-drafted text splits one assertion into two
+half-empty rows in the comparison table.
 
 **Checker:** none. Nothing validates this file.
 
@@ -177,28 +182,22 @@ example above validated `OK` as part of the workspace in [§1](#1-where-these-fi
 `run-<K>/outputs/` holds whatever the run was asked to produce — the `.docx`, the CSV, the chart. The
 viewer renders these inline; there is no schema.
 
-Two optional non-JSON files may sit beside them, and both exist only if your spawn prompt asked the
-run sub-agent for them:
+Two optional non-JSON files sit beside `outputs/`, at `run-<K>/transcript.md` and
+`run-<K>/user_notes.md`. Each exists only if your spawn prompt asked the run sub-agent for it
+(SKILL.md's run template does, by default):
 
-- `transcript.md` — the execution record. The grader uses it as secondary evidence when the outputs
-  alone cannot settle an expectation; the viewer falls back to a `## Eval Prompt` section in it when
-  no `eval_metadata.json` can be found. Optional everywhere, and frequently absent.
-- `user_notes.md` — uncertainties and workarounds the run recorded about its own work. The grader
-  summarizes it into `grading.json`'s `user_notes_summary`.
+- `transcript.md`: the run's step log. The grader uses it as secondary evidence when the outputs
+  alone cannot settle an expectation, and an assertion about *how* the work was done has no other
+  evidence. Pass it to the grader as `transcript_path`. The viewer falls back to a `## Eval Prompt`
+  section in it when no `eval_metadata.json` can be found.
+- `user_notes.md`: uncertainties and workarounds the run recorded about its own work. Pass it as
+  `user_notes_path`; the grader summarizes it into `grading.json`'s `user_notes_summary`.
 
-Both are excluded from the viewer's output listing rather than shown as deliverables.
+The viewer also accepts both inside `outputs/` and leaves them out of the output listing there.
 
-There is **no `metrics.json`**. Earlier versions of this document specified one, described as the
-output of an executor agent; no such agent exists, nothing ever wrote the file, and the grader block
-that consumed it (`execution_metrics`) was retired because its `output_chars` was being published
-under the heading "Tokens". Token counts come from `timing.json` and from nowhere else.
-
-`execution_metrics` is now read by nothing, anywhere in the bundle. That is pinned by a test in the
-aggregator's suite: a fixture carrying a full `execution_metrics` block asserts the block stays
-inert. So if you open an old workspace and find one, it is **ignored, not misparsed** — no column
-downstream is derived from it, and deleting it changes no number. The same goes for the
-`tool_calls`, `errors` and `output_chars` fields it used to feed, which no longer appear in
-`benchmark.json` at all ([§7](#7-benchmarkjson-and-benchmarkmd)).
+There is **no `metrics.json`**, and nothing reads an `execution_metrics` block: one found in an old
+workspace is ignored, and deleting it changes no number. Token counts come from `timing.json` and from
+nowhere else.
 
 **Checker:** none.
 
@@ -221,9 +220,8 @@ recovered afterwards — this is the only moment the data exists.
 ```
 
 The three values are deliberately round and deliberately fake — they are here to show the types, not a
-measurement. Write what the notification actually reported. A number copied out of this document is
-indistinguishable downstream from one you observed, which is the whole reason the token column was
-wrong for so long.
+measurement. Write what the notification actually reported; a number copied out of this document is
+indistinguishable downstream from one you observed.
 
 **Fields**
 
@@ -232,8 +230,7 @@ wrong for so long.
 - `duration_ms` — JSON integer, non-negative. Duration as the notification reported it.
 - `total_duration_seconds` — JSON number, non-negative. `duration_ms / 1000`, to one decimal.
 
-No other keys. Earlier versions listed `executor_start`, `executor_end`, `grader_start`, `grader_end`,
-`executor_duration_seconds` and `grader_duration_seconds`; nothing has ever read them.
+No other keys.
 
 If the file is missing, every field it feeds renders as `—`. It is never treated as zero, and a zero
 you write by hand is indistinguishable from a real measurement of zero — so omit the file rather than
@@ -333,96 +330,24 @@ interchangeable: the third entry says *this run* did not carry what a ruling nee
 
 ### Typing an abstention
 
-The three reasons are only worth having if two judges sort the same abstention into the same one.
-Definitions alone do not achieve that — *"outside what this judge can rule on"* and *"no judge could
-rule"* are both true of a great many statements, and a judge picking the closest-sounding description
-picks by temperament. So the reason is chosen by a procedure, stated in the same words in
-`agents/grader.md` and in `agents/panel/seat-frame.md`'s invariant output block:
-
-**Three questions, in order. The first the judge can answer *yes* to decides.**
+The reason is chosen by three questions, asked in order; the first the judge can answer *yes* to
+decides, and none answerable is `jurisdiction`. The full statement, with the two clauses that keep the
+questions apart, is `agents/grader.md` § *Typing an abstention*; seats carry the same procedure in
+`agents/panel/seat-frame.md`'s output schema.
 
 | # | Question | Reason | Repair, and whose |
 |---|---|---|---|
-| 1 | Is something missing that **this run** could have produced — a transcript, an input, a rendered view — that would let you rule under a standard you already hold? | `evidence` | supply the missing artifact — the harness's |
-| 2 | Does a standard that decides it **already exist outside you** — one whose holder you could name, and that two of its holders would apply alike? | `jurisdiction` | reassign the judge — the panel's |
-| 3 | Can you **quote the open term** — the word nobody defined, the comparison with no baseline, the threshold nobody set — and say what fixing it would look like? | `underspecified` | rewrite the assertion — the eval author's |
+| 1 | Is something missing that **this run** could have produced? | `evidence` | supply the missing artifact (the harness) |
+| 2 | Does a standard that decides it **already exist outside the judge**? | `jurisdiction` | reassign the judge (the panel) |
+| 3 | Can the judge **quote the open term**? | `underspecified` | rewrite the assertion (the eval author) |
 
-**None of the three answerable is `jurisdiction`.** Failing to find a standard is not the same as
-establishing that none exists, and the second is much the stronger claim. That is also why question 3
-is affirmative rather than a fall-through: it makes `underspecified` — the only reason that locates
-the defect outside both the judge and the run, and therefore the cheapest one to write — the answer
-that has to be earned, and leaves the humble answer as the residue.
+### Abstentions and the denominator
 
-Two clauses stop the questions collapsing into each other:
-
-- **A standard handed in from outside is not evidence.** A specification, a regulation, a rubric, or
-  a definition of the disputed word does not fill a gap in the material; it confers standing the
-  judge did not have. Question 1 covers artifacts of *this run* only. Without this clause every
-  standard-shaped gap can be re-described as a missing document and question 1 swallows the other two.
-- **A preference nobody has fixed is not a standard.** Question 2 asks whether the standard already
-  exists, not whether someone could produce one on request. If the route to a ruling runs through
-  somebody *writing down* a threshold that does not exist yet, that is question 3. Without this
-  clause, "the requester knows what they meant" turns every underspecified assertion into a
-  jurisdiction abstention and the third reason never fires.
-
-**Worked against the two cases nearest the line.** These are here and not in any prompt: a judge that
-reads a worked case reads it as a pattern to match, and the procedure has to survive on statements
-nobody anticipated.
-
-- *A privacy notice, against "satisfies the disclosure requirements."* Q1: nothing is missing — the
-  notice is complete and in hand. Q2: a standard exists, written down in law and applied alike by the
-  people who hold it, and this judge is not one of them → **`jurisdiction`**. The repair is routing:
-  give it to a judge with that standing, or confer the standing by supplying the standard. Note that
-  supplying the regulation is *not* the `evidence` repair, and the first clause above is what keeps it
-  from being mistaken for one.
-- *A rewrite, against "less corporate."* Q1: nothing is missing. Q2: the requester named a direction,
-  not a threshold; two readers of "less corporate" would not converge, and nobody holds a standard
-  that decides it — it would have to be written first. Q3: the open term is quotable —"less
-  corporate", with no baseline text and no scale → **`underspecified`**. The repair is the author's.
-
-The two differ on question 2 and nothing else, which is the boundary the field exists to carry: a
-standard that exists and belongs to someone, versus no standard for anyone to hold.
-
-**Where the procedure leaves a real disagreement**, it leaves it in a legible place. The item that
-established the third reason — a comparative claim carrying an undefined term, on which two
-independent blind readers split, one ruling it decidable and the other saying no judge could reach it
-— is a disagreement about question 2: whether the domain has a convention that somebody holds. That
-is a question people can argue about with evidence. Two judges disagreeing about which of three
-descriptions "feels closest" is not.
-
-### Why abstention leaves the denominator
-
-`pass_rate` answers one question: *of the expectations this judge actually ruled on, what fraction did
-the run satisfy?* An abstention is the judge declining to rule. Putting it in the denominator answers a
-different question — *of everything anyone asked about, what fraction was demonstrated?* — and then
-prints the answer under the first question's name.
-
-The two diverge in the direction that matters. Under the previous contract there was no third state and
-`agents/grader.md` resolved the gap explicitly: *"when you genuinely cannot tell, it fails."* So an
-expectation the judge had no way to check counted as evidence **against** the skill. A skill whose evals
-asked about things the outputs could not show scored badly for a property of the eval set, and the
-number carried no trace of it. That is this codebase's own defect class — a confident number over data
-that does not support it — sitting inside the instrument that produces the numbers.
-
-Keeping abstentions in the denominator has a second cost: it makes the rate move for reasons that have
-nothing to do with the skill. Add a transcript-only assertion and the rate drops; supply a transcript
-next iteration and it rises. Nothing about the skill changed either time.
-
-So the rate is computed over the ruled-on set, and the abstentions are reported **beside** it rather
-than folded into it. This is the same rule as the `—` for a missing `timing.json`, applied one level
-in: absent data stays absent instead of being substituted with a number that renders as a legitimate
-measurement.
-
-The denominator can go to zero, and that is why `pass_rate` is nullable. A run whose expectations all
-abstained has **no** pass rate. It is not 0%, it is not 100%, and it contributes nothing to a mean or a
-delta — `aggregate_benchmark` drops it exactly as it drops a missing duration. Writing `0.0` there is
-the failure this whole rewrite exists to close, and the validator rejects it by name.
-
-The trade runs both ways and neither end is safe. A judge that abstains freely produces a benchmark
-measuring nothing while looking rigorous — a 100% pass rate over two graded checks and nine abstentions
-is a much weaker result than 100% over eleven, and `pass_rate` alone renders them identically. That is
-why the abstention count travels with every rate: into `benchmark.json`, into `benchmark.md`, and onto
-the viewer, so the reader who sees the rate also sees what it was computed over.
+`pass_rate` is computed over the expectations the judge ruled on; abstentions are reported **beside**
+it, never folded into it. A run whose expectations all abstained has **no** pass rate: it is `null`,
+contributes nothing to a mean or a delta, and the validator rejects `0.0` there by name. Always read a
+rate against its abstention count: 100% over two graded checks and nine abstentions renders the same
+as 100% over eleven.
 
 ### Migrating from the previous contract
 
@@ -439,11 +364,10 @@ validator says so by name rather than reporting a type error:
 | `summary` without `abstained` | add `abstained`; `passed + failed + abstained == total` |
 | `pass_rate = passed / total` | `pass_rate = passed / (passed + failed)`, `null` at a zero denominator |
 
-The three abstention rows are the whole point of the change, and they are the ones a mechanical
-migration cannot do for you: the previous contract wrote the same byte for all four of "verified
-false", "could not tell", "not my call", and "nobody could tell", so the distinction has to be
-recovered from the evidence text or the run re-graded. A migration that maps every `false` to
-`"fail"` preserves the defect.
+A mechanical migration cannot do the three abstention rows: the previous contract wrote the same
+byte for all four of "verified false", "could not tell", "not my call", and "nobody could tell".
+Recover the distinction from the evidence text or re-grade the run; never map every `false` to
+`"fail"`.
 
 ### Optional blocks
 
@@ -514,14 +438,11 @@ substantive for them. Omission is a normal outcome.
 
 ### Blocks that must not appear
 
-- **`timing`.** Timing lives only in `timing.json`. A `timing` block here used to take precedence over
-  that file and close the only path the token count could travel, so the benchmark reported the wrong
-  number for every configuration.
-- **`execution_metrics`.** Its `output_chars` is a character count, and it reached the benchmark under
-  the heading "Tokens". Characters run roughly 4× tokens, so the number always looked plausible.
+- **`timing`.** Timing lives only in `timing.json`.
+- **`execution_metrics`.** Nothing produces or reads it.
 
-Both are warnings rather than errors today — they are ignored rather than obeyed, and a test pins
-`execution_metrics` as inert — but a grader that writes either is not following `agents/grader.md`.
+Both are warnings rather than errors, and both are ignored; a grader that writes either is not
+following `agents/grader.md`.
 
 **Who reads it:** `scripts/aggregate_benchmark.py`, `scripts/validate_grading.py`, and the viewer's
 Formal Grades panel and per-eval comparison table.
@@ -532,8 +453,8 @@ names (including the aliases graders reach for — `met`, `result`, `success`, `
 `verdict`; `name`, `assertion`, `description` for `text`; `details`, `reason`, `justification` for
 `evidence`; `abstain_reason` for `abstainReason`), the `verdict` enum, the `abstainReason` conditional,
 the JSON types, and the summary arithmetic including the null-rate rule. Exits non-zero on any error.
-Run it before aggregating; a wrong field name does not raise on its own, it aggregates to a clean,
-plausible, wrong number.
+Run it before aggregating. A wrong field name does not stop aggregation: the run is excluded, listed in
+`exclusions`, and the exit stays 0.
 
 A file in the previous contract's shape gets its own diagnosis rather than a type error — it names the
 contract that changed and prints the migration table above.
@@ -660,12 +581,9 @@ primary-role configuration produced a usable run — the directory is absent, or
 excluded — the survivor keeps its own role. It is labelled `[baseline]`, `primary` is `null`, every
 delta is `—`, and the aggregation exits 1.
 
-Promotion is the tempting behaviour and it is the wrong one. A promoted survivor produces an artifact
-that reads as a perfectly ordinary single-configuration result: one column, real numbers, nothing
-visibly missing. Someone skimming it has no reason to suspect the comparison lost half its data — and
-the half it lost is the half the whole run existed to measure. Leaving `primary` null makes the hole
-the first thing in the file. If a workspace really is a single-configuration record, say so
-explicitly with `--primary` / `--baseline` rather than letting the aggregator infer it.
+A promoted survivor would read as an ordinary single-configuration result with the comparison's
+missing half invisible. If a workspace really is a single-configuration record, say so explicitly
+with `--primary` / `--baseline` rather than letting the aggregator infer it.
 
 Each metric declares its polarity, and presentation colors by *goodness*, not by sign:
 
@@ -676,8 +594,7 @@ Each metric declares its polarity, and presentation colors by *goodness*, not by
 | `tokens` | `lower_is_better` | a negative delta is good |
 
 That declaration lives in exactly one place: `run_summary.delta.<metric>.polarity`. There is no
-top-level polarity map. Two copies of the same fact are a drift surface, and per-delta is the form a
-renderer actually consumes.
+top-level polarity map.
 
 `run_summary.delta.<metric>` therefore carries the judgment already made: `value` is the raw
 `primary − baseline` number, `formatted` is the signed string to display, `polarity` is the metric's
@@ -715,12 +632,9 @@ rather than inferred by whatever draws the table. When either side has no usable
     `null` the whole way through: the statistics drop it rather than average it, no delta uses it, and
     every cell it feeds renders `—`. Such a run is not a 0% run and must never render as one.
 
-    `output_chars`, `tool_calls` and `errors` used to sit here and are now **gone**, not nulled.
-    Their only source was the `execution_metrics` block, which was fed by `metrics.json`, which never
-    had a producer ([§4](#4-run-outputs)). With the producer gone they were unmeasurable in every
-    workspace, forever — and a field that is permanently `null` reads as a measurement that came back
-    empty, which is the same class of lie as a `0`. `null` is for data that could have been there
-    this time and was not; absence is for data that can never be there. Do not add them back by hand.
+    There is no `output_chars`, `tool_calls` or `errors`; nothing can measure them. Do not add them
+    by hand. `null` is for data that could have been there this run and was not; absence is for data
+    that can never be there.
   - `expectations` — passed through from `grading.json` unchanged.
   - `notes` — the run's `user_notes_summary` arrays, flattened into one array of strings.
 - `run_summary.<config>` — per-configuration `pass_rate`, `time_seconds` and `tokens`, each with
@@ -808,11 +722,10 @@ rather than inferred by whatever draws the table. When either side has no usable
   That run rebuilds the whole file from the runs and embeds the array in both `benchmark.json`'s
   `notes` and `benchmark.md`'s `## Notes` section. Two consequences follow, and both are load-bearing:
 
-  - **A hand edit to `benchmark.json` is silently lost.** The next aggregation overwrites the object
-    it was made to. Verified: hand-setting `notes` and re-running without `--notes` returns `[]`.
-  - **A notes file that is never passed to `--notes` has no reader at all.** The panel stays blank
-    and the pass produced nothing. Verified: `## Notes` appears in `benchmark.md` after a `--notes`
-    run and disappears again on the next plain re-aggregation.
+  - **A hand edit to `benchmark.json` is silently lost.** The next aggregation overwrites it; a plain
+    re-aggregation resets `notes` to `[]`.
+  - **A notes file that is never passed to `--notes` has no reader at all.** The panel stays blank,
+    and `## Notes` disappears from `benchmark.md` on the next plain re-aggregation.
 
   So the order is: aggregate → analyst writes the notes file → aggregate again with `--notes`. Not
   aggregate → edit.
@@ -1054,11 +967,7 @@ actually read, and it **executes** the de-identification block above — running
 temporary tree, comparing the `assignment_key.json` it really writes to the example in this section,
 and replaying the recorded seed to confirm it reproduces the A/B mapping.
 
-That check exists because `agents/` is the one part of the bundle no program reads. Nothing imported
-it, nothing validated it, and this section had already drifted once — the audit fields were added to
-the key file while the example here still showed two. Renaming a rubric criterion, adding a key, or
-dropping one now fails a test that names the exact path, instead of surviving until someone reads
-both files side by side.
+Renaming a rubric criterion, adding a key, or dropping one fails that test with the exact path.
 
 ---
 
@@ -1226,13 +1135,132 @@ The build-time column is one command:
 python -m unittest tests.test_agent_prompt_contracts -v
 ```
 
-It covers field names and nesting, not prose. A sentence in this document can still contradict the
-mechanism it describes without failing anything — which is exactly how the analyst-notes paragraph in
-[§7](#7-benchmarkjson-and-benchmarkmd) went stale. When you change a shape, change it in the prompt,
-here, and in the consumer, then run that command.
+It covers field names and nesting, not prose; a sentence here can still contradict the mechanism
+without failing anything. When you change a shape, change it in the prompt, here, and in the consumer,
+then run that command.
 
 `--json` sends the machine-readable report to stdout alone; every human-readable line goes to stderr,
 so a machine consumer is never corrupted by progress chatter.
 
-Run the validator before aggregating, not after. The failure it exists to catch does not raise on its
-own — it produces a clean, plausible, wrong number.
+Run the validator before aggregating, not after. A file it would reject does not stop aggregation: the
+run is excluded, listed in `exclusions`, and the exit stays 0.
+
+---
+
+## 13. Panel artifacts
+
+Three files the composed panel adds, in the order of `references/grading-panel.md` § *Running order*.
+The characterization and composition schemas are in `agents/panel/characterizer.md` and
+`agents/panel/composer.md`.
+
+### `material.json`
+
+Written by **you**, step 5, from the skeleton `python -m scripts.render_seats <composition> --evals
+<evals.json> --emit-manifest-template <path>` writes. It binds each seat's `inputs` entries, which are
+prose the composer wrote, to concrete files. `scripts.render_seats` reads it and refuses, writing
+nothing, on any defect below.
+
+```json
+{
+  "schema": "panel.material/1",
+  "root": null,
+  "evals": [
+    {"eval_id": 0, "base": "{Directory_Holding_This_Evals_Material_Absolute_Or_Relative_To_root}"}
+  ],
+  "channels": [
+    {
+      "id": "{Channel_Id_You_Choose}",
+      "provides": "paths",
+      "present": true,
+      "include": ["{Glob_Relative_To_Each_Base}"],
+      "exclude": ["{Glob_Relative_To_Each_Base}"],
+      "overlaps": ["{Id_Of_Another_Channel_That_Shares_A_Path_With_This_One}"]
+    },
+    {
+      "id": "{Channel_Id_For_An_Entry_That_Names_No_File}",
+      "provides": "no-material",
+      "why": "{What_The_Entry_Stands_For_Instead_Of_A_File}"
+    }
+  ],
+  "seats": {
+    "grounding": [
+      {"entry": "{inputs_Entry_Copied_Verbatim_From_The_Composition}", "channels": ["{Channel_Id}"]}
+    ],
+    "coherence": [],
+    "corroboration": []
+  }
+}
+```
+
+**Fields**
+
+- `root`: optional directory that relative `base` values resolve against; otherwise they resolve
+  against the manifest's own directory.
+- `evals[]`: one entry per eval that contributes statements, each with `eval_id` and an existing
+  directory `base`. No default: an eval with no entry is refused (`eval_unmapped`), and an entry for an
+  eval the eval set does not hold is refused (`eval_binding_unknown`).
+- `channels[]`: a kind of material, resolved against every item's base.
+  - `provides`: `paths` (default), `statements`, or `no-material`. Only `paths` hands a seat bytes; the
+    other two exist for `inputs` entries that describe no file (a tool, or the statements
+    themselves), are recorded, and are warned about.
+    `no-material` requires `why`.
+  - `present`: `false` when this run has no such material; it then resolves to nothing and the seat
+    sees no line for it. A present `paths` channel needs at least one `include` pattern, and one that
+    matches nothing anywhere is refused (`channel_empty`).
+  - `include` / `exclude`: globs relative to the base. Absolute patterns, patterns that climb out
+    with `..`, and matches that resolve outside the base are refused.
+  - `overlaps`: channel ids this channel may share a path with. An undeclared shared path is refused
+    (`channel_overlap_undeclared`).
+- `seats`: keyed by seat name, one binding per composition `inputs` entry, in composition order.
+  `entry` is that entry's text character for character (`entry_text_drift` otherwise); `channels`
+  names at least one channel (`entry_unmapped` otherwise).
+
+**Filling rule.** Bind each `inputs` entry to the files that entry describes and no others. Declare a
+file two entries both describe as an overlap. Never bind a file the entry says the seat may not see. A seat
+whose bindings admit no path is refused (`seat_admits_nothing`), and so is any admitted path carrying
+`with_skill`, `without_skill` or `old_skill`.
+
+`python -m scripts.render_seats --list-reasons` prints every refusal and warning.
+
+### `render_manifest.json`
+
+Written by `scripts.render_seats` beside the `seat_<seat>.md` prompts. It is the record of what each
+seat could read; hand its path to the audit as `render_manifest_path`.
+
+- `items[]`: `id` (`E1`, `E2`, …), `eval_id`, `statement_sha256`, `base`.
+- `channels[]`: each channel's `provides`, `present`, `why`, `overlaps`, and how many paths it
+  resolved per item.
+- `seats[]`: per seat: the prompt path, size and SHA-256; `sections_sha256` for the four sections;
+  the bound `entries`; `admitted` and `withheld` paths per item, with totals.
+- `invariants`: the shared `identity` and `output_schema` digests, every seat's `evidence` digest, and
+  `evidence_distinct`, the number of different evidence blocks. Fewer than three distinct blocks means
+  two seats received the same material.
+- `warnings`: `entry_carries_no_material`, `item_without_material`, `evidence_blocks_identical`,
+  `withheld_truncated`.
+
+### The disposition
+
+Written by **you**, step 7, as you compose the seat returns, and handed to the audit inline as
+`disposition`. One entry per item:
+
+```json
+[
+  {
+    "item": "{Item_Id_From_The_Rendered_Prompt}",
+    "seats": {
+      "grounding": {"verdict": "pass | fail | abstain", "abstainReason": "{Reason_Or_null}"},
+      "coherence": {"verdict": "pass | fail | abstain", "abstainReason": "{Reason_Or_null}"},
+      "corroboration": {"verdict": "pass | fail | abstain", "abstainReason": "{Reason_Or_null}"}
+    },
+    "gate": "{0_1_2_Or_3_The_Gate_That_Decided}",
+    "gluing_rule": "{The_Gluing_Rule_Applied_Quoted_From_The_Composition_Or_null}",
+    "withheld_conflict": "{The_Two_Seats_And_What_They_Disagreed_On_Or_null}",
+    "verdict": "pass | fail | abstain",
+    "abstainReason": "{Composed_Reason_Or_null}",
+    "reason": "{One_Sentence_On_Why_That_Gate_Fired}"
+  }
+]
+```
+
+**Checker:** none. The audit reads it against the seat returns and the gates in
+`agents/panel/seat-frame.md`.

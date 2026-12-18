@@ -64,7 +64,7 @@ Every seat receives the frame its object lives in: the definitions, rules and ev
 
 ## The protocol
 
-> **Worked runner.** `complexity-convocation` runs this ceremony end to end, not in this repository (record: `skills/self-play/references/COMPLEXITY_CONVOCATION_VALIDATION.md`).
+> **Worked runner.** `complexity-convocation` runs this ceremony end to end, not in this repository (record: `docs/self-play/records/COMPLEXITY_CONVOCATION_VALIDATION.md`).
 
 ### Step 0: File the claim
 

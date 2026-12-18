@@ -5,17 +5,9 @@ description: "Run a project through four judged stages: mapping its sources, set
 
 # Project development in four judged stages
 
-This skill runs a project from its sources to its results. `project-docs` keeps the documents and their roles; this skill decides when each stage is done and how a stage is judged. Read the `project-docs` skill first. Its `MILESTONES.md` rule (the pre-registered set, ⬜ expected, ✅ only for built and checked work with evidence) is the ledger this skill writes to. It is not restated here.
-
-## Why the stages and the judges exist
-
-Present-day models, Claude included, have a known behavior: under pressure to finish, a model can drift from the decided design without saying so, drop a feature and explain the gap away, or let a benchmark show what was hoped instead of what was built. The judges guard against that behavior. They are a check on a pattern, not an accusation against the agent doing the work.
-
-The guard has to stay out of the work's way. A gate that blocks running code, or a panel after every edit, makes the work impossible and calls that safety. That is the same failure in another form. So the design is "ironclad, not foolproof": few gates, each one hard to fool, none that stops the builder from working.
+This skill runs a project from its sources to its results. `project-docs` keeps the documents and their roles; this skill decides when each stage is done and how a stage is judged. Read the `project-docs` skill first. Its `MILESTONES.md` rule (the pre-registered set, ⬜ expected, ✅ only for built and checked work with evidence) is the ledger this skill writes to.
 
 ## Design rules
-
-Every later section serves these.
 
 - **One panel per stage, one fix round.** Four panels in a project's life, not one per edit. After the fix round the stage closes.
 - **Running code is never denied.** Any agent can run and smoke-test code it edits, at any stage. A hook may remind or route to the stage's panel. It never blocks a run. Numbers from a run before its stage closes are debugging output, not results.
@@ -36,9 +28,9 @@ Each stage maps to one group in `MILESTONES.md` and writes the documents below, 
 | 3. Build | Build | code, `SPEC.md` updates, the build check record | the code panel |
 | 4. Test | Test | the pre-registration, run outputs, then `README.md` from ✅ milestones | the results panel |
 
-Every stage replaces `DIRECTION.md`'s Latest handoff when its session ends. Closing a stage is a session worth `upsum`: the panel outcome and its fixes go in the record entry, and the evidence paths go beside the milestone.
+Every stage replaces `DIRECTION.md`'s Latest handoff when its session ends. When a stage closes, run `upsum`: the panel outcome and its fixes go in the record entry, and the evidence paths go beside the milestone.
 
-`MILESTONES.md` holds two kinds of box. A work box (a feature or deliverable) turns ✅ on the builder's own check, with its evidence beside it: tests, a check record. A panel box turns ✅ only when that panel's pre-registered rule passes, and only the panel box closes a stage. All four panel boxes are written as ⬜ at docs setup, so the gates are part of the pre-registered set. The map panel box is ✅ at that point only if the map panel has already run; otherwise it stays ⬜ until the panel that judges the map passes.
+`MILESTONES.md` holds two kinds of box. A work box (a feature or deliverable) turns ✅ on the builder's own check, with its evidence beside it: tests, a check record. A panel box turns ✅ only when that panel's pre-registered rule passes, with its `run/OUTCOME.md` path beside it, and only the panel box closes a stage. Write all four panel boxes at docs setup, each as the last line of its stage group, so the gates are part of the pre-registered set. Write each as ⬜, except a map panel box whose panel has already passed its rule. A map that failed its rule and was rewritten keeps its box ⬜ until the stage 2 panel passes; the box then names that panel.
 
 ### Stage 1: Map, before docs
 
@@ -77,7 +69,7 @@ Compose every panel with the `judge-composition` skill. Its protocol (filing, bl
 
 ### Evidence-first standard, in every seat
 
-Every seat's orientation carries this block, adapted to its seat but not weakened. It turns an evidence-first review rule into a standard of proof. It is not a lean toward clean verdicts: a defect shown in bytes is reported in full.
+Paste this block word for word into every seat's orientation, and put seat-specific lines after it. It is a standard of proof, not a lean toward clean verdicts: a seat reports a defect shown in bytes in full.
 
 ```text
 A drawback names what it rests on, in the evidence the frame counts: source bytes (address and quoted span), a computation (inputs, steps, result, and the file it ran from), or, for a quality the frame defines, the quoted passage and the rule it breaks.
@@ -91,15 +83,15 @@ A drawback states what it changes: a result, a decided item, or a number. One th
 
 ### Audit seat and coverage check, in every panel
 
-- The audit seat (J5 in judge-composition) is never dropped to save cost. It is the seat that finds what no other seat covered.
+- Never drop the audit seat to save cost. It is the seat that finds what no other seat covered.
 - Before release, the composer lists the item cut against the stage's sources: which source sections, which candidate sections, which claims became items. The audit seat reads that list and reports coverage gaps.
-- Uncovered parts are written under the stage's ✅ in `MILESTONES.md` ("Not covered: ..."). The next stage's panel covers them by taking them as items, never by being told what to expect.
+- Uncovered parts are written under the stage's ✅ in `MILESTONES.md` ("Not covered: ..."). The next stage's panel covers them by taking them as items, never by being told what to expect. The results panel has no next stage: what it leaves uncovered stays on its "Not covered" line and is never reported as checked.
 
 ### Isolation
 
 judge-composition's clean-context rules apply as written (anchors gated before release, pre-registration where no prompt can see it, ground-only briefs, masked authorship). This skill adds:
 
-- Run every seat, the characterizer and the composer headless with judge-composition's `scripts/seat_run.py` (§ *Substrate: headless seats*), each in a masked working copy outside the project, with `--project-root` set to the project. Use `--mode compute` only for a seat that must compute, with exact `--allow` commands, and disclose it. In-session subagents remain a fallback; they inherit instruction files from folders they read, so a panel that uses them says so.
+- Run every seat, the characterizer and the composer headless with judge-composition's `scripts/seat_run.py`, each in a masked working copy outside the project, with `--project-root` set to the project. Use `--mode compute` only for a seat that must compute, with exact `--allow` commands, and disclose it. In-session subagents remain a fallback; they inherit instruction files from folders they read, so a panel that uses them says so.
 - Probe one seat's context per session before the panel (`run/PROBE.md`), through the same runner.
 - The runner saves the exact prompt bytes and each seat's tool log; `run.json` `outside_paths` is the access check (`run/access_check.md` summarises it).
 - Before the fix round, run judge-composition's `scripts/verdict_filter.py` over each seat's verdicts with `--pool`. Only drawbacks that are paid for and material, with no quote shown to be away from the place it cites, enter the fix round; the demoted ones are listed in `OUTCOME.md` as notes with their reasons.
@@ -146,7 +138,3 @@ The Lexideck Dovetail plugin ships two reminder hooks for this skill: one before
 ## Report
 
 Report as project-docs asks, and add: the stage, the panel record path, whether the pre-registered rule passed, each fix with its evidence, what was not covered, and any exception sent to the project owner. Bring the project owner only questions that are theirs (theory, decided items, exceptions), one at a time. Do not call a stage closed whose box is still ⬜.
-
-## Lineage
-
-Designed by Matthew Murphy (Lexideck Technologies), written with Claude, December 2026. First run end to end on a small practice study (summary in the repository at `docs/evidence-first/STUDY.md`), whose results a judge panel audited before they were reported.

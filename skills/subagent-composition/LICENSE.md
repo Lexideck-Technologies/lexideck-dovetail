@@ -1,7 +1,7 @@
 # License
 
-The files in this folder (`SKILL.md`, `hooks/hooks.json`,
-`references/provenance.md` and `.claude-plugin/plugin.json`) are licensed under **Creative Commons
+The files in this folder (`SKILL.md`, `hooks/hooks.json` and
+`.claude-plugin/plugin.json`) are licensed under **Creative Commons
 Attribution 4.0 International (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/
 

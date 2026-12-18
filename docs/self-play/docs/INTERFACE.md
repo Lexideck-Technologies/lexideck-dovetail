@@ -1,5 +1,7 @@
 # Interface
 
+Contents: [Installing](#installing) · [What a host repository must provide](#what-a-host-repository-must-provide) · [Calling it from another skill](#calling-it-from-another-skill) · [Degradation when a dependency is missing](#degradation-when-a-dependency-is-missing) · [Attaching self-play beneath another ceremony](#attaching-self-play-beneath-another-ceremony)
+
 A skill is a specialized tool that can also be attached to other tools. The
 harness is the main tool; skills are sub-tools. That makes this an interface
 document rather than a metaphor: what a host repository must supply, what a
@@ -8,13 +10,8 @@ piece is absent.
 
 ## Installing
 
-```bash
-git clone https://github.com/OpenCnid/self-play.git
-cp -r self-play/skills/self-play ~/.claude/skills/
-```
-
-The skill triggers on its own once installed. Nothing else in this repository
-needs to be present for it to fire.
+Installed by the Lexideck Dovetail plugin; see the README Quick start. The skill
+triggers on its own once installed.
 
 ## What a host repository must provide
 
@@ -44,6 +41,7 @@ hunch installed as a standing answer.
 target:      {The_Artifact_Under_Search_At_A_Real_Address_Never_A_Described_Scenario}
 question:    {The_Open_Question_Whose_Answer_Is_Not_Entailed_By_The_Design}
 prediction:  {The_Callers_Pre_Registered_Forecast_Held_Out_Of_Every_Player_Prompt}
+stake:       {The_Outcome_The_Caller_Wants_And_Why_Held_Out_Of_Every_Player_Prompt}
 falsifying_cell:  {Result_That_Shows_The_PREDICTION_Wrong_Whichever_Way_It_Points}
 condemning_cell:  {Result_That_Makes_The_CANDIDATE_Insufficient_However_Good_The_Headline}
 ground:      {Corpus_Or_Artifact_Set_The_Blind_Gatherer_Will_Assemble_Or_Be_Given}
@@ -52,9 +50,9 @@ controls:    {Negative_Case_The_Instrument_Must_Reject} + {Positive_Case_The_Ins
 budget:      {Spawn_Ceiling_And_Spend_Ceiling_Owned_By_The_Caller}
 ```
 
-`prediction` is the parameter that makes this interface unusual: it is passed to
-the skill and passed to **no player**. A caller that cannot keep it out of the
-player prompts has no use for the rest of the interface.
+`prediction` and `stake` are passed to the skill and to **no player**; the judge
+seat is blind to both. A caller that cannot keep them out of the player prompts
+has no use for the rest of the interface.
 
 ### What it hands back
 
@@ -101,13 +99,19 @@ Named by what actually stops working, so a caller can decide whether to proceed.
 | `subagent-composition` | Spawn-gate and isolation-ledger claims lose their source. Compose from § *The players* and treat the ledger as asserted rather than grounded. | Yes, with the weakening disclosed. |
 | `judge-composition` **absent** | The judge seat has no composition method behind it. Compose a thinner one from § *The players*, and **return a verdict rather than a utility score, saying which** — a run without a composed judge has not scored utility however confident its summary reads. | Yes, with the downgrade stated. |
 | `judge-composition` **present but not fully executable** | Its schema selects qualified parameters from four registries. Since 2026-07-31 the skill ships all thirteen records it cites, so every rule cited by number now resolves — but **no enumeration of the registries ships with them**; two illustrative parameter names appear across the whole set. So the protocol is readable and the `select:` field still cannot be filled from the bytes. **Treat this as the row above**: compose a judge seat from § *The players* — blind to the prediction and the stake, scoring utility on the manipulated axis — state that the panel is uncomposed against the registries, and do not invent parameter names to fill a field you cannot check. | Yes, with the downgrade stated. |
-| `spark-steering` | The un-tool has a destination but no construction. Put the held expectation to the collaborator anyway; that is the whole move. | Yes. |
 | A sub-agent spawn facility | Nothing. See the host-requirements table. | No. |
 
 The pattern: the two gate skills are load-bearing for the *act of
 authoring*, and the rest are load-bearing for *grounding claims the skill makes
 about itself*. Missing grounding is disclosed and survivable; a missing gate is
 not.
+
+A held expectation needs no dependency. It goes to the run's pre-registration,
+outside every path a player can read, and the collaborator is asked only when the
+expectation would change what a player is asked to do
+([`SKILL.md`](../../../skills/self-play/SKILL.md) § *The `## Ground` block
+carries relevant context only*). `spark-steering` is not a dependency of
+self-play.
 
 ## Attaching self-play beneath another ceremony
 

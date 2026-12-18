@@ -322,7 +322,7 @@ python scripts/test-hooks.py
 
 [hooks/evidence-first.md](hooks/evidence-first.md) is the exact text the study measured. If you change it, measure again.
 
-History is in [RELEASE-NOTES.md](RELEASE-NOTES.md). The release rules are in [AGENTS.md](AGENTS.md) under Releasing. The first release tag, [`lexideck-dovetail--v0.5.6`](https://github.com/Lexideck-Technologies/lexideck-dovetail/releases/tag/lexideck-dovetail--v0.5.6), was published on 7 December 2026. Installs follow `main` either way. [docs/release-integrity.md](docs/release-integrity.md) says how to verify a tag.
+History is in [RELEASE-NOTES.md](RELEASE-NOTES.md). The release rules are in [docs/release-integrity.md](docs/release-integrity.md). The first release tag, [`lexideck-dovetail--v0.5.6`](https://github.com/Lexideck-Technologies/lexideck-dovetail/releases/tag/lexideck-dovetail--v0.5.6), was published on 7 December 2026. Installs follow `main` either way. [docs/release-integrity.md](docs/release-integrity.md) says how to verify a tag.
 
 ## Credits and licences
 
@@ -330,15 +330,15 @@ Repository prose, scripts and hooks are CC BY 4.0, (c) OpenCnid Labs, with Lexid
 
 | Component | Licence | Credit |
 | --- | --- | --- |
-| better-skill-creator | Apache-2.0, with NOTICE | Derived from Anthropic's skill-creator (anthropics/skills). Modified by the better-skill-creator contributors, as its [NOTICE](skills/better-skill-creator/NOTICE) states; source [cnidrs/better-skill-creator](https://github.com/cnidrs/better-skill-creator). Low-vision viewer palette added in Lexideck Dovetail. |
+| better-skill-creator | Apache-2.0, with NOTICE | Derived from Anthropic's skill-creator (anthropics/skills). Modified by the better-skill-creator contributors, as its [NOTICE](skills/better-skill-creator/NOTICE) states; source [cnidrs/better-skill-creator](https://github.com/cnidrs/better-skill-creator). Low-vision viewer palette added in Lexideck Dovetail. See [CREDITS.md](skills/better-skill-creator/CREDITS.md). |
 | prompt-engineering | CC BY 4.0 | OpenCnid Labs. Method from Matthew Murphy's curriculum "Talking to AIs Effectively". |
 | hypershot-protocol | CC BY 4.0 | Technique by Matthew Murphy, from his Lexideck Prompt Engineering Curriculum. Skill by OpenCnid Labs. See [CREDITS.md](skills/hypershot-protocol/CREDITS.md). |
 | judge-composition | CC BY 4.0; mirrored records MIT | OpenCnid Labs (Cnid). Fork additions by Matthew Murphy with Claude. The mirrored records under `references/` are MIT, from [cnidrs/trellis](https://github.com/cnidrs/trellis). See [LICENSE.md](skills/judge-composition/LICENSE.md) and [CREDITS.md](skills/judge-composition/CREDITS.md). |
-| self-play | CC BY 4.0; mirrored records MIT | OpenCnid Labs. Applies Matthew Murphy's prompt-engineering toolkit and hypershot technique, and his framing of self-play as an AlphaGo-shaped search over text. The four mirrored records under `references/` are MIT, from [cnidrs/trellis](https://github.com/cnidrs/trellis). See [LICENSE.md](skills/self-play/LICENSE.md). |
+| self-play | CC BY 4.0; mirrored records MIT | OpenCnid Labs. Applies Matthew Murphy's prompt-engineering toolkit and hypershot technique, and his framing of self-play as an AlphaGo-shaped search over text. The four mirrored records, now in `docs/self-play/records/`, are MIT, from [cnidrs/trellis](https://github.com/cnidrs/trellis). See [LICENSE.md](skills/self-play/LICENSE.md) and [CREDITS.md](skills/self-play/CREDITS.md). |
 | spark-steering | CC BY 4.0 | OpenCnid Labs. SPARK axes from [arXiv:2508.01581](https://arxiv.org/abs/2508.01581) by David Pearl, Matthew Murphy and James Intriligator. Fork changes in [CREDITS.md](skills/spark-steering/CREDITS.md). |
 | subagent-composition | CC BY 4.0 | OpenCnid Labs. Applies Matthew Murphy's prompt-engineering toolkit and hypershot technique. See [LICENSE.md](skills/subagent-composition/LICENSE.md). |
-| upsum | CC BY 4.0 | OpenCnid Labs. Concept and additions by Matthew Murphy. |
-| project-dev, project-docs | CC BY 4.0 | Matthew Murphy, Lexideck Technologies, written with Claude. |
+| upsum | CC BY 4.0 | OpenCnid Labs. Concept and additions by Matthew Murphy. See [CREDITS.md](skills/upsum/CREDITS.md). |
+| project-dev, project-docs | CC BY 4.0 | Matthew Murphy, Lexideck Technologies, written with Claude. See [CREDITS.md](skills/project-dev/CREDITS.md) and [CREDITS.md](skills/project-docs/CREDITS.md). |
 | `hooks/run-hook.cmd` | MIT | From [obra/superpowers](https://github.com/obra/superpowers) by Jesse Vincent, comments rewritten. |
 
 Dovetail is by [OpenCnid Labs](https://github.com/cnidrs) (Cnid), and seven of the ten skills carry an OpenCnid Labs licence. The folder layout and manifest discovery follow [obra/superpowers](https://github.com/obra/superpowers), and the hook wrapper is taken from it. [docs/provenance.md](docs/provenance.md) lists source repositories and commits.

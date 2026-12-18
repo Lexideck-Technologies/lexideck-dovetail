@@ -10,6 +10,8 @@
 - [Running a skill as a sub-agent](#running-a-skill-as-a-sub-agent)
 - [YAML hazards that cost real time](#yaml-hazards-that-cost-real-time)
 - [Full key reference](#full-key-reference)
+- [Path templating](#path-templating)
+- [Dynamic context](#dynamic-context): a failing command silently aborts the invocation
 
 ---
 
@@ -30,7 +32,7 @@ exactly this reason.
 
 | Target | Recognized keys | Unknown keys | Description cap | `name` ≠ directory |
 |---|---|---|---|---|
-| `claude-code` (default) | 31 documented keys | **ignored**, warning only | 1024 **warning**; 1536 combined with `when_to_use` is a hard limit | warning |
+| `claude-code` (default) | 31 documented keys | **ignored**, warning only | 1024 warning; 1536 combined with `when_to_use` is truncated, not rejected | warning |
 | `portable` (agentskills.io) | 6-key portable set | error | 1024 error | error |
 | `claude-ai` | portable set + `dependencies` | error | **200** error | error |
 
