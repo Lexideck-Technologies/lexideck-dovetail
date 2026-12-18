@@ -1,8 +1,10 @@
 # Decision-rule checks
 
-Moved here from `SKILL.md` § *Step 4: Pre-register, separately* on 7 December 2026, to bring the body back under the ~19,900-character surviving prefix. The body names the four checks and points here. Each check keeps the body's wording, with a label added.
+Used at Step 4, before the run.
 
-Run all four before the run, after naming the dataset that would violate the pre-registered rule.
+**The decision rule must be able to come out the other way.** Name the dataset that would violate the pre-registered rule. If you cannot, the rule describes your design, and meeting it tells you nothing.
+
+Then run all four checks.
 
 1. **Aggregation trap.** Ternary verdicts summed over few seats give small integers, so a rule requiring between-group spread above within-group spread needs every group member on one value. At three members and a two-value range that is near-unreachable, so almost any data passes.
 2. **Detectable separation.** State in advance what separation the design can detect; set run count from that, not cost. If the answer is "none at this n," report the run as descriptive.

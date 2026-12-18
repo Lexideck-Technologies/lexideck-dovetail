@@ -94,7 +94,7 @@ judge-composition's clean-context rules apply as written (anchors gated before r
 - Run every seat, the characterizer and the composer headless with judge-composition's `scripts/seat_run.py`, each in a masked working copy outside the project, with `--project-root` set to the project. Use `--mode compute` only for a seat that must compute, with exact `--allow` commands, and disclose it. In-session subagents remain a fallback; they inherit instruction files from folders they read, so a panel that uses them says so.
 - Probe one seat's context per session before the panel (`run/PROBE.md`), through the same runner.
 - The runner saves the exact prompt bytes and each seat's tool log; `run.json` `outside_paths` is the access check (`run/access_check.md` summarises it).
-- Before the fix round, run judge-composition's `scripts/verdict_filter.py` over each seat's verdicts with `--pool`. Only drawbacks that are paid for and material, with no quote shown to be away from the place it cites, enter the fix round; the demoted ones are listed in `OUTCOME.md` as notes with their reasons.
+- Before the fix round, run judge-composition's `scripts/verdict_filter.py` over each seat's verdicts with `--pool`, and with `--require-rests-on` for panels composed under judge-composition 0.5.12 or later. Only drawbacks that are paid for and material, with no quote shown to be away from the place it cites, enter the fix round; the demoted ones are listed in `OUTCOME.md` as notes with their reasons.
 - Disclose residual contamination in the outcome record, with its direction.
 
 ### Fix round and disposition
