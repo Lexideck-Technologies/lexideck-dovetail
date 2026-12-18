@@ -1,7 +1,17 @@
-# AGENTS.md
+# Upstream AGENTS.md: self-play
 
-> Instructions for AI agents working in or consuming this repository. Human?
-> The upstream [README](https://github.com/cnidrs/self-play/blob/main/README.md) is friendlier, and has pictures.
+> Record, not instructions. This is the `AGENTS.md` of
+> [cnidrs/self-play](https://github.com/cnidrs/self-play) at commit `492a29c`,
+> kept as the record of how that repository was run. It does not govern work in
+> Lexideck Dovetail; the root [`AGENTS.md`](../../AGENTS.md) does. Its relative
+> links follow the upstream layout and do not resolve here. In this repository
+> `docs/self-play/vendor/` is a frozen snapshot taken at `492a29c`: it is never
+> regenerated or edited, so the vendored-copy rule below does not apply here.
+>
+> Original header: "Instructions for AI agents working in or consuming this
+> repository. Human? The upstream
+> [README](https://github.com/cnidrs/self-play/blob/main/README.md) is
+> friendlier, and has pictures."
 
 ## What this repo is
 

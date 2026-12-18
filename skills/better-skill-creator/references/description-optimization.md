@@ -75,11 +75,9 @@ Bad queries produce a confidently wrong description, so this step earns its time
 2. Substitute the placeholders: `__EVAL_DATA_PLACEHOLDER__` (the JSON array, unquoted — it's a JS
    assignment), `__SKILL_NAME_PLACEHOLDER__`, `__SKILL_DESCRIPTION_PLACEHOLDER__`.
 
-   **All three placeholders need escaping — there is no safe one.** The data block needs script-literal
+   **All three placeholders need escaping; there is no safe one.** The data block needs script-literal
    escaping or a query containing `</script>` ends the block early. The name and description land in
-   HTML and need HTML escaping — and the description is *the field most likely to contain markup*,
-   since reviewing descriptions is what this page is for. Escaping only the one that looks dangerous
-   is how this went wrong the first time.
+   HTML and need HTML escaping, and the description is the field most likely to contain markup.
 
    ```python
    from pathlib import Path
@@ -120,14 +118,10 @@ python -m scripts.run_loop \
 ```
 
 **Decide the cost before you start, because the defaults will stop you.** The obvious settings — 20
-queries × 3 runs × 5 iterations — are 300 probes. Measured, that is roughly **$123 on Opus, $27 on
-Sonnet, $6 on Haiku** — figures taken before `--permission-mode` had a default, and not re-measured
-since. The loop projects this and refuses above `--max-cost` (default `10.0`) rather
-than discovering it halfway through, so the full-fat invocation does not run as written unless you
-raise the cap deliberately.
-
-That refusal is the feature. This loop is a genuinely effective way to consume someone's entire quota
-while they are not watching. Show them the projection and let them pick:
+queries × 3 runs × 5 iterations — are 300 probes, measured at roughly **$123 on Opus, $27 on Sonnet, $6 on
+Haiku**. The loop projects the cost and refuses above `--max-cost` (default `10.0`), so the full
+invocation does not run as written unless you raise the cap deliberately. Show the person the
+projection and let them pick:
 
 - **Cut the probe count first.** `--runs-per-query 2` and `--max-iterations 3` costs a third as much
   and usually finds the same wins. Sampling more than twice per query buys precision you rarely need
@@ -146,24 +140,17 @@ score, so a description that only helps on the tuning queries is rejected.
 Run it in the background and check in periodically with where it's up to and what the scores look
 like.
 
-**Each probe runs in its own temporary project root.** This matters more than it sounds: an earlier
-version registered its probes in whatever `.claude/` directory it found by walking upward — which
-could be the person's project, their home directory, or a drive root — leaving files behind and
-letting concurrent sessions see them. Isolation also fixed a measurement problem, because probes
-sharing one directory saw each other's entries and scored each other's skills.
+**Each probe runs in its own temporary project root**, so probes leave nothing in the person's
+directories and cannot see each other's skills.
 
-**A temp root bounds where a session runs, not what it may do — `--permission-mode` is the half that
+**A temp root bounds where a session runs, not what it may do; `--permission-mode` is the half that
 does.** Every session this tool launches, probes and the improvement call alike, is driven by text
 that arrived with the skill: the eval set's queries and the SKILL.md body under test. `--permission-mode`
-defaults to `dontAsk`, which the CLI documents as auto-denying any call the session was not
-pre-approved for, and as never waiting for an answer nobody is there to give. What this repository
-does is pass that flag; what the mode then does is documented behaviour, quoted from
-[the permission-modes page](https://code.claude.com/docs/en/permission-modes.md) and not measured here.
-To hand those sessions this machine's permission settings instead, pass `--permission-mode inherit`
-**and** `--allow-host-permissions`; the mode alone is refused before anything is spent, and the opt-in
-alone changes nothing. The same opt-in is what unlocks `acceptEdits`, `auto`, `bypassPermissions` and
-`plan`, several of which hand a session more than inheriting does on a machine whose settings are
-strict.
+defaults to `dontAsk`, which [the permission-modes page](https://code.claude.com/docs/en/permission-modes.md)
+documents as auto-denying any call the session was not pre-approved for and never waiting for an
+answer. `dontAsk`, `default` and `manual` run without opt-in. `inherit` (this machine's permission
+settings), `acceptEdits`, `auto`, `bypassPermissions` and `plan` also need `--allow-host-permissions`;
+the mode alone is refused before anything is spent, and the opt-in alone changes nothing.
 
 Two things worth knowing rather than finding out:
 
@@ -172,14 +159,14 @@ Two things worth knowing rather than finding out:
   classifier-approved commands when auto mode is available", and plan mode's blocks are not enforced
   in sessions where bypass permissions are available. It needs `--allow-host-permissions` like the rest.
 - **A mode changes model behaviour, so it changes the measurement.** Scores are comparable only across
-  runs made under the same mode. Numbers recorded here and in `scripts/run_eval.py` predate this
-  default and were taken with no `--permission-mode` at all; they have not been re-measured, because
-  re-measuring them means paying for the runs. Treat them as the old regime's figures.
+  runs made under the same mode. The cost figures above and the numbers in `scripts/run_eval.py` were
+  taken with no `--permission-mode` at all and have not been re-measured under `dontAsk`; say so
+  when you quote them.
 
 ## When a run measures nothing
 
-Three conditions silently distort this measurement, and all three are now detected and reported in
-`harness_health` — check it before believing any score.
+Three conditions silently distort this measurement. `harness_health` reports all three: check it
+before believing any score.
 
 **The probe never registered.** If the temporary command file wasn't picked up, there was nothing to
 trigger and every query scores as a non-trigger. `clone_registered` tells you whether it appeared.

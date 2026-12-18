@@ -1,5 +1,15 @@
 # probes/
 
+Contents:
+- [What it asks](#what-it-asks)
+- [What's here](#whats-here)
+- [Why these are not in .claude/agents/](#why-these-are-not-in-claudeagents)
+- [Reading the matrix](#reading-the-matrix)
+- [Adding a probe](#adding-a-probe)
+- [Known confound in arm D](#known-confound-in-arm-d)
+- [What has been run](#what-has-been-run)
+- [Not probed](#not-probed)
+
 A channel audit for the clean room.
 
 ```bash

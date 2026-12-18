@@ -741,7 +741,7 @@ fi
 # It is the reachable half of that bug, too. The uncommitted case needs somebody
 # mid-edit; this one needs only a clone that fetched, and
 # `bash scripts/check-release.sh <tag>` from a working clone is the documented
-# way to verify a published release (AGENTS.md, "Releasing").
+# way to verify a published release (docs/release-integrity.md, "Releasing").
 #
 # No new fixture state: the control just above committed the 9.9.9 bump and left
 # `main`, `origin/main` and the checkout sitting on it, which is that moved-on
@@ -1701,7 +1701,7 @@ fi
 # CI never meets it: `release.yml` runs `git fetch --no-tags origin
 # +main:refs/remotes/origin/main` before either mode, so the remote-tracking ref
 # is always there. This is the local and hand-run path, which is also the one
-# AGENTS.md documents as the way to verify a release.
+# docs/release-integrity.md documents as the way to verify a release.
 #
 # Nothing here deletes `refs/heads/main` as well — that state (no `main` ref at
 # all) is a FAIL the gate has always given, and it is not what this is about.

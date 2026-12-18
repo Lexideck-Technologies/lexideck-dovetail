@@ -19,9 +19,11 @@
 # creation to this workflow's identity, and it is configured in settings rather
 # than committed. `.github/rulesets/dovetail-release-tags.json` is that ruleset
 # as a file -- reviewable here, imported there, read by GitHub from neither.
-# See AGENTS.md. Until it is imported, this is the tidy route rather than the
-# only one, and `release.yml` remains the thing that notices a tag that came
-# from somewhere else.
+# It is live as ruleset id 28907179, and its one bypass actor is the repository
+# Admin role. This workflow's identity is not on that list, so until a
+# publishing App is added to it, an admin cuts each release by hand and
+# `release.yml` remains the thing that notices a tag that came from somewhere
+# else. See docs/release-integrity.md, section 3.
 #
 # One hazard this file cannot close from inside itself, named here because it
 # is the one that would otherwise be discovered late. `workflow_dispatch` takes
@@ -152,7 +154,7 @@ jobs:
     # somebody configures it. An environment with no protection rules is created
     # on first use and approves instantly; adding required reviewers to it is
     # what turns `publish` into something a second person agrees to. That is a
-    # settings change, not a commit -- see AGENTS.md.
+    # settings change, not a commit -- see docs/release-integrity.md.
     environment: release
 
     # `contents: write` creates the tag object, the ref, and the release, and

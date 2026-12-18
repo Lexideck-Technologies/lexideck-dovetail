@@ -1,7 +1,18 @@
-# AGENTS.md
+# Upstream AGENTS.md: subagent-composition
 
-> Instructions for AI agents working in or consuming this repository. Human?
-> The upstream [README](https://github.com/cnidrs/subagent-composition/blob/main/README.md) is friendlier, and has pictures.
+> Record, not instructions. This is the `AGENTS.md` of
+> [cnidrs/subagent-composition](https://github.com/cnidrs/subagent-composition)
+> at commit `ea778ec`, kept as the record of how that repository was run. It
+> does not govern work in Lexideck Dovetail; the root
+> [`AGENTS.md`](../../AGENTS.md) does. Its relative links follow the upstream
+> layout and do not resolve here. Its rule that `hooks/hooks.json` is the only
+> executed file was true upstream; here the root `hooks/` also runs bash and
+> Python.
+>
+> Original header: "Instructions for AI agents working in or consuming this
+> repository. Human? The upstream
+> [README](https://github.com/cnidrs/subagent-composition/blob/main/README.md) is
+> friendlier, and has pictures."
 
 ## What this repo is
 

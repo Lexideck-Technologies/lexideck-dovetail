@@ -1,16 +1,241 @@
 # Release integrity
 
-`AGENTS.md` "Releasing" is the authority on *whether a release should happen*:
-the six checks, the two modes, which commit each one grades, and why the tag is
-created after them rather than graded once it has shipped. This document is
-about the layer underneath that question — *what a person who received a release
-can establish about it*, and by what — and it does not restate the gate. Where
-the two meet, this links rather than repeats.
+Contents:
+- [Releasing](#releasing): the release check, publishing, the publishing identity
+- [Branch settings](#branch-settings)
+- [Supply chain](#supply-chain)
+- [The three states](#the-three-states-and-why-the-distinction-is-the-whole-subject)
+- [What is established today](#what-is-established-today)
+- [1. Signed-tag verification](#1-signed-tag-verification)
+- [2. Checksums, SBOM and provenance artifacts](#2-checksums-sbom-and-provenance-artifacts)
+- [3. The GitHub ruleset](#3-the-github-ruleset-for-lexideck-dovetail--v-tags)
+- [4. Branch protection is not tag protection](#4-branch-protection-is-not-tag-protection)
+- [5. The publishing identity and its minimum permissions](#5-the-publishing-identity-and-its-minimum-permissions)
+- [Verifying a release you received](#verifying-a-release-you-received)
+- [What this cannot establish](#what-this-cannot-establish)
+
+This document holds the release rules (moved from the root `AGENTS.md` on
+18 December 2026): whether a release should happen, how it is cut, and what a
+person who received a release can establish about it.
 
 Not to be confused with [`docs/provenance.md`](provenance.md), which records
 where each skill's source repository was and at which commit its content
 arrived. That is provenance in the archival sense. This is provenance in the
 supply-chain sense: signatures, digests and attestations over what ships.
+
+## Releasing
+
+**State on 7 December 2026:** the first release, `lexideck-dovetail--v0.5.6`, was published
+on 7 December 2026. An admin ran `scripts/publish-release.sh --publish` from a
+local checkout of `main`; the gate passed, and the tag is annotated and unsigned.
+`release.yml` ran on the tag and passed. `release-publish.yml` has not run: no
+publishing App and no `release` environment exist, so an admin cuts each release
+the same way. Installs follow `main` either way; a tag names a version people can
+cite and verify. The rules below govern every tag.
+
+`.version-bump.json` names every place the version is written, and
+`scripts/bump-version.sh` moves them together; `--check` exits non-zero when they
+disagree. The marketplace entry carries `strict: true`, and `claude plugin tag`
+refuses to tag when `plugin.json` and the marketplace entry disagree. Add an
+entry to `RELEASE-NOTES.md`, then release a commit that is already `main`'s tip.
+
+### The release check
+
+Run `bash scripts/check-release.sh` before a release and read what it says. It
+asks six things:
+
+1. the manifests agree with each other;
+2. the pack name and version (the tag's, or in HEAD mode the version HEAD would
+   ship) match the commit's manifests;
+3. the marketplace entry's source is `./`, so it installs this repository;
+4. `RELEASE-NOTES.md` has an entry for the version;
+5. the commit is on `main` (in HEAD mode, *is* `main`'s tip);
+6. `checks` concluded success **on that exact SHA**. The script asks the Actions
+   API for every run on the SHA and counts those whose conclusion is success,
+   because a run's `status` can lag behind its conclusion.
+
+`.github/workflows/release.yml` asks them again when a tag is pushed. Check 6 is
+why the script exists: `checks.yml` runs on commits, so a tag can point at a
+commit whose fixes landed later.
+
+**Two modes.** With no tag named, or with `--head`, it grades `git rev-parse
+HEAD` and requires HEAD to be `main`'s tip. It also fails if the version HEAD
+would ship is already tagged, because a version ships once and the repair is a
+bump. When the clone holds no release tags at all, it asks origin with
+`git ls-remote`: none there means this is the first release, and a tag there
+that the clone has not fetched is a SKIP, fatal under `--strict`. Name a tag and it grades that tag's commit and requires only that the
+commit is on `main`; it exits 2 when this clone has no ref for the tag, rather
+than grading HEAD under the tag's name.
+
+**It needs tags and a current `main`.** The already-released check reads
+`refs/tags/`, so a `--depth 1` or `--no-tags` clone reports that it could not
+run rather than passing. The check prefers `refs/remotes/origin/main`; with only
+a local `main`, it prints a SKIP above the verdict, and `--strict` makes that
+fatal. Fetch first. `release.yml` keeps `fetch-depth: 0` and fetches `main`
+before either mode, and `test-release-check.sh` asserts it does.
+
+**It grades the commit, not the working tree.** The version-bearing files come
+out of the commit through `git show`, and a run with uncommitted changes says so
+above the checks. Every object is confirmed a blob with `git cat-file -t` before
+its bytes are read. `.version-bump.json` is read from the commit too, which makes
+the commit an input:
+
+- each listed path must be relative, normalised and free of `..` before
+  anything is opened;
+- `scripts/bump-version.sh` is refused by name as a listed path, and the
+  checkout's copy is placed into the snapshot last, so the gate never runs a
+  script out of the tagged commit;
+- the list must cover a floor of three `<path> <field>` pairs written into
+  `check-release.sh`, so a commit cannot narrow what it is graded on.
+
+Two reads from the checkout remain, on purpose: the pack name used to parse the
+tag's shape, and `scripts/bump-version.sh` itself. So check 1's verdict depends
+on the checkout's tooling. If you change how `bump-version.sh` finds its root,
+check that check 1 still grades the commit.
+
+`plugins[0].name` in the marketplace entry is not compared against anything
+here; `claude plugin tag` checks it against `plugin.json`.
+
+**The tag name is input.** A tag must read
+`lexideck-dovetail--v<major>.<minor>.<patch>`, optionally `-<prerelease>`;
+anything else exits 2 before a manifest is opened. `release.yml` hands the tag to
+the script through `env: RELEASE_TAG` and expands it quoted, because `${{ }}`
+inside a `run:` body is substituted into the shell source before bash parses it.
+`release.yml` picks its mode from `github.event_name`, not `ref_type`, because a
+dispatch launched from a tag ref also reports `ref_type: tag`.
+
+`scripts/test-release-check.sh` holds all of this in place in throwaway
+repositories, including a commit whose `.version-bump.json` lists a path
+outside the snapshot, with a canary that must stay byte-identical. It runs in
+`checks`; if you add a workflow, it also tells you whether a `run:` body reads
+an attacker-nameable context.
+
+### Publishing
+
+`release.yml` runs on `push: tags`, so the tag is public before the run starts.
+It audits and cannot prevent a bad tag, and it keeps `contents: read` so it can
+never delete a tag somebody may already have installed.
+
+The tag is made by `.github/workflows/release-publish.yml`, which only a person
+can start. It takes a full 40-character commit SHA, the version that commit
+ships, and a confirmation that defaults to `dry-run`.
+`scripts/publish-release.sh` calls the six checks before it writes anything.
+Run by hand with `--dry-run`, it writes nothing and reports what would ship.
+
+- **The version is typed twice on purpose.** Every other fact is read from the
+  commit, so naming the wrong commit gets a coherent answer about the wrong
+  release. The typed version is the one assertion the commit can contradict.
+  The SHA is never a ref name, because `main` can move between the steps.
+- **The commit must be `origin/main`'s tip.** A candidate approved while it was
+  the tip is refused once `main` moves; re-dispatch rather than loosen the
+  check. A commit that is the default branch's tip also cannot differ from it
+  under `.github/workflows/`.
+- **Two jobs, split on permission.** `validate` holds `contents: read` and
+  `actions: read` and runs the mode that cannot write. `publish` adds
+  `contents: write` and re-runs every check, because `main` can move during the
+  approval between them.
+- **The tag is annotated, in three calls:** the tag object, then the ref, then
+  the release. `check-release.sh` resolves through the tag object, so a
+  lightweight tag would change what it reads. The release object comes last, so
+  a failure never announces a tag that does not exist.
+- **A published tag is never moved.** When it is wrong, the fix is a new version.
+
+### The publishing identity and the release environment
+
+**The publishing identity should be a GitHub App.** Whether the Actions app can
+be granted ruleset bypass is not documented, so the workflow does not depend on
+it. Set the repository variable `RELEASE_BOT_APP_ID` and the secret
+`RELEASE_BOT_PRIVATE_KEY`, and it publishes as an App that can be named in the
+bypass list; leave them unset and it publishes as `github.token`. A tag pushed
+with `GITHUB_TOKEN` does not trigger `push` workflows, so `release.yml` would not
+audit it; a tag pushed with an App token does. Neither the variable nor the
+secret was set on 7 December 2026.
+
+**That key belongs in an environment secret.** The publish job names the
+`release` environment. `workflow_dispatch` runs the copy of the workflow on the
+dispatched ref, so a branch carrying a gutted `release-publish.yml` could read a
+repository secret. An environment secret is reachable only from a job naming
+that environment, and only from a ref the environment's deployment rule allows.
+Create the `release` environment, limit it to `main`, and add required
+reviewers so a publish needs a second person. No `release` environment exists
+yet; GitHub creates one with no protection rules, which approves instantly, the
+first time a job names it.
+
+### What tags do not govern
+
+The README's install route adds the marketplace
+with no `#ref`, and a marketplace source of `./` resolves the default branch. So
+that route receives `main`'s tip and consults no tag, even after tags exist.
+The rules above govern the routes that resolve tags: a dependency range against
+`lexideck-dovetail--v*`, or a source pinned with `#ref`.
+
+## Branch settings
+
+Branch protection on `main`, set 7 December 2026:
+
+- Every change goes through a pull request. No approving review is required.
+- Both `checks` legs, `ubuntu-latest` and `windows-latest`, must pass, and the
+  branch must be up to date with `main` before it merges. If `main` moves first,
+  update the branch and wait for a new run.
+- Admins are held to the same rules.
+- Force-pushes to `main` and deleting `main` are refused.
+- Squash, merge-commit and rebase merges are all allowed, and auto-merge is off.
+  Pull requests so far have landed as merge commits.
+
+`checks` runs on every pull request, on every push to `main`, and on demand. The
+push-to-`main` run reports only after a change has landed.
+
+Read the live settings with
+`gh api repos/Lexideck-Technologies/lexideck-dovetail/branches/main/protection`.
+
+Branch protection on `main` does not protect tags, and the tag ruleset does not
+protect `main`. Each needs its own setting.
+
+## Supply chain
+
+Two things run here that nobody in this repository wrote: the actions the
+workflows call, and the distributions they install.
+`scripts/check-supply-chain.sh` checks both, and `checks` runs it on both legs.
+
+**Every `uses:` names a commit, and a trailing comment says which release that
+commit was.** A major tag is a pointer its owner can force-move, so `@v7` means
+whatever the tag resolves to when the runner asks. The comment is half the pin
+and is checked too: a bare SHA cannot be audited without cloning upstream.
+Re-check one with `gh api repos/<owner>/<repo>/git/ref/tags/<tag>`. The pins on
+18 December 2026: `actions/checkout` v7.0.1, `actions/setup-python` v7.0.0,
+`actions/create-github-app-token` v2.2.2. That last one is the end of its line
+(its current major is v3), so moving it is a deliberate decision, not a bump.
+
+Pinning moves the trust from "the tag owner will not repoint this" to "the
+commit named here was read once". It does not prove the pinned commit is benign
+or that the actions it calls are pinned in turn.
+
+**`persist-credentials: false` where nothing needs the credential, which today
+is `checks.yml` alone.** That job runs shell and Python out of a pull request's
+head, and every `git` call in it is local or runs against a fixture under
+`$TMPDIR`. The release checkouts keep their credential: each runs
+`git fetch origin`, and `publish-release.sh` asks `git ls-remote` whether a tag
+is already published. Those work anonymously only while the repository is
+public, and a release gate should not depend on that.
+
+**Every distribution is declared in a requirements file with a floor, and none
+is named on a pip command line.** The floor is a floor and not a range because
+`skills/better-skill-creator/requirements.txt` ships: `install.sh` copies it
+into `~/.claude/skills/`, and a ceiling would narrow what a user's machine may
+already satisfy. `PyYAML>=5.4` because 5.4 is the highest version a published
+advisory names as fixed; the code itself needs 5.1, and its one `yaml.load`
+passes a `SafeLoader` subclass, so none of those advisories is reachable from
+this package. The raise protects the machine it lands on.
+
+The check finds the requirements files the workflows install from, follows `-r`
+includes out of them, and then adds anything tracked that looks like a
+requirements file, so a file with an unusual name cannot carry an unbounded pin
+past it.
+
+Not covered: `skills/upsum/scripts/checks.py` imports `yaml` behind a
+`try/except ImportError`, and that skill ships no requirements file, so an
+optional dependency is declared nowhere. The check grades declarations that
+exist and cannot see one that was never made.
 
 ## The three states, and why the distinction is the whole subject
 
@@ -149,7 +374,8 @@ in the same job, and never regenerated from a checkout afterwards.
 ## 3. The GitHub ruleset for `lexideck-dovetail--v*` tags
 
 `.github/rulesets/dovetail-release-tags.json` is the ruleset as a reviewable
-file. **GitHub imports that file; it never reads it from this repository.** The
+file: target `tag`, enforcement `active`, `refs/tags/lexideck-dovetail--v*`.
+**GitHub imports that file; it never reads it from this repository.** The
 two stay in step only while somebody re-imports after a change, and nothing in
 CI can detect divergence — `scripts/test-release-publish.sh` checks the file's
 own bytes against this pack's name, which proves the document is self-consistent
@@ -208,7 +434,7 @@ have either without the other.
 
 | | protects | against | where configured |
 |---|---|---|---|
-| branch protection | `main` | merging work the checks did not run on | repository settings; set on `main` since 7 December 2026 (pull request required, both `checks` legs required and up to date, admins included), see `AGENTS.md` "Branch settings" |
+| branch protection | `main` | merging work the checks did not run on | repository settings; set on `main` since 7 December 2026 (pull request required, both `checks` legs required and up to date, admins included), see [Branch settings](#branch-settings) |
 | tag ruleset | `refs/tags/lexideck-dovetail--v*` | a release tag nobody's gate produced | repository settings; file at `.github/rulesets/` |
 
 Branch protection on `main` says nothing about tags: a tag is a pointer and can
@@ -219,13 +445,15 @@ section exists to name.
 
 The one place they meet is the `release` environment's deployment-branch rule,
 which restricts *which ref may dispatch a publish* to `main` — a branch-side
-control that guards a tag-side action. It is described in `AGENTS.md` under the
-environment secret, and it is settings-side like the rest. No `release`
+control that guards a tag-side action. It is described under
+[The publishing identity and the release environment](#the-publishing-identity-and-the-release-environment),
+and it is settings-side like the rest. No `release`
 environment exists in this repository yet.
 
 ## 5. The publishing identity and its minimum permissions
 
-`AGENTS.md` covers why the identity should be a GitHub App and why the key is an
+[The publishing identity and the release environment](#the-publishing-identity-and-the-release-environment)
+covers why the identity should be a GitHub App and why the key is an
 environment secret rather than a repository secret. What belongs here is the
 permission floor, as a thing to check against rather than to reason out again:
 
@@ -278,8 +506,8 @@ Said here rather than found later.
   signature names a key. Binding that key to an identity is what
   `allowed_signers` is for, and until § 1 step 2 lands there is nothing to bind
   against.
-- **What `main` ships to everyone else.** `AGENTS.md` records that the install
-  route the README documents resolves the default branch and consults no tag, so
+- **What `main` ships to everyone else.** [What tags do not govern](#what-tags-do-not-govern)
+  records that the install route the README documents resolves the default branch and consults no tag, so
   every guarantee above governs the routes that *do* resolve tags — a dependency
   range against `lexideck-dovetail--v*`, or a source pinned with `#ref`. A consumer on
   the documented route receives `main`'s tip, and none of this describes it.

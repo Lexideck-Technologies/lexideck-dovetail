@@ -1,5 +1,15 @@
 # Validation status
 
+Contents:
+- [What was run](#what-was-run)
+- [Result](#result)
+- [The result the builder did not design for](#the-result-the-builder-did-not-design-for)
+- [Limits: what this run does not license](#limits--what-this-run-does-not-license)
+- [Independence](#independence)
+- [What is measured today](#what-is-measured-today)
+- [Judge frame study (8 December 2026)](#judge-frame-study-8-december-2026)
+- [The probe that should be run next](#the-probe-that-should-be-run-next)
+
 **State as of 2026-08-01: the pre-registered probe has been run. Both falsifying
 cells are empty.** That is a pass on this probe and it is **not** a general claim
 that the panel works — the run was one item per arm against a coarse

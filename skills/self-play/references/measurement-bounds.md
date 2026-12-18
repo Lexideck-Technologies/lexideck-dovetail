@@ -1,7 +1,18 @@
 # What a self-play run is allowed to measure
 
 Read this before choosing the shape of a run, and again before reporting a
-number. It expands § *When to use — and when not* in `SKILL.md`.
+number. It expands § *When to use, and when not* in `SKILL.md`.
+
+## Contents
+
+- The two legitimate shapes
+- The barred shape, and why
+- The carve-out, at its boundary
+- What a published claim carries
+- Correctness is the whole score
+- When a null becomes a finding
+  - The positive control is not the barred null arm
+- A check is a verification only once it has failed
 
 ## The two legitimate shapes
 
@@ -111,15 +122,10 @@ control exists. An outlier earns belief by reproducing on a re-run.
 This is discipline 6 of `SKILL.md` stated as a reporting rule rather than a
 design rule; they are the same duty read from two ends.
 
-## Provenance
+## A check is a verification only once it has failed
 
-These bounds are the self-play skill's portable, installable measurement
-contract. The requirements a run depends on are stated here in full; the related
-`measurement-and-reporting.md` preserves the detailed rule discussion as a local
-restatement. Neither document needs an external research record or a byte-pinned
-mirror to determine how a self-play run is measured or reported.
-
-The named sections are local navigation labels. They preserve the distinctions
-the skill needs — engineering target versus failure-mode probe, correctness
-versus cost, positive versus negative control, and a verification observed to
-fail — without claiming authority from an unrelated research track.
+A check counts as a verification only after a run of it against planted breakage
+came back red and someone read the result. An argument that the check could fail
+describes the check; it does not verify it. A check that has never been seen to
+fail reports a pass on whatever it is pointed at. Before you trust a pass, know
+what would make it fail and have watched that happen.

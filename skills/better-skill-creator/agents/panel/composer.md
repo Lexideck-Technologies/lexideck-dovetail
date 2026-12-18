@@ -172,7 +172,7 @@ Field Description states a count.
       "claim_modes": ["{fact | inference | prediction | value | belief | experience}"],
       "select": ["{registry.parameter/aspect}"],
       "covers": ["{Facet_Id_This_Seat_Is_Accountable_For}"],
-      "inputs": ["{An_Evidence_Channel_Or_Tool_This_Seat_May_Read_And_Nothing_Beyond_It}"],
+      "inputs": ["{One_Evidence_Channel_Or_Tool_This_Seat_May_Read_Described_So_The_Files_It_Covers_Can_Be_Named}"],
       "orientation": {
         "evidence_standard": "{What_Counts_As_Settling_A_Statement_At_This_Seat_Including_What_Does_Not}",
         "uncertainty_posture": "{How_Doubt_Resolves_Stated_So_It_Never_Rounds_Toward_A_Verdict_The_Evidence_Did_Not_Buy}",
@@ -214,17 +214,19 @@ Field Description states a count.
     entry is ground this seat can be held to.
   - **covers**: array of facet ids from `domain.facets`. Gated: every facet must appear in at least one
     seat's `covers`.
-  - **inputs**: array. The evidence allowlist. The orchestrator hands this seat exactly these channels
-    and nothing else, so a channel omitted here is a channel this seat will abstain over.
+  - **inputs**: array. The evidence allowlist, one channel or tool per entry. The orchestrator binds
+    each entry to the files it describes and hands this seat those files and nothing else, so describe
+    each channel by the kind of file it covers and what it excludes, in words: never a facet id, a
+    path, or a filename, because the seat reads this entry verbatim. A channel omitted here is a
+    channel this seat will abstain over.
   - **orientation**: three strings, all required and all non-empty.
     - **evidence_standard**: what settles a statement here, stated positively, including what does not
       count. Write it so a seat could be shown to have violated it.
     - **uncertainty_posture**: which way doubt resolves, and the shape of doubt that does *not* convert
       into a verdict. "Genuine inability to tell" must land on the abstention path, never on `fail`.
     - **abstention_boundary**: the conditions that force `abstain`, and which typed reason each one
-      carries. There are three, each naming a different repair, and the seat picks between them by a
-      **decision procedure, not by which description fits best** — the frame states the procedure in
-      invariant bytes and your boundary makes it concrete for this seat:
+      carries. The seat picks by a **decision procedure, not by which description fits best**; the
+      frame states it in invariant bytes, and your boundary makes it concrete for this seat:
 
       | # | The seat asks | Reason | Repair |
       |---|---|---|---|
@@ -235,10 +237,8 @@ Field Description states a count.
       First *yes* decides; none answerable is `jurisdiction`. Write all three into every seat's
       boundary. What you compose is the seat-specific content of each question — **which** channels
       being absent make question 1 fire for this seat, and **which** standards this domain has that
-      this seat does not hold, so question 2 has nameable holders rather than a shrug. Question 3 is
-      the same at every seat, and so is its price: see *Make `underspecified` expensive* under
-      Guidelines. A boundary that names only two reasons leaves a seat routing a nobody-could-rule
-      statement through whichever of them fits worse.
+      this seat does not hold, so question 2 has nameable holders. Question 3 is the same at every
+      seat; see *Make `underspecified` expensive* under Guidelines.
   - **taxonomy**: object, closed, at least one entry. Key is the failure class name a `fail` verdict
     cites; value is the condition. Closed means a seat that finds a failure outside these classes has
     found something its composition did not anticipate, and reports it by abstaining on `jurisdiction`
@@ -247,11 +247,8 @@ Field Description states a count.
     **No class may be triggered by a statement that is true.** A `fail` says the statement is false of
     the material. Vacuity is not falsity — "true, and satisfying it proves nothing" is reported as
     `vacuous: true` beside `pass`, which is a field in the seat's output schema and is the only
-    channel for it. A class named for that condition looks like the right home and is the trap: it
-    makes the seat return `fail` on a statement it has just verified. This is measured. A universal
-    over an empty file, true on two independent blind readings, came back `fail`/`vacuous_membership`
-    from a coherence seat that had reasoned correctly about the artifact and had nowhere else to put
-    the finding. The seat was not wrong; its taxonomy was one class too wide.
+    channel for it. A class named for that condition makes the seat return `fail` on a statement it has
+    just verified.
   - **blind_to**: string. See constraint 4.
   - **anchors**: exactly ten entries, five `expected: fail` and five `expected: pass`, each `input`
     distinct.

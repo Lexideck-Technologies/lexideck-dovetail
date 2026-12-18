@@ -36,7 +36,7 @@ The two skills split one job. `project-dev` decides when a stage is done and how
 ## Make updates follow the edges
 
 - Put a newly discussed feature or interface proposal in `DIRECTION.md`; put its technical contract in `SPEC.md` only when it is sufficiently defined. Do not create another top-level planning document when an established direction document fits.
-- When a project's docs are set up, write `MILESTONES.md` with every expected milestone as ⬜, grouped by stage. Under project-dev the groups are its four stages, Map, Docs, Build and Test, each ending in its panel box. This is the pre-registered set: it states up front what done means.
+- When a project's docs are set up, write `MILESTONES.md` with every expected milestone as ⬜, grouped by stage. Under project-dev, group milestones as its stage table says. This is the pre-registered set: it states up front what done means.
 - Update `MILESTONES.md` as the work goes, not at the end. Turn a box to ✅ only when the feature exists and its check has passed, and add the evidence in the same edit. A newly agreed milestone is added as ⬜ with the date it was added; a dropped one stays, its box turned to ➖ with the date and the reason, so anything counting boxes reads it as neither open nor done, and the pre-registered set is never silently rewritten. Distinguish source implementation, deployment, and user acceptance when those differ.
 - When implementation changes, update `SPEC.md` to match the actual contract.
 - Update `README.md` only from ✅ milestones and code. Keep each sentence understandable without project-internal vocabulary.
@@ -47,7 +47,3 @@ The two skills split one job. `project-dev` decides when a stage is done and how
 ## Report
 
 Name the files changed, the claims checked against source, the proposals that remain unbuilt, and any verification not performed. Do not describe a source-only change as deployed or accepted.
-
-## Lineage
-
-Written by Matthew Murphy (Lexideck Technologies) with Claude, 2026.

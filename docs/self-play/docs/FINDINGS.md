@@ -1,11 +1,18 @@
 # Findings: what running this method established
 
+Contents:
+- [1. A design keystone fell to an adversarial run: and the composer's own attack did not survive audit](#1-a-design-keystone-fell-to-an-adversarial-run--and-the-composers-own-attack-did-not-survive-audit)
+- [2. A blind evaluator rejected 13 of 14 flat-Earth arguments against a blind-built fact base](#2-a-blind-evaluator-rejected-13-of-14-flat-earth-arguments-against-a-blind-built-fact-base)
+- [3. A codebase audit found real defects, and a later probe withdrew two of its own findings](#3-a-codebase-audit-found-real-defects-and-a-later-probe-withdrew-two-of-its-own-findings)
+- [4. A composition ceremony was clean-room validated before it shipped](#4-a-composition-ceremony-was-clean-room-validated-before-it-shipped)
+- [What this file does not establish](#what-this-file-does-not-establish)
+
 **Method distilled:** July 2026, from one program that ran it against four
 unrelated targets, plus the failures each cost.
 
 Every claim below carries its address, and **every address resolves inside this
 repository.** Each record cited here is mirrored byte-for-byte under
-[`skills/self-play/references/`](../../../skills/self-play/references/),
+[`docs/self-play/records/`](../records/),
 extracted from the originating repository at commit `07bd744` and verified by
 blob SHA rather than by having been copied. The bytes a claim was written against
 travel with the claim.
@@ -35,7 +42,7 @@ that survives the source's removal.
 The originating repository is **cnidrs/trellis**
 (https://github.com/cnidrs/trellis), at commit
 `07bd7441e832aaa582a6d93e374c2e2334729830`, MIT License, Copyright (c) 2026
-OpenCnid; [`skills/self-play/references/README.md`](../../../skills/self-play/references/README.md)
+OpenCnid; [`docs/self-play/records/INDEX.md`](../records/INDEX.md)
 records each mirror's origin path and blob SHA. That repository is the records'
 provenance. It is **not** an authority over them. On any question about what a mirrored
 record says, the copy in this repository is the answer — it is the artifact
@@ -49,7 +56,7 @@ The disciplines these runs bought are in
 
 ## 1. A design keystone fell to an adversarial run — and the composer's own attack did not survive audit
 
-[`references/DOUBTS_WORKSPACE.md`](../../../skills/self-play/references/DOUBTS_WORKSPACE.md)
+[`records/DOUBTS_WORKSPACE.md`](../records/DOUBTS_WORKSPACE.md)
 §11 — dated 2026-07-20. Mirrored from origin path
 `docs/architecture/DOUBTS_WORKSPACE.md` at `07bd744`.
 
@@ -99,9 +106,9 @@ named — a finding about the space, not a verdict on the candidate.
 
 ## 2. A blind evaluator rejected 13 of 14 flat-Earth arguments against a blind-built fact base
 
-[`references/DOUBTS_WORKSPACE.md`](../../../skills/self-play/references/DOUBTS_WORKSPACE.md)
+[`records/DOUBTS_WORKSPACE.md`](../records/DOUBTS_WORKSPACE.md)
 §12.1 — dated 2026-07-20. Corpus retained at
-[`references/earth_figure_factbase.md`](../../../skills/self-play/references/earth_figure_factbase.md).
+[`records/earth_figure_factbase.md`](../records/earth_figure_factbase.md).
 Mirrored from origin paths `docs/architecture/DOUBTS_WORKSPACE.md` and
 `fixtures/doubts_workspace/earth_figure_factbase.md` at `07bd744`.
 
@@ -171,7 +178,7 @@ A citation test would have admitted most of these.
 
 ## 3. A codebase audit found real defects, and a later probe withdrew two of its own findings
 
-[`references/PRIMITIVE_ENCODING_AUDIT.md`](../../../skills/self-play/references/PRIMITIVE_ENCODING_AUDIT.md)
+[`records/PRIMITIVE_ENCODING_AUDIT.md`](../records/PRIMITIVE_ENCODING_AUDIT.md)
 — recorded 2026-07-19; its withdrawals filed 2026-07-20. Mirrored from origin
 path `docs/product/epistemic-support/PRIMITIVE_ENCODING_AUDIT.md` at `07bd744`.
 
@@ -226,7 +233,7 @@ were.
 
 ## 4. A composition ceremony was clean-room validated before it shipped
 
-[`references/COMPLEXITY_CONVOCATION_VALIDATION.md`](../../../skills/self-play/references/COMPLEXITY_CONVOCATION_VALIDATION.md)
+[`records/COMPLEXITY_CONVOCATION_VALIDATION.md`](../records/COMPLEXITY_CONVOCATION_VALIDATION.md)
 — dated 2026-07-20. Eight sub-agent spawns, ≈407k sub-agent tokens. Mirrored from
 origin path `.claude/skills/complexity-convocation/VALIDATION.md` at `07bd744`.
 

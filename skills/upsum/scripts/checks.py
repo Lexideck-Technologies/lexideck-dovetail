@@ -6,21 +6,24 @@ looking for it. The contract that matters: a check that could not run reports
 UNMEASURED and never "clean". A silent pass and an unrun check look identical
 in a log, and only one of them is evidence.
 
-Where a check ran but could not see everything, it says what it withheld on the
-same line as the verdict. A clean that names its own blind spot cannot be
-misread as coverage.
+Every verdict line names what the check did not look at, so a clean cannot be
+misread as coverage. Two kinds are kept apart. Scope is what the check never
+looks at by design (listed below); it does not change the exit code. Blind is
+what the check needed and could not see (an unreadable file, git output it
+could not parse, PyYAML absent); it does.
 
     python checks.py [repo_root] [--all] [--full]
 
     --all   include archival directories (references/, vendor/, .upsum/, ...)
     --full  print every finding instead of the first 12
 
-Scope, stated because a clean is otherwise easy to over-read: only markdown is
-opened, and fenced blocks are excluded from the prose scan. Defects in source
-files, config, or inside a fenced install command are outside what this sees.
+Scope: only markdown is opened; fenced blocks are excluded from the prose scan;
+archival directories are skipped unless --all; the remote is not contacted, so
+upstream state comes from the local cache. Defects in source files, config, or
+inside a fenced install command are outside what this sees.
 
 Exit code is about measurement integrity, not findings:
-    0  every check ran and saw everything it needed
+    0  every check ran and saw everything in its scope
     1  at least one check could not run, or ran partially blind
     2  the script itself failed
 Findings do not change the exit code. This reports; the human gates.
@@ -88,7 +91,8 @@ class Result:
         self.name = name
         self.findings: list[str] = []
         self.unmeasured: str | None = None
-        self.blind: list[str] = []      # ran, but did not see this
+        self.scope: list[str] = []      # not looked at, by design; exit code unaffected
+        self.blind: list[str] = []      # needed, but could not see; exit code 1
         self.note: str | None = None
         self.counted = 0
 
@@ -99,6 +103,10 @@ class Result:
     def cannot_measure(self, why: str) -> None:
         self.unmeasured = why
 
+    def out_of_scope(self, what: str) -> None:
+        if what not in self.scope:
+            self.scope.append(what)
+
     def withheld(self, what: str) -> None:
         if what not in self.blind:
             self.blind.append(what)
@@ -108,8 +116,10 @@ class Result:
             print(f"  {self.name}: -- UNMEASURED ({self.unmeasured})")
             return
         scope = f"{self.counted} file(s)" if self.counted else "nothing to check"
+        if self.scope:
+            scope += "; " + ", ".join(self.scope)
         if self.blind:
-            scope += "; " + ", ".join(self.blind)
+            scope += "; partly blind: " + ", ".join(self.blind)
         if not self.findings:
             print(f"  {self.name}: clean over {scope}")
             return
@@ -210,7 +220,7 @@ def check_inside_baseball(root: Path, scan_all: bool = False) -> Result:
             continue
         res.counted += 1
         text = strip_fences(raw)
-        if text != raw:
+        if any(FENCE.match(ln) for ln in raw.splitlines()):
             fenced_files += 1   # fenced content excluded from the prose scan
 
         for m in ABSOLUTE_PATH.finditer(text):
@@ -231,11 +241,11 @@ def check_inside_baseball(root: Path, scan_all: bool = False) -> Result:
                 res.find(f"{rel}: link target does not exist -- {href}")
 
     if excluded:
-        res.withheld(f"{excluded} archival excluded")
+        res.out_of_scope(f"{excluded} archival excluded")
     if nonmd:
-        res.withheld(f"{nonmd} non-markdown not opened")
+        res.out_of_scope(f"{nonmd} non-markdown not opened")
     if fenced_files:
-        res.withheld(f"fenced blocks unscanned in {fenced_files}")
+        res.out_of_scope(f"fenced blocks unscanned in {fenced_files}")
     if unreadable:
         res.withheld(f"{unreadable} unreadable")
     if res.counted == 0 and not res.findings:
@@ -301,7 +311,7 @@ def check_repo_state(root: Path) -> Result:
     if c != 0:
         res.find("detached HEAD -- commits here belong to no branch")
 
-    res.withheld("remote not contacted; upstream state is from the local cache")
+    res.out_of_scope("remote not contacted; upstream state is from the local cache")
     return res
 
 
@@ -441,7 +451,7 @@ def main(argv: list[str]) -> int:
     if unmeasured:
         print(f"Did not run: {', '.join(unmeasured)} -- not the same as passing.")
     if partial:
-        print(f"Ran partially blind: {', '.join(partial)} -- see the withheld notes.")
+        print(f"Ran partially blind: {', '.join(partial)} -- see the partly blind notes.")
     return 1 if (unmeasured or partial) else 0
 
 

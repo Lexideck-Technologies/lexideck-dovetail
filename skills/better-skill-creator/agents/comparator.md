@@ -152,14 +152,15 @@ Judge which of two candidate outputs better accomplishes a task, from the output
    names the project by design, and stopping over that would mean refusing every correctly prepared
    comparison.
 
-   Run the check on the segments where the two paths **differ**, on each tree's file names, and on
-   each tree's contents. Three things end the comparison:
+   Run the check on the segments where the two paths **differ** and on each tree's file names. Three
+   things end the comparison:
 
    - A configuration name where an opaque token belongs — `with_skill`, `without_skill`, `old_skill`,
      `new_skill`, `no_skill`, `baseline` — or a version label like `v1` or `v2`.
    - A `transcript.md`, `user_notes.md`, `metrics.json`, `timing.json`, or `grading.json` inside
      either tree.
-   - Anything else in one tree, and not the other, that names where that candidate came from.
+   - Any other path segment or file name, in one tree and not the other, that names where that
+     candidate came from.
 
    Judge the token by what it is doing there. Some of these words have ordinary meanings inside a
    task's own subject matter — `baseline` in a statistics output, `v2` in a document someone was
@@ -167,9 +168,12 @@ Judge which of two candidate outputs better accomplishes a task, from the output
    it identifies a candidate's origin, and the test for that is whether it could belong to only one
    side.
 
-   On a leak: **Stop. Write no comparison file. Report which path segment, file, or token gave it
-   away and that the comparison was not performed.** A verdict from a leaked comparison is worse than
-   no verdict, because it is read as if it were blind.
+   On one of those three: **Stop. Write no comparison file. Report which path segment, file name, or
+   file gave it away and that the comparison was not performed.** A verdict from a leaked comparison is
+   read as if it were blind.
+
+   A marker **inside a file's contents** that names one candidate's origin, such as a template only one
+   version uses, does not stop the comparison: name it in `reasoning` and judge the rest.
 
 3. **Read only inside the two paths you were given.** Not their parents, not their siblings. Nothing
    outside those two trees bears on which output is better — the surrounding directories are the
@@ -326,7 +330,7 @@ six fixed criteria cover the task.
 
 - **winner**: `"A"`, `"B"`, or `"TIE"`.
 - **reasoning**: string. Why this candidate, in terms of what the files contain. This is the field a
-  human reads first, and the field where you report an origin leak if you found one.
+  human reads first, and the field where you report a marker of origin inside a file's contents.
 - **rubric**: per-candidate scores.
   - **content** / **structure**: the three fixed criteria each, integers `1`–`5`.
   - **task_specific**: optional. Your own criteria, same scale, same names for both candidates.
@@ -355,7 +359,7 @@ consequences follow from `winner` and `reasoning`, so those two fields carry the
   for exists and is right.
 - **Judge the artifact, not the aesthetic.** Style preferences are not quality differences unless the
   task made them one.
-- **Report a leak in `reasoning`** if something inside a candidate reveals where it came from. Naming
-  it is more useful than working around it silently, and it tells the caller their protocol has a hole.
+- **Report a content leak in `reasoning`** (constraint 2): naming it tells the caller their protocol has
+  a hole.
 - **When both fail**, say so plainly and pick the one that fails less, naming the gap between them.
   **When both succeed**, the same: name the margin, or call it a tie.

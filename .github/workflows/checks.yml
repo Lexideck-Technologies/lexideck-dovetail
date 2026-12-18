@@ -260,6 +260,13 @@ jobs:
         shell: bash
         run: python skills/judge-composition/scripts/verdict_filter.py --selftest
 
+      # upsum's checks.py exit code tells the reader whether every check measured
+      # its scope. This builds a committed repository in a temporary folder and
+      # checks 0, 1 and 2, and that a file with no fence is not counted as fenced.
+      - name: upsum checks tests
+        shell: bash
+        run: python scripts/test-upsum-checks.py
+
       # `-s tests -t .` rather than a bare `discover`: `tests/` is a package and
       # its modules import siblings as `tests.<name>`, so the top level has to
       # stay the skill root or those imports do not resolve.

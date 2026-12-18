@@ -35,17 +35,12 @@ exactly the four sections rendered from the frame below and nothing else.
 
 5. **Write no `timing` block and no `execution_metrics` block into `grading.json`.** Wall-clock and
    token counts live in `timing.json`, written at the only moment that data exists. Panel telemetry
-   goes to the audit seat, which is the only consumer that can use it. A `timing` block here once took
-   precedence over `timing.json` and closed the only path a token count could travel, and every
-   configuration then reported zero.
+   goes to the audit seat, which is the only consumer that can use it.
 
 6. **A seat return the composition absorbs still reaches the record.** The composed verdict summarizes
-   the seat returns; it does not replace them. On a measured run eleven seats abstained and the
-   composed verdicts carried one — the other ten left no trace, and nothing errored, because
-   absorption is not a malformed file. Abstention exists so a rate can be read against the
-   count of things nobody could rule on, and a record holding only the abstentions that happened to
-   survive composition reports that count as a ninth of itself, confidently. Every seat abstention goes
-   into `expectations[].seatAbstentions` whether or not it reached the item verdict.
+   the seat returns; it does not replace them, and an absorbed abstention leaves no error to notice.
+   Every seat abstention goes into `expectations[].seatAbstentions` whether or not it reached the item
+   verdict.
 </constraints>
 
 ## The frame
@@ -156,43 +151,34 @@ abstains on six of eight statements has told you something; a seat handed only t
 could rule on has told you nothing.
 
 **`<evidence>`, material** — exactly what this seat's `inputs` allowlist names, and nothing beyond it.
-This is the seats' separation made real: the corroboration seat's independence is a fact about which
-bytes it was handed, not a promise it made. Where a channel the allowlist names does not exist for this
-run, omit it silently — its absence is already covered by the closing line, and announcing "there is no
-transcript" is a statement about the run that the seat should reach on its own if it matters.
+The corroboration seat's independence is a fact about which bytes it was handed, not a promise it
+made. Where a channel the allowlist names does not exist for this run, omit it silently; the closing
+line already covers its absence.
 
 Mask authorship everywhere. Which configuration produced these files — with the skill, without it, an
 older version — is never a parameter, and directory names are the usual place it leaks.
 
-**Render this with `scripts.render_seats`, never by hand.** Two runs were rendered by hand against the
-paragraph above and both handed a byte-identical `<evidence>` block to all three seats — every path to
-everyone, closed by a sentence saying each seat's allowlist governed which of them it could read. That
-converts the allowlist back into a promise, and it puts an instruction inside the one section
-`<identity>` tells the seat is never instruction. The breach was demonstrable: run 1's grounding
-`inputs` declared the producing agent's prose note *withheld from this seat by design*, the note files
-sat in the directories it was pointed at, and its return cited one of them. The orchestrator who did
-that was following this paragraph and got it wrong anyway — which is the argument that put the
-instantiation gates in `gate_panel.py` rather than in prose, and it applies here identically.
+**Render with `scripts.render_seats`, never by hand.** A hand-rendered prompt that hands every seat
+every path and asks each to respect its allowlist turns separation back into a promise and puts an
+instruction inside `<evidence>`. The renderer gives each seat individual files, never a directory.
 
 ```
 python -m scripts.render_seats <composition> --evals <evals.json> \
     --material <material.json> --out <dir>
 ```
 
-`--material` is a manifest **you** write. It binds each seat's `inputs` entries — prose the composer
-wrote at runtime — to concrete paths, because nothing machine-readable in the composition does, and a
-mapping guessed at render time is the defect wearing a smaller hat. `--emit-manifest-template` writes
-the skeleton: every entry quoted verbatim so nobody re-types one, every binding empty so nobody renders
-against a guess. The renderer refuses — non-zero, having written nothing — on an entry bound to no
-channel, an entry whose quoted text has drifted from the composition's, two channels colliding on a
-path without declaring it, a channel that matches nothing anywhere, a seat admitting no path, or an
-admitted path carrying a configuration name. There is no fallback to handing every seat everything,
-because that fallback *is* the defect.
+`--material` is a manifest **you** write, because nothing machine-readable in the composition maps an
+`inputs` entry to files. Start from `--emit-manifest-template <path>`, which quotes every entry
+verbatim and leaves every binding empty. Fill it by this rule: bind each `inputs` entry to the files
+that entry describes and no others; declare a file two entries both describe as an overlap; never bind a file
+the entry says the seat may not see. The schema and every refusal are in `references/schemas.md` §13.
+The renderer refuses, non-zero and having written nothing, on any unbound entry, drifted entry text,
+undeclared overlap, empty channel, seat admitting no path, or admitted path carrying a configuration
+name. There is no fallback to handing every seat everything.
 
-It writes `render_manifest.json` beside the prompts, naming per seat every path admitted and every path
-withheld, and the SHA-256 of each of the four sections. That is what makes a seat's independence
-checkable from the record rather than from anyone's word: `<identity>` and `<output_schema>` carry one
-digest across every seat, and `<evidence>` carries a different one wherever the allowlists differ.
+It writes `render_manifest.json` beside the prompts, naming per seat every path admitted and withheld
+and the SHA-256 of each of the four sections. `<identity>` and `<output_schema>` carry one digest
+across every seat; `<evidence>` carries a different one wherever the allowlists differ.
 
 **`<output_schema>`** — verbatim. `failClass` is non-null exactly when `verdict` is `fail`;
 `abstainReason` is non-null exactly when `verdict` is `abstain`; `vacuous` is `true` only when
@@ -201,36 +187,21 @@ digest across every seat, and `<evidence>` carries a different one wherever the 
 invented at judging time is a rubric nobody gated.
 
 The glosses on `abstainReason` and on `vacuous` are part of the verbatim block and are not trimmed.
-They are the same bytes for every seat, every run and every skill, so they prime nothing, and each one
-is the only channel its finding has.
-
-Without the `vacuous` gloss the seat has no way to report *"this is true of the artifact, and
-satisfying it proves nothing."* A seat handed that finding and no channel for it does not drop it; it
-routes it through the nearest channel it has, which is `fail`, and returns a false `fail` on a
-literally true statement. That is measured, not hypothesized: a universal over an empty file, true on
-both blind readings, came back `fail`/`vacuous_membership` from the seat whose composed subject matter
-explicitly includes *universals an empty artifact satisfies*. The composer was right to give that seat
-the question. The frame was wrong to leave it one verdict short of being able to answer.
-
-The `abstainReason` gloss carries the bar for `underspecified`, and the bar is what the bytes are for.
-The reason itself has to exist — a statement no judge could rule on, filed as `evidence`, sends
-someone to capture a transcript that would not have helped, and filed as `jurisdiction` sends them to
-recompose a panel that was fine. But it is also the only one of the three that locates the defect
-outside the panel, which makes it the cheapest thing a tired seat can write. Naming the open term is
-the price, and it is stated in the same invariant bytes as the reason so that no seat receives one
-without the other.
+They are the same bytes for every seat, so they prime nothing. Without the `vacuous` gloss a seat
+routes "true, and proving nothing" through `fail`; without the `abstainReason` gloss `underspecified`
+loses the price of quoting its open term.
 
 ## What you do with the returns
 
 ### Compose by the gates, never by average or majority
 
-Per item, over the three seat verdicts. **The gates are ordered and the order is load-bearing** — the
-first one that matches decides, and gate 2 sits above gate 3 for the reason written under the table.
+Per item, over the three seat verdicts. **The gates are ordered**: the first one that matches
+decides.
 
 | # | Pattern across the three seats | Item verdict | Reason |
 |---|---|---|---|
-| 0 | Two seats sharing declared ground disagree there | resolve by that pair's `gluing_rule` first, then run the gates over the resolved verdicts; if the rule does not decide, `abstain` / `evidence` | Never blend. Record it as a withheld conflict naming both seats, and carry it into the audit's input. Gluing decides *what the seat verdicts are*, so it runs before anything counts them. |
-| 1 | Any seat returns `fail` | `fail` | A doubt that cites facts stands. A pass elsewhere is the other seat reporting that its own question is satisfied — that is not a rebuttal, and averaging it away is exactly how a surface-compliant output passes. |
+| 0 | Two seats sharing declared ground disagree there | resolve by that pair's `gluing_rule` first, then run the gates over the resolved verdicts; if the rule does not decide, `abstain` / `jurisdiction`, and recompose or reassign | Never blend. Record it as a withheld conflict naming both seats, and carry it into the disposition. Gluing decides *what the seat verdicts are*, so it runs before anything counts them. A rule that cannot decide is a composition defect, not missing material. |
+| 1 | Any seat returns `fail` | `fail` | A doubt that cites facts stands. A pass elsewhere is the other seat reporting that its own question is satisfied — that is not a rebuttal. |
 | 2 | No `fail`, and **two or more seats `abstain`** | `abstain` | The deciding question was mostly unowned. One seat's `pass` on its own question is not a resolution of the item. |
 | 3 | No `fail`, at most one seat `abstain`, at least one `pass` | `pass` | A seat with jurisdiction and evidence ruled, and the seat beside it either agreed or was the cover working as composed. |
 
@@ -242,71 +213,17 @@ The composed `abstainReason` at gate 2 is the **first** of these any abstaining 
 | 2 | `underspecified` | no judge, with any evidence, could rule — the statement names no property | rewrite the assertion |
 | 3 | `jurisdiction` | nobody on the panel had standing | reassign the judge; disclose the item as untestable as composed |
 
-**That order is not a separate rule to remember. It is the seats' own three questions, run once more
-over what the panel returned.** A seat answers *is something missing / does a standard exist elsewhere
-/ can I quote the open term* about itself; the composition asks the same three about the panel, and
-takes the first that any seat answered *yes* to. One rule at both scales, which is why it does not
-drift.
-
-`evidence` outranks both because question 1 is answered by a seat *about itself*: it had standing, and
-it can name the artifact that would have settled the item. That claim also contradicts
-`underspecified` outright — a statement one seat says an artifact would settle is not one no judge with
-any evidence could rule on — so on that split the panel is not choosing a shade, it is choosing
-between two incompatible reports. It takes the checkable one. The repairs fail asymmetrically too:
-supplying an artifact is reversible and self-revealing, since the next run either decides the item or
-abstains again and the record says which. Rewriting an assertion is neither — the original wording is
-gone, the rewritten one passes, and nobody learns that the sentence was fine and the transcript was
-merely missing.
-
-`underspecified` outranks `jurisdiction` because a seat reaching it has answered question 3 and named
-the hole, while `jurisdiction` is what the ladder returns when nothing was named. They do not
-conflict: a seat saying "not mine" makes no claim about whether anyone else could rule. So where both
-appear, the composed reason is the one carrying a finding, and `jurisdiction` stays what it is at
-every scale — the answer given when no stronger one was earned.
-
-Each seat's own reason is written verbatim into `seatAbstentions` regardless, so the composed reason
-is a routing decision, never a replacement for what the seats said. A panel that split between
-`jurisdiction` and `underspecified` disagreed about question 2 — whether a standard exists out there
-that someone holds — and that is a disagreement worth reading, not one to average away.
+This is the seats' own three questions run once more over what the panel returned, taking the first
+that any seat answered *yes* to. Each seat's own reason is still written verbatim into
+`seatAbstentions`; the composed reason routes the repair and replaces nothing.
 
 `fail` carries the failing seat's `failClass` and its evidence string into `evidence`. Where more than
-one seat failed, carry each, named by seat — two seats failing for different reasons is a stronger
-finding than either alone and flattening it loses that. A composed `pass` carries `vacuous: true` when
-any passing seat flagged it: one seat seeing the vacuity is enough, because a seat that did not flag
-it either did not hold that question or did not look, and neither is a rebuttal.
+one seat failed, carry each, named by seat. A composed `pass` carries `vacuous: true` when any passing
+seat flagged it.
 
-**Why gate 2 exists, and why it is not a simplification waiting to happen.** Gate 1 already fixes what
-a seat's `pass` means: it is that seat reporting *its own* question satisfied, too narrow to rebut
-another seat's `fail`. Gate 3 has to read `pass` the same way, and once you do, the strength of a lone
-`pass` depends entirely on what the other seats did with the item.
-
-- A `pass` over two other passes: three seats each answered their own question, all three were
-  satisfied, and nobody dissented. The item was looked at from three angles and held on all of them.
-- A `pass` over two abstentions: exactly one seat had standing. The other two looked at the item and
-  said *this is not mine to decide*. Promoting that one answer to the item's verdict silently
-  reclassifies "one seat's narrow question was satisfied" as "the item is fine."
-
-Those two configurations are not the same evidence and must not produce the same byte. The failure is
-measured, not imagined: on a real item two seats abstained on jurisdiction and the third returned
-`pass` while writing, in terms, that the deciding question was not its own — *"whether 'shows'
-survives a default `display: none` is a reading question I have no standing on."* It flagged the
-governing bytes prominently, disclaimed the question, and its `pass` became the item's verdict. The
-item was false. Gate 2 turns that into `abstain`: still wrong about the item, now honest about it,
-and now visible to anyone reading the abstention count.
-
-Measured against ground truth on 15 independently-built items: **false `pass` 1 → 0, and no other item
-moves.** Only the disclaimed item changes verdict.
-
-Gate 2's threshold is the tested one — two abstentions out of the three seats `composer.md` fixes. It
-is *more than one*, not *a majority*: one abstention beside two rulings is the cover working and gate
-3 keeps it a `pass`. If the seat count ever stops being three, this threshold has to be re-measured
-rather than rescaled by proportion, because what it encodes is "at most one seat declined", and that
-was established at three seats and nowhere else.
-
-**Do not replace this with "only the grounding seat may set the verdict."** That rule was proposed,
-tested, and is wrong. On one item grounding abstained on jurisdiction and both other seats correctly
-passed; grounding-only turns a correct `pass` into an `abstain` and scores 12/15 where gate 2 scores
-13/15. The defect is not *which* seat ruled — it is *how many declined*.
+**Gate 2's threshold is two abstentions of the three seats `composer.md` fixes**, measured at three
+seats. If the seat count changes, re-measure it rather than rescale it. **Keep gate 2 as written; do
+not replace it with "only the grounding seat may set the verdict".**
 
 ### Write `grading.json` with ternary verdicts
 
@@ -343,115 +260,58 @@ passed; grounding-only turns a correct `pass` into an `abstain` and scores 12/15
 }
 ```
 
-- There is no `passed` boolean. `verdict` is the single authoritative field, and a boolean beside it
-  would be a second representation of one fact that must agree — a drift surface this codebase has
-  already been burned by.
+- There is no `passed` boolean. `verdict` is the single authoritative field.
 - `abstainReason` is present and non-null when and only when `verdict` is `abstain`.
 - `passed + failed + abstained == total == len(expectations)`.
-- `pass_rate = passed / (passed + failed)`, and is **`null`** when that denominator is zero. A rate over
-  nothing is not zero; an eval whose every expectation abstained has no rate and contributes nothing to
-  a delta.
+- `pass_rate = passed / (passed + failed)`, and is **`null`** when that denominator is zero.
 - The optional blocks keep their existing meaning: `claims` is assembled from the seats' `selfReport`
   returns, `user_notes_summary` from whichever seat's allowlist reached the executor's notes, and
   `eval_feedback` from the audit seat's findings. Omit any block you have nothing substantive for.
 
-**`panel.seats`** — the seat names from `composition.json`, in composition order. Written once because
-it is a fact about the run, not about any expectation. It is what every `seatAbstentions[].seat` is
-checkable against, and it is the denominator for "how many seats ruled on this item" — without it
-`seatAbstentions` is a numerator with nothing under it, and every consumer hardcodes 3.
+**`panel.seats`**: the seat names from `composition.json`, in composition order. Every
+`seatAbstentions[].seat` is checked against it, and it is the denominator for how many seats ruled.
 
 **`expectations[].seatAbstentions`** — **every** seat abstention on that item, whether or not it
-reached the composed verdict. Three entries on an item that composed to `abstain`, two on an item that
-composed to `pass` under gate 2, one on an item that composed to `pass` under gate 3 — all of them are
-written. This is what constraint 6 is about, and it is the only field here that exists because the
-composed verdict is a lossy summary.
+reached the composed verdict (constraint 6).
 
-- **Always emit the key**, as `[]` when no seat abstained. `[]` means nobody abstained; the key
-  *absent* means the writer did not record it. Omitting it when empty collapses those two into one
-  byte and a consumer then reads "not recorded" as zero — the same error as rendering an unknown
-  measurement as `0`.
+- **Always emit the key**, as `[]` when no seat abstained. `[]` means nobody abstained; an absent key
+  means the writer did not record it.
 - `seat` is a name from `panel.seats`. `abstainReason` is that seat's own typed reason, verbatim,
-  never the composed one — a seat that said `underspecified` on an item whose composed reason came out
-  `evidence` is exactly the disagreement worth keeping. That split is where the third reason came
-  from: two independent blind readers of one sixteen-item corpus disagreed on exactly one item, and it
-  was a comparative claim with an undefined term — one ruled it decidable, the other said no judge
-  could reach it. A record that keeps only the composed reason loses the one item that taught the
-  distinction.
-- `evidence` is the abstaining seat's own evidence string. An abstention is a verdict (constraint 4)
-  and a verdict with no evidence is not reviewable.
+  never the composed one.
+- `evidence` is the abstaining seat's own evidence string.
 - Seats that ruled are not listed. `len(panel.seats) - len(seatAbstentions)` is how many seats ruled
-  on the item, which is the distinction the consumer actually needs: *three seats looked and one
-  ruled* is not *three seats ruled and agreed*, and under the old record both wrote `"verdict":
-  "pass"` and nothing else.
+  on the item.
 
 **`expectations[].vacuous`** — `true` when the composed verdict is `pass` and any passing seat flagged
-it; `false` otherwise, including on every `fail` and every `abstain`. Always present.
+it; `false` otherwise, including on every `fail` and every `abstain`. Always present. A vacuous pass
+**stays in `passed` and in the `pass_rate` numerator**; never net it out, move it to `abstained`, or
+turn it into a `fail`. The flag and `summary.vacuous_passes` are what let a reader discount it.
 
-- A vacuous pass **stays in `passed` and stays in the `pass_rate` numerator**. It is a pass: the
-  statement is true. Do not net it out, do not move it to `abstained`, do not invent a fourth verdict
-  — all three would break `passed + failed + abstained == total` or restate one fact in two places,
-  and both are gated. The flag plus `summary.vacuous_passes` is what lets a reader discount it, by
-  exactly the argument that applies to abstentions: a 100% pass rate over eleven expectations where
-  three passed vacuously is a different result from 100% over eleven that did not, and the artifact
-  must not render them alike.
-- This is how the vacuity criterion is met without lying about a true statement. *"A universal or
-  negative claim must not pass against an empty artifact"* is aimed at vacuous satisfaction being
-  **counted as evidence the skill worked**, and that is what the flag and the count prevent. Read
-  instead as "return `fail`", it demands a false report on a true statement — which is what happened,
-  once, on measured ground. Reconcile it here and not by re-instating the fail.
+**Counts.** `summary.seat_abstained` is the sum of `len(seatAbstentions)` over every expectation.
+`summary.vacuous_passes` counts entries with `verdict == "pass"` and `vacuous == true`, so
+`vacuous_passes <= passed`. `summary.abstained` counts expectations and `summary.seat_abstained`
+counts seat returns; they will not agree, and nothing should make them agree.
 
-**Counts and their invariants.** `summary.seat_abstained` is the sum of `len(seatAbstentions)` over
-every expectation. `summary.vacuous_passes` is the count of entries with `verdict == "pass"` and
-`vacuous == true`, so `vacuous_passes <= passed`. Both are derived and both are cross-checkable in one
-line, like the four counts above them — that is why they are safe here and the retired `passed`
-boolean was not: an aggregate over a set is not a second copy of a per-item fact.
+`validate_grading.py` ignores keys it does not know, so these fields pass validation. The aggregator
+carries `expectations[]` whole, so `seatAbstentions` and `vacuous` reach `benchmark.json`; `panel`,
+`summary.seat_abstained` and `summary.vacuous_passes` stay in `grading.json` and are not aggregated.
 
-`summary.abstained` counts **expectations**; `summary.seat_abstained` counts **seat returns**. They
-are different units over the same run and they will not agree — on the run this rule was measured
-against, `abstained` is 2 and `seat_abstained` is 11. Anything that makes them agree has lost the
-signal the two counts exist to carry.
+### Write the disposition
 
-**What the downstream scripts have to do.** `expectations[]` is already carried through whole by
-`aggregate_benchmark.py` and already walked per-entry for `abstainReason`, so `seatAbstentions` and
-`vacuous` arrive with no change to how the file is read — only the counting is new.
-`validate_grading.py` ignores keys it does not know, so nothing here fails validation today; the
-invariants above are stated so they can be enforced rather than assumed. Three fields do **not** reach
-the aggregator on their own, because it projects a fixed key set out of each `grading.json` and none
-of them are in it: `panel`, `summary.seat_abstained`, and `summary.vacuous_passes`. Carrying those
-three is the one change this record asks for from files that are not ours.
+As you compose, record per item the three seat verdicts and reasons, the gate that fired, any gluing
+rule applied or conflict withheld, and the composed verdict with its reason. The format is
+`references/schemas.md` §13; the audit receives it as `disposition`.
 
 ### Hand the audit seat what the seats could not see
 
 Capture per seat, at spawn time: `subagent_tokens`, `tool_uses`, `duration_ms`, and the transcript
-path. Those numbers are the audit's only edge over re-reading the verdicts, and they cannot be
-reconstructed afterward. A `pass` bought with one tool call and a `pass` bought with forty are
-different events even when both read as confident, and the bare verdict does not distinguish them.
+path. They cannot be reconstructed afterward, and they are the audit's only evidence of the work
+behind a verdict.
 
 ## Running order
 
-1. Characterize (`characterizer.md`) → `characterization.json`.
-2. Compose (`composer.md`) → `composition.json`, blind to every candidate. Pass it
-   `characterization_path`, `composition_path`, and `registries_path` — the absolute path to this
-   bundle's `references/judge-registries.md`, which is where `select`'s vocabulary lives. A composer
-   left to invent its own parameter names produces `select` entries no other composition can be
-   compared against, and the overlap gate compares them as strings.
-3. **Gate** — `python -m scripts.gate_panel <composition.json> --characterization <characterization.json>`.
-   Zero-model, before any seat is spawned. On a typed refusal, send the composer back with the report;
-   on repeated refusal, end with the report rather than judging through a defective cover.
-4. Pre-register your expected verdicts to a timestamped file no prompt will ever read. A
-   pre-registration whose bytes reach a prompt is a work order, not a forecast.
-5. **Render** — `python -m scripts.render_seats <composition.json> --evals <evals.json> --material
-   <material.json> --out <dir>`. Zero-model, and the one step that must not be done by hand: see the
-   material filling rule. On a typed refusal, fix the manifest and re-run; nothing was written.
-6. Spawn the three seats in parallel, each in its own clean context, each from the file step 5 wrote for
-   it and from nothing else.
-7. Compose the returns by the gates; write `grading.json`.
-8. Audit (`audit.md`), over the seats, the composer's artifacts, and the telemetry. It renders findings
-   and never gates. Hand it `render_manifest.json` too — it is the only record of what each seat could
-   read, and an audit of the seats' separation that rests on the seats' own reports of what they read
-   is the thing this file stopped doing.
+The eight steps are in `references/grading-panel.md` § *Running order*.
 
-The blindness in steps 1–3 is a **composition-time** property. On the forward pass the instantiated
-seat is shown the statements and asked to decide them — that is the point. Reading "blind to the
-candidate" as covering step 6 would leave nothing to judge. The safeguard is the order: criteria that
-could not have been shaped to these statements, then applied to them.
+The blindness in characterizing and composing is a **composition-time** property. A rendered seat is
+shown the statements and asked to decide them; that is the point. The safeguard is the order:
+criteria that could not have been shaped to these statements, then applied to them.

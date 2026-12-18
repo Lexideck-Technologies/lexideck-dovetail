@@ -1,9 +1,24 @@
 # Provenance — how the mechanics in `SKILL.md` were established
 
+## Contents
+
+- What was checked, and how
+- What the control bought
+- Design lineage
+- What is still unmeasured
+- The disproving arm
+- The skills listing
+- The companion instruction
+- Sentences moved out of the skill body on 18 December 2026
+
 Moved out of the skill body on 2026-08-01. Nothing was cut: the body carried this
 as narration, and narration in a skill body competes with the procedure for the
 surviving prefix while telling a reader nothing they must *do*. It is evidence,
 so it belongs where evidence is kept.
+
+On 18 December 2026 this file moved from `skills/subagent-composition/references/`
+to `docs/subagent-composition/`, because a dated record does not ship inside the
+skill. `SKILL.md` points here by repository URL.
 
 ## What was checked, and how
 
@@ -75,3 +90,55 @@ documentation and were never probed in this repo. The claim is not in doubt, but
 it is documentation, not measurement, and it is recorded that way. If one of the
 unprobed legs is load-bearing for what you are building, plant a canary in that
 leg rather than inheriting our confidence.
+
+## The disproving arm
+
+Moved out of the skill body on 18 December 2026. Trellis, 24 July 2026. Three
+sweeps primed on "the build drifted toward retrieval" found drift, correctly and
+everywhere they looked. A fourth, primed to bound the claim, found the capability
+the other three had reported missing: built, and merely unreachable. Without it
+the session would have carried a rebuild estimate for work already done. The
+owner approved the disproving arm as standing practice the same day.
+
+## The skills listing
+
+On 18 December 2026 the inheritance ledger gained a row: a spawned agent receives
+the installed-skills listing and, with `Skill` in its tools, can load any
+installed skill unprompted. The `skills` frontmatter row was narrowed to match:
+`skills:` is the only way to preload skill content at spawn, not the only way an
+agent meets skill content. The measurement is the self-play skill's (Claude Code,
+2026-08-04, 3 of 3 trials), recorded in `docs/self-play/records/skill-body-accounts.md`
+in the Lexideck Dovetail repository.
+
+## The companion instruction
+
+How the companions load, kept here so the body states only the instruction. When
+a user types the skill's slash name (`/lexideck-dovetail:subagent-composition`
+under the plugin, or `/subagent-composition` in a copy install that loads the
+skill's own hook), a `UserPromptExpansion` hook injects the instruction to invoke
+`prompt-engineering` and `hypershot-protocol`. When the model starts the skill
+through the Skill tool, no hook fires and the body's first paragraph is the
+instruction. Preloading the skill into an agent through `skills:` fires no
+`Skill` call and no hook, which is why the body says to list all three names
+there.
+
+## Sentences moved out of the skill body on 18 December 2026
+
+Quoted as they stood at `fa05c80`. The body now states each as a rule without the
+version or the probe; the measurements are in `docs/FINDINGS.md`.
+
+From § *What the ephemeral call cannot express*:
+
+> On CLI 2.1.214 the call's schema accepts `description`, `prompt`, `subagent_type`, `model`, `run_in_background`, `isolation` — and refuses the rest, `additionalProperties` being `false`.
+
+The section heading, now *Three behaviors to plan for*:
+
+> ### Three behaviors that cost a probe to find
+
+From its third bullet:
+
+> A probe declaring `tools: WebSearch` reported exactly that one tool — the allowlist replaces inheritance rather than trimming it.
+
+The body also gained one rule from § *What is still unmeasured* above: only the
+project `CLAUDE.md` leg is probed, so plant a canary in any other leg a build
+depends on.

@@ -4,9 +4,9 @@ The vocabulary a panel composer draws `select` entries from. Four registries, a 
 enough named parameters that two composers working the same characterization land on the same strings
 instead of two private schemes.
 
-This file ships with the bundle. `agents/panel/composer.md` is handed its path and reads it; nothing
-else in the bundle needs it, and no external document, repository, or installed skill is consulted at
-runtime.
+`agents/panel/composer.md` is handed this file's path. Compose only from this file; where any outside
+description of the registries differs, this file wins, because the gate and the composition are built
+against it.
 
 ## Contents
 
@@ -20,9 +20,6 @@ runtime.
 | 6 | [`ethical`](#ethical--standing-provenance-and-the-honesty-of-the-record) | standing, provenance, candor, instruction pressure |
 | 7 | [`emotional`](#emotional--affect-as-the-subject-matter-of-an-assertion) | tone and reader effect, open only when the assertions are about affect |
 | 8 | [Coining a parameter](#coining-a-parameter) | what to do when no name fits, and what it costs |
-| 9 | [Lineage](#lineage) | where the four-registry structure came from, and why nothing depends on it |
-
-A composer reading this cold needs sections 2 and 4–7. The rest is why.
 
 ## Why the strings have to match
 
@@ -30,12 +27,8 @@ A seat's `select` is the ground that seat can be held to. `scripts/gate_panel.py
 entries **by exact string equality** across seats: two seats holding the same qualified parameter are
 an overlap, and an overlap without a declared gluing rule is a typed refusal.
 
-That gate is only as good as the vocabulary underneath it. Two seats that hold the same ground and
-spell it differently — `logical.entailment/sufficiency` beside `reasoning.implication/enough` — pass
-the overlap gate while answering the same question, and the orchestrator then has two verdicts over
-one jurisdiction with no rule for composing them. The gate cannot see it, because the gate compares
-strings and the strings differ. So the shared vocabulary is not tidiness; it is the thing that makes
-the disjointness gate mean something.
+Two seats that hold the same ground under different spellings pass the overlap gate while answering
+the same question, so spell every entry exactly as the tables below give it.
 
 ## The form
 
@@ -148,17 +141,3 @@ them reaches, and then:
 - expect it to be invisible to the overlap gate. A coined string collides with nothing, so two seats
   that coin two names for one region of ground pass a gate that would have caught the shared name.
   That is the whole cost, and it is the reason to coin rarely.
-
-## Lineage
-
-The four-registry structure — Emotional, Logical, Sensorial, Ethical — and the
-`registry.parameter/aspect` form come from the `judge-composition` skill, which distils them from the
-four-judge basic model in the Trellis records. That skill is the origin of the idea and the place to
-read about the wider ceremony.
-
-**The bundle does not depend on it being installed.** Nothing here imports it, no path in this bundle
-resolves into it, and a composer that has never heard of it composes correctly from this file alone.
-The tables above are this bundle's own vocabulary for one domain — grading statements about a run's
-outputs — not a copy of the upstream registries, and they are deliberately narrower. Where this file
-and any outside description differ, **the file the composer was handed wins**, because it is the only
-one the gate and the composition were built against.

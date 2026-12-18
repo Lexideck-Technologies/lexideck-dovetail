@@ -1,5 +1,17 @@
 # Probe methodology: verifying claims about a system you cannot read
 
+Contents:
+- [The core problem](#the-core-problem)
+- [Technique 1: plant a canary the model cannot guess](#technique-1-plant-a-canary-the-model-cannot-guess)
+- [Technique 2: close the side channels](#technique-2-close-the-side-channels)
+- [Technique 3: a negative control, always](#technique-3-a-negative-control-always)
+- [Technique 4: a positive control for the probe itself](#technique-4-a-positive-control-for-the-probe-itself)
+- [Technique 5: test the faithful path, not the convenient one](#technique-5-test-the-faithful-path-not-the-convenient-one)
+- [Technique 6: vary exactly one thing](#technique-6-vary-exactly-one-thing)
+- [Technique 7: constrain the output shape](#technique-7-constrain-the-output-shape)
+- [The checklist](#the-checklist)
+- [Running it](#running-it)
+
 How to establish what an agent runtime actually does, when the docs are
 incomplete and the runtime is a black box that will happily produce
 confident-looking output either way.

@@ -37,7 +37,7 @@ cp -r my-skill .claude/skills/            # project, committed with the repo
 ```
 
 Claude Code picks up the new skill **live**, without a restart. The directory name becomes the
-invocation name, so it must match the frontmatter `name`.
+invocation name, so it should match the frontmatter `name`; packaging and upload surfaces require it.
 
 Verify with `/skills`, or just ask for something the description should catch.
 
@@ -82,12 +82,7 @@ A skill with `scripts/` or `references/` cannot go through that channel intact.
 
 ## A note on the `.skill` extension
 
-You will see `.skill` referenced in older tooling and older instructions. **Nothing consumes it.**
-
-Tested directly: byte-identical archives, one named `.zip` and one named `.skill`. The `.zip` installs.
-The `.skill` produces `Unknown command`, exit 0, no diagnostic. The extension appears in no Claude Code
-documentation, no platform documentation, no help-center article, and no string in the shipped binary.
-
-So `package_skill.py` emits `.zip`. If you have received a `.skill` file from somewhere, rename it and
+You will see `.skill` referenced in older tooling and older instructions. **Nothing consumes it**: a
+`.skill` archive fails to install with `Unknown command` and exit 0, so `package_skill.py` emits `.zip`. If you have received a `.skill` file from somewhere, rename it and
 inspect it — it is almost certainly a zip, though whether it is *shaped* right for the route you want
 is a separate question worth checking before you rely on it.

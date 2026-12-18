@@ -5,11 +5,9 @@ description: "Keep a record a later reader can pick up: append what happened to 
 
 # Upsum
 
-> A session ends whether or not anyone writes it down. This decides which parts survive.
+Two layers. The **record** grows and is never edited. The **summary** keeps a fixed size and loses detail with age. The reader may be a person, another agent, or the same agent after its context is gone; the method is the same.
 
-Two layers, and they are opposites. The **record** grows and never forgets. The **summary** stays the same size and forgets on purpose. Running them together keeps a body of work from becoming either a swamp or a slogan. The reader may be a person next week, another agent tomorrow, or the same agent after its context is gone; the method does not change.
-
-**When it runs:** when asked, or when another workflow calls for it. It does not run on every session: a close that volunteered itself on throwaway sessions would become the tax it exists to prevent. If work happened and nobody asked, offer it in one line.
+**When it runs:** when asked, or when another workflow calls for it. Do not run it on every session: a close on throwaway sessions is a cost with nothing to keep. If work happened and nobody asked, offer it in one line.
 
 ## Where things live
 
@@ -28,8 +26,6 @@ A workflow that keeps its record elsewhere names its own paths and budget; follo
 - open items go to `DIRECTION.md` and unbuilt ⬜ milestones, not a separate `TODO.md`;
 - the record stays `.upsum/RECORD.md`, linked from the project's `AGENTS.md`.
 
-Under `project-dev`, a stage that closes is a session worth upsumming: its panel outcome and fixes go in the entry, and its evidence paths go beside the milestone.
-
 ## 1. Append to the record
 
 One entry per session, appended and dated. Nothing above it is edited: an append-only file is the only kind whose history you can trust without reading a diff.
@@ -43,10 +39,10 @@ One entry per session, appended and dated. Nothing above it is edited: an append
 **Left**: {What_Was_Deliberately_Not_Done_And_Why}
 ```
 
-- **Write Did from the artifacts**: the diff, the files, the outputs. A session that discussed a great deal and changed three files did three things. Conflating intent with change is how a record starts lying, and it lies in the flattering direction.
+- **Write Did from the artifacts**: the diff, the files, the outputs. A session that discussed a great deal and changed three files did three things. Record the work, not the conversation; a long session can be one line.
 - **Keep footing visible.** Where it is not plain, mark a claim as observed (seen in a file, output or diff), reported (someone said so; name them) or inferred (your reading). Rewriting strips hedges and attribution first, so they have to be written down to survive.
-- **Left is the slot people skip** and the one a later reader needs most. A thing not done for a reason is different from a thing forgotten, and only the record can tell them apart.
-- **If nothing changed, stop.** An entry recording only that a session happened is noise in a file whose value is that it holds signal.
+- **Fill Left every time.** A thing not done for a reason is different from a thing forgotten, and only the record can tell them apart. Give the reason, not an apology: "Not done because the owner gates it" is complete; "ran out of time" is not.
+- **If nothing changed, stop.** Write no entry that records only that a session happened.
 
 ## 2. Hold what must not fade
 
@@ -58,13 +54,13 @@ Some items keep full precision in the summary whatever their age:
 - commitments, constraints and prohibitions;
 - open items that still bind.
 
-The entry around one of these may shrink to a label; the item does not. These are what summaries drop first, because they rarely exist anywhere else: a spec lives in the code, a rule often lives only in the record. If the held items alone exceed the budget, say so and keep them. Never cut one to fit.
+The entry around one of these may shrink to a label; the item does not. If the held items alone exceed the budget, say so and keep them. Never cut one to fit.
 
 ## 3. Re-derive the summary at descending resolution
 
 Rewrite the summary whole, from the *entire* current record, under a fixed budget: 250 words unless the workflow sets another, in words or bytes. Where a record already holds compressed history in place of its originals, that compressed text is the record for its span; retrieve an original only to check a detail.
 
-The budget is a target with slack. A hundred characters either way is fine, and trimming a good sentence to hit a number is worse than the number. What must not happen is the budget growing *because the record did*: a summary allowed to grow becomes a second record, and nobody reads two.
+The budget is a target with slack. A hundred characters either way is fine; do not trim a good sentence to hit a number. Do not let the budget grow *because the record did*: a summary allowed to grow becomes a second record.
 
 **Resolution is allocated by recency.** The newest entry keeps nearly all its detail; the oldest collapse toward a label. An entry ages by losing resolution, never by being dropped:
 
@@ -93,7 +89,7 @@ If coverage is incomplete, or an ambiguity cannot be settled from the record, ke
 
 Before overwriting the summary, make sure the version it replaces can be recovered: git history or an append-only log does this; otherwise save a copy first. Then write the new summary.
 
-Rewrite `TODO.md` whole from the record. Every item states what it is blocked on and who can unblock it, because an item with no owner and no blocker is a wish. Close what is done.
+Rewrite `TODO.md` whole from the record. In a project kept by `project-docs`, edit the open items in `DIRECTION.md` and the unbuilt ⬜ milestones in place instead, under that skill's rules. Every `TODO.md` item states what it is blocked on and who can unblock it, because an item with no owner and no blocker is a wish. Close what is done.
 
 ```md
 - [ ] {What_Would_Be_Done}: blocked on {Named_Person_Decision_Or_Condition}
@@ -105,26 +101,13 @@ Rewrite `TODO.md` whole from the record. Every item states what it is blocked on
 python "$SKILL_DIR/scripts/checks.py" .
 ```
 
-`$SKILL_DIR` is this skill's directory (Claude Code names it as **Base directory for this skill** when the skill loads); the trailing `.` is the repository being checked. Four checks, each written after the defect it looks for had shipped:
+`$SKILL_DIR` is this skill's directory (Claude Code names it as **Base directory for this skill** when the skill loads); the trailing `.` is the repository being checked. Four checks:
 
 - **Inside baseball**: references that resolve only inside one organisation, such as a private repository by name, a rule number in a document the reader lacks, a local path, or a citation whose target does not ship.
-- **Repo state**: uncommitted work, unpushed branches, installed copies drifted from their source.
-- **Skill health**: `SKILL.md` body length against the ~19,900-character surviving prefix, frontmatter validity, `name` matching its directory.
+- **Repo state**: uncommitted work, ignored files git will not keep, stashes, branches unpushed or with no upstream, a detached HEAD.
+- **Skill health**: `SKILL.md` file length against the ~19,900-character surviving prefix, frontmatter validity, `name` matching its directory.
 - **Credit and licence travel**: whether `LICENSE` and attribution survive the documented install path.
 
-The script reports `UNMEASURED` for anything it could not measure, never `clean`. Its exit code follows measurement, not findings: `0` every check ran, `1` at least one could not, `2` the script failed. Findings are yours to act on or dismiss; dismissing one silently is how it comes back.
+The script reports `UNMEASURED` for anything it could not measure, never `clean`. Each verdict line names what the check leaves out by design (non-markdown files, fenced blocks, archival folders, the remote) and, after "partly blind", what it needed and could not see. Its exit code follows measurement, not findings: `0` every check ran and saw everything in its scope, `1` at least one check could not run or ran partly blind, `2` the script failed. Act on each finding or dismiss it with a stated reason; a finding dismissed silently comes back.
 
-If the session publishes, also check that the install path works from a clean directory, that the repository carries what it says it carries, and that its limits section is still true.
-
-## Failure modes
-
-- **Summarizing the conversation instead of the work.** A long, interesting session can be correctly recorded as one line.
-- **Letting the summary grow.** Then it is a worse copy of the record.
-- **Letting a held item fade.** A correction compressed with its neighbours turns back into the error it corrected.
-- **Smoothing a gap.** Confidence the record does not hold is invented, however fluent.
-- **Running the checks and narrating the output.** Findings are for acting on.
-- **Writing Left as an apology.** "Not done because the owner gates it" is complete; "ran out of time" is not.
-
-## Lineage
-
-The concept is Matthew Murphy's, from Lexideck's working practice: append everything, then summarize at a resolution that decays with age, so the word count stays honest. OpenCnid Labs wired it into a skill and wrote the checks ([cnidrs/upsum](https://github.com/cnidrs/upsum), now part of Dovetail). Lexideck Dovetail 0.5.1 generalized it to any record a later reader picks up, adding the held items, footing marks and the check before adopting; the evidence behind those additions is in `docs/upsum/evidence.md`.
+If the session publishes, also: run each README install command from an empty directory; check that every file the README or a manifest names exists; reread the README's limits section against this session's record entry.

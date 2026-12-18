@@ -2,8 +2,16 @@
 
 Read this when composing a `## Ground` block, or when a run's independence is
 questioned. It is the case behind § *The `## Ground` block carries relevant
-context only* in `SKILL.md`, kept out of the body so the body stays loadable at
-invocation size.
+context only* in `SKILL.md`.
+
+## Contents
+
+- What happened
+- Why this is the load-bearing case
+- The repair, and that it worked
+- The one question
+- What a controlled attempt to measure this actually found
+- The corollary for handoffs
 
 ## What happened
 
@@ -57,8 +65,10 @@ Applied to every line before it enters a ground block:
 > turn up?
 
 A line that survives that question is ground. A line that does not is an
-expectation, and an expectation has one destination and it is not a prompt — it
-goes to the collaborator, in the chat channel, as a question.
+expectation. Leave what you expect the agent to find out of its prompt. Write it
+to the run's pre-registration, outside every path the agent can read. Ask the
+collaborator only when the expectation would change what the agent is asked to
+do.
 
 ## What a controlled attempt to measure this actually found
 
@@ -93,8 +103,9 @@ contaminate":
 > counts as sufficient, whether something is worth keeping. That is where to
 > audit a ground block hardest, and where the incident above happened.
 
-One asymmetry the same run surfaced, against the skill's own wording: `SKILL.md`
-says *nothing in the report separates a returned expectation from a finding*.
+One asymmetry the same run surfaced, against the skill's wording at the time:
+`SKILL.md` said *nothing in the report separates a returned expectation from a
+finding*.
 Here the seats separated it themselves, by disclosing the premise they had been
 handed. A blind adjudicator could identify the primed seats — and reported that
 it could do so **only** because they announced it, not because their findings
