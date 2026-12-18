@@ -53,7 +53,8 @@ here as a fallback and a record of what this skill was built against.
 ## The dependency set
 
 Read off `SKILL.md` by grep, not inherited from a list. Five skills, and nothing
-else that a stranger would need to install.
+else that a stranger would need to install. Four since 18 December 2026, when the
+ground-block rule stopped citing `spark-steering` (see its row).
 
 | Skill | Role in this skill | What breaks without it |
 |---|---|---|
@@ -61,7 +62,7 @@ else that a stranger would need to install.
 | `hypershot-protocol` | **Gate skill, hard.** The player prompt frame *is* a hypershot. | The frame reads as a template with odd naming instead of a contamination-control device, and filled-in examples creep back into player prompts — the exact leak the method exists to close. |
 | `subagent-composition` | The **spawn gate** (§ *When to use*) and the **isolation ledger** (§ *The players*). | Two load-bearing claims lose their grounding: that a spawn is the expensive path, and that your reasoning does not cross into a player unless you put it there. Without the second, isolation is an assumption rather than a mechanism. |
 | `judge-composition` | The clean-context principle this skill generalizes, and the source of the judging seats that score utility. | § *What this is* loses its lineage, and "judges score utility" has no composition method behind it. |
-| `spark-steering` | § *Ask first — the un-tool*, behind the "a held expectation goes to the collaborator" rule. | The ground-block rule names a destination for a held expectation and cannot say what that move is or why it precedes installing configuration. |
+| `spark-steering` | None since 18 December 2026. Until then, its § *Ask first* (the un-tool) stood behind the "a held expectation goes to the collaborator" rule. The ground-block rule now sends a held expectation to the run's pre-registration and asks the collaborator only when it would change what a player is asked to do (`prompt-engineering` best practice 6), and cites no `spark-steering` section. | Nothing in the current `SKILL.md`. The row and the vendored copy stay as the record of what this skill was built against. |
 
 ## Pins
 

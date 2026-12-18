@@ -169,7 +169,7 @@ Run seats headless with [`scripts/seat_run.py`](scripts/seat_run.py), not as in-
 - Carry only what a cold seat needs to look: `{Authorship_And_Provenance_Of_The_Bundle}`, `{Addresses_And_Where_To_Read}`, `{The_Frame_The_Object_Lives_In}`, `{What_Counts_As_Evidence_Here}`.
 - The composer's expectation is not ground: a seat handed a true one returns it, indistinguishable from a verdict.
 - Test: *does this let the seat look, or tell it what looking will turn up?* The probe the composer already ran fails it too.
-- A held expectation goes to the un-tool, never a prompt: it ends the tool call and addresses the collaborator ([`references/AMBIENT.md`](references/AMBIENT.md) rule 21(a); the `spark-steering` skill, § *Ask first* (the un-tool); why: `prompt-engineering` best practice 6).
+- A held expectation goes to the pre-registration (Step 4), never a prompt. Ask the collaborator only when it would change what a seat is asked to do, and then before installing any standing configuration (why: `prompt-engineering` best practice 6).
 - The run where pre-registration, clean contexts and an audit seat all missed this: [`references/substrate-and-cases.md`](references/substrate-and-cases.md).
 
 #### Output schema per item
