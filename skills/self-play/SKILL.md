@@ -148,10 +148,10 @@ it did not read. Before your first citation of either, name a section heading yo
 can actually see in this session's context; if none is there, invoke again — a
 re-invocation has recovered a body the first call dropped.
 
-The Lexideck Dovetail pack already installs all five skills this one depends on:
-`prompt-engineering`, `hypershot-protocol`, `subagent-composition`,
-`judge-composition` and `spark-steering`. What each does here and what breaks
-without it, recorded when this skill stood alone:
+The Lexideck Dovetail pack already installs all four skills this one depends on:
+`prompt-engineering`, `hypershot-protocol`, `subagent-composition` and
+`judge-composition`. What each does here and what breaks without it, recorded
+when this skill stood alone:
 <https://github.com/Lexideck-Technologies/lexideck-dovetail/blob/main/docs/self-play/docs/DEPENDENCIES.md>.
 
 ## The players — composed per context, isolated by construction
@@ -224,9 +224,9 @@ separates that from a finding. One question sorts them: *does this let the playe
 look, or does it tell the player what looking will turn up?* **The probe you
 already ran falls on the second side.**
 
-A held expectation has one destination and it is not a prompt: the un-tool
-(`spark-steering` § *Ask first — the un-tool*), which ends the tool call and puts
-the question to the collaborator rather than settling it by installing standing
+A held expectation goes to the run's pre-registration, outside every path a
+player can read, never to a prompt. Put it to the collaborator only when it would
+change what a player is asked to do, and then before installing any standing
 configuration. Why, in full: `prompt-engineering` best practice 6.
 
 *(A ceremony had every artifact this skill asks for — pre-registration held

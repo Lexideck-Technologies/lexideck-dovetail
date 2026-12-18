@@ -338,6 +338,20 @@ The self-contained sentence already exists in this repository at `README.md:48-4
 — "A held expectation has one destination and it is not a prompt. Put it to the
 collaborator." — but `README.md` never loads when the skill fires.
 
+**Note, 18 December 2026.** This entry and its fix record the route that sent a
+held expectation to the collaborator: the un-tool, `spark-steering` § *Ask
+first*, and then the self-contained sentence that replaced it. The shipped
+practice 6 departs from that route. It now leaves the expectation out of the
+agent's prompt and writes it to the run's pre-registration, outside every path
+the agent can read. The collaborator is asked only when the expectation would
+change what the agent is asked to do, and a question that is asked comes before
+any standing configuration is installed. The same change removes the
+`spark-steering` pointers that `hypershot-protocol`'s Ground blocks,
+`judge-composition`'s Ground block and `self-play`'s `## Ground` block still
+carried, and gives those sections the same routing. The record above stays as
+written. Matthew Murphy decides both columns for practice 6, its source and its
+verdict, as for practice 5 in D8.
+
 ### A6 · The documented install command silently produces a broken install
 `README.md:51-56`
 
@@ -409,6 +423,11 @@ It is also the list's length outlier by a wide margin — 745 characters against
 **This is the clearest case in the register.** Marking it costs nothing, changes
 no behavior, and converts an implicit provenance claim into an explicit one.
 
+**Note, 18 December 2026.** The `## Lineage` section this entry measures against
+moved on that date from `SKILL.md` to `CREDITS.md` beside it, which still credits
+practice 6 to OpenCnid Labs. Practice 6's routing changed the same day; the note
+under A5 records the departure.
+
 ### B2 · BP6 is duplicated near-verbatim in `hypershot-protocol`
 
 `SKILL.md:98` against `hypershot-protocol/SKILL.md:147`
@@ -423,6 +442,12 @@ justified: whoever edits one copy will not know to edit the other. There is a
 real argument that the redundancy is load-bearing, since this skill installs and
 ships standalone — a public installer without `hypershot-protocol` would lose the
 practice entirely if it were cut.
+
+**Note, 18 December 2026.** Both copies were edited together on that date, and
+both now route a held expectation to the run's pre-registration (see the note
+under A5). Neither carries the `spark-steering` parenthetical any longer. Only
+this skill's copy keeps the sentence on asking before installing standing
+configuration.
 
 ### B3 · The master template is house-authored
 `SKILL.md:60-89`
@@ -746,6 +771,15 @@ tension is Murphy's to resolve, not the skill's.**
 | 4. Positive instruction framing | Part 1, Lesson 1 | **Name is verbatim** — "Positive Instruction Framing" is Part 1's own parenthetical. Exemplar "Use plain language accessible to non-specialists" is verbatim. The contrast `beats "Don't use jargon"` is **house-invented**; the source's pairs are "Don't make it boring" → "Make it exciting and engaging." |
 | 5. Iterative refinement | Part 9 #6 | Faithful compression. Source's name is "Iterate, Refine, Experiment! (The Learning Loop)" and its four steps are Prompt / Analyze Output / Refine Prompt / Repeat. The skill drops **Experiment**. |
 
+**Note, 18 December 2026.** Row 5 describes the text before that date and stays
+as written. The shipped practice 5 is no longer a faithful compression of Part
+9's loop; it departs from it. Two things are added: an acceptance test, written
+before the first run, against which each run is checked; and a stop, on pass or
+after three rounds, with a report of what still diverges. The four source steps
+recorded in row 5 carry neither. The prompt is still revised at the first
+divergence, which is the source's Refine Prompt step. Matthew Murphy decides
+both columns of row 5, the source and the verdict, for the shipped text.
+
 ---
 
 ## Class E is not blocked, and never was
@@ -858,6 +892,12 @@ can be checked against them mechanically.
    at `SKILL.md:102`. *Check: does the diff reorder, merge, split, rename, or
    renumber any of A–E?*
 
+   **Note, 18 December 2026.** The credit moved from `SKILL.md` to `CREDITS.md`
+   on that date, because a skill holds only the rules a model follows mid-task.
+   The end position of `SKILL.md` now holds best practice 6. Check 1 applies to
+   the axiom alone. Check 2 reads its five topics from the Sections A to E line in
+   `CREDITS.md`.
+
 3. **Prelude ratio.** This is the only skill in the family that loads *before*
    the ceremony, by mandate — via four sibling skills and a `UserPromptExpansion`
    hook — always alongside `hypershot-protocol`'s ~11 KB. Its bytes are paid on
@@ -876,6 +916,10 @@ can be checked against them mechanically.
    terminating numbered sequence or a checklist an agent could mark done?* A
    repair lens phrased as an ongoing read is fine; a checklist gives a false
    completion signal.
+
+   **Note, 18 December 2026.** Best practice 5 now ends its refinement loop on
+   pass or after three rounds. The stop bounds that one loop, not the skill, which
+   stays live for the session; see the note under D8.
 
 6. **Description budget.** Descriptions share a budget of roughly 8,000
    characters across all installed skills, and the installed set already measures

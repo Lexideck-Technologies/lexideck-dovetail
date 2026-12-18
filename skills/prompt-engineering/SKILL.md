@@ -38,11 +38,13 @@ Use explicit outlining to define topological depth.
 A placeholder is a **container** holding a **fill**. Two decisions, not one taxonomy.
 
 The containers — what kind of slot this is:
-- `${...}` user-provided input.
-- `{...}` objects or "libraries" — task components, functions, or conceptual objects representing complex operations.
+- `${...}` supplied value: the user or calling agent provides it.
+- `{...}` objects or "libraries" — task components, functions, or conceptual objects representing complex operations; also generated parts, derived or improvised.
 - `[...]` list or array.
 - `(...)` option or decision — enumerate the alternatives inline: `(formal|informal)`, `(basic|detailed|comprehensive)`.
 - `<...></...>` semantic block (section A).
+
+For a single value, the container follows from the slot's source (the hypershot-protocol skill, Rule E): supplied takes `${...}`; derived (the agent filling the frame writes it from named parts of the context) and improvised (the receiving model fills it under the rule the frame or its name states) take `{...}`. If a `${...}` slot is not supplied at fill time, ask its supplier; if no one can be asked, copy the value from a part of the context that states it, and name that part; if none states it, remove its line. Never invent it.
 
 Reach into an object with a dot path: `{productDetails.name}`.
 
@@ -77,9 +79,9 @@ A hypershot is a structural frame with free variables rather than filled-in ones
 
   <instruction>
     Act as ${Role}.
-    1. Parse the [Data_Collection].
-    2. Apply {Methodology}.
-    3. Generate high-fidelity output.
+    1. Parse the [Supplied_Data_Collection].
+    2. Apply {Methodology_Named_As_Its_Procedure}.
+    3. Produce the {Deliverable_As_Named_In_The_Request}.
   </instruction>
 
   <constraints>
@@ -93,7 +95,7 @@ A hypershot is a structural frame with free variables rather than filled-in ones
   <output_instructions>
     Format: ${Target_Format}
     Audience: ${Intended_Reader}
-    Length: ${Constraint}
+    Length: ${Length_Limit_With_Unit}
   </output_instructions>
 
 </request>
@@ -105,11 +107,5 @@ A hypershot is a structural frame with free variables rather than filled-in ones
 2. **Phase alignment.** Match tone, register, and technical depth to the context.
 3. **Decoherence prevention.** Turn ambiguity into stable, unambiguous instruction. Every vague term is a fork where the model guesses instead of follows.
 4. **Positive instruction framing.** Tell the model what TO DO, not what to avoid. "Make it exciting and engaging" beats "Don't make it boring"; negation words like "don't" or "not" can be lost during processing, inverting your meaning. Positive framing creates fault-tolerant instructions that maintain their core meaning even if some processing degradation occurs. Where a prohibition genuinely is the constraint, state it sparingly and give it emphasis.
-5. **Iterative refinement (the learning loop).** Evaluate the output, find where the model diverged from intent, tighten the prompt at the point of divergence, and repeat.
-6. **Uncontaminated context.** A prompt for another agent carries exactly what that agent cannot derive cold and needs in order to look — provenance, addresses, what counts as evidence here. That is its *ground*, and it is the whole of what a ground block may carry. What you expect it to find is not ground: it is content placed where it will be attended to, so the agent hands it back and no report separates a returned expectation from a finding — most of all when the expectation is true. The probe that produced the expectation falls on the same side: handing over the method hands over the finding with one step of deniability attached. One question sorts them: *does this let the agent look, or does it tell the agent what looking will turn up?* An expectation has no layer in the prompt at all, so it has one destination and it is not a prompt: end the turn and put it to the collaborator — before reaching for any lever that installs standing configuration, because settling an ambiguity by configuring answers your own question with your own guess and keeps that answer for every later turn.
-
-## Lineage
-
-Derived from the Lexideck Prompt Engineering Curriculum, "Talking to AIs Effectively," a nine-part series by Matthew Murphy. Sections A–E compress Parts 4–8, one to one and in the order Part 3 sets out. Best practices 4 and 5 come from Parts 1 and 9. Practices 1 and 3 come from Murphy's WonderPrompt — the topological meta-prompt framework in WonderSuite 2.0, whose Purpose Mapping and Coherence Calibration they compress — rather than from this curriculum. Practice 6 and the master template are OpenCnid's, written in the curriculum's idiom rather than compressed from it.
-
-The curriculum carries a novice to an intermediate level and remains the canonical authority; this skill is the deployed artifact, addressed to a reader who is already past that. Departures, omissions, and their rulings are recorded in the repository at `docs/prompt-engineering/DEVIATIONS.md` (<https://github.com/Lexideck-Technologies/lexideck-dovetail/blob/main/docs/prompt-engineering/DEVIATIONS.md>). Full curriculum on Patreon (patreon.com/c/LexideckTechnologies).
+5. **Iterative refinement (the learning loop).** Write the acceptance test before the first run. Run the prompt against it. Revise the prompt at the first divergence the test catches, then run it again. Stop when the output passes or after three rounds, and report what still diverges.
+6. **Uncontaminated context.** A prompt for another agent carries exactly what that agent cannot derive cold and needs in order to look — provenance, addresses, what counts as evidence here. That is its *ground*, and it is the whole of what a ground block may carry. What you expect it to find is not ground: it is content placed where it will be attended to, so the agent hands it back and no report separates a returned expectation from a finding — most of all when the expectation is true. The probe that produced the expectation falls on the same side: handing over the method hands over the finding with one step of deniability attached. One question sorts them: *does this let the agent look, or does it tell the agent what looking will turn up?* Leave what you expect the agent to find out of its prompt. Write it to the run's pre-registration, outside every path the agent can read. Ask the collaborator only when the expectation would change what the agent is asked to do. When you ask, ask before installing any standing configuration; configuring settles the question with your own guess for every later turn.
