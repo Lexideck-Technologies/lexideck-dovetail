@@ -170,6 +170,9 @@ Trigger narrowly when a fan-out finding would change what kind of work follows (
 
 ```md
 {Three_Sibling_Agents_Are_Gathering_Evidence_That_X}. Your job is the opposite: find where that reading is overstated, and report the strongest honest case for {Not_X}. You do not manufacture a defence; if the diagnosis holds everywhere you looked, say so, but nobody else is assigned to look for counter-evidence, so if you do not find it, it will not be found.
+
+## Uncovered
+- {What_Was_Not_Reached_And_Why_It_Was_Not}
 ```
 
 ## Fan-Out Discipline
