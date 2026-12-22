@@ -18,7 +18,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOOKS = ROOT / "hooks"
-BASH = shutil.which("bash")
+def _find_bash():
+    found = shutil.which("bash")
+    if os.name == "nt":
+        is_wsl_stub = found and any(p in found.lower() for p in ("\\system32\\bash.exe", "\\windowsapps\\bash.exe"))
+        if not found or is_wsl_stub:
+            for base in (os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)"),
+                         os.path.join(os.environ.get("LocalAppData", ""), "Programs")):
+                if not base:
+                    continue
+                candidate = Path(base) / "Git" / "bin" / "bash.exe"
+                if candidate.is_file():
+                    return str(candidate)
+    return found
+
+
+BASH = _find_bash()
 
 
 def run(args, event=None, env=None):
