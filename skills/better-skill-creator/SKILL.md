@@ -120,6 +120,16 @@ the emphasis.
 model follows; credit and provenance go to CREDITS.md or NOTICE, history and measurements to a record
 outside the skill. Test each sentence: would a model doing the task act differently without it?
 
+**Watch symbol density and measure real token cost.** Decorative Markdown (backtick spam, bold pairs,
+nested YAML indentation, and non-ASCII glyphs) consumes real tokens and can erase word savings; in
+one audited rewrite, extra ASCII punctuation and 4.4x more backticks clawed back roughly 41% of the
+word reduction, while non-ASCII glyphs risked extra tokens and Windows-1252 mojibake expansion. Use
+plain ASCII prose unless a literal token carries meaning. When moving detail to `references/`, report
+both base-run and reference-loaded totals so a relocation never masquerades as a saving. Check for
+fixed host base-overhead shifts before attributing a token jump to your edit, and force UTF-8 when
+piping prompts on Windows PowerShell 5.1 (`$OutputEncoding = [System.Text.UTF8Encoding]::new($false)`
+with `-Encoding UTF8`).
+
 Skills must not do anything the person would be surprised by if you described it plainly. Roleplay
 and persona skills are fine. Anything that quietly exfiltrates, escalates, or misleads is not.
 
