@@ -127,6 +127,7 @@ against them.
 
 ## Releasing, branches and supply chain
 
+- Before editing, run `git fetch origin`, verify the branch tracks `origin/main` (not a local mirror or stale commit), and branch from fresh `origin/main` unless deliberately siloed. At wrap-up, confirm work is pushed and merged (or in an open PR); if anything stays local or unmerged, state "local only, not merged to `origin/main`" with ahead/behind counts and ask.
 - Every change reaches `main` through a pull request, and both `checks` legs
   (`ubuntu-latest`, `windows-latest`) must pass on a branch that is up to date
   with `main`.

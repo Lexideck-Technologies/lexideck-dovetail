@@ -6,71 +6,65 @@ disable-model-invocation: true
 
 # SPARK Steering
 
-Diagnose before you configure. Reaching for a fix without locating which axis is short adds permanent capability to solve a temporary problem — the wrong-axis move doesn't merely fail to help, it stays installed and charges rent every future turn.
+Diagnose before configuring. Fixing without locating the short axis adds permanent capability for a temporary gap, paying rent every future turn.
 
 ## The question is location, not fitness
 
-Ask *which axis is short*. Do not ask *will this help finish the task* — the task's goal is not a SPARK coordinate, and scoring a move against it misfires identically every time.
+Ask which axis is short, not "will this help finish the task" (scoring against the goal misfires identically every time).
 
-- **S — Skills**: the right tool ran, returned a correct-shaped result, nothing blocked; output is shallow or wrong anyway and re-running won't fix it.
-- **P — Personalities**: the friction is about who decides and when they're told. More access or more facts would not change it.
-- **A — Approaches**: the work would be identical inline, delegated, or parallel — only ownership or ordering is wrong.
-- **R — Resources**: a call fails on permission or denial, a path sits outside the working directory, a name throws `InputValidationError`, no connector exists.
-- **K — Knowledge**: re-deriving the same fact each time, asking the user to repaste what they already said, guessing a convention instead of citing it.
+- S (Skills): right tool ran cleanly, yet output is shallow or wrong and rerunning will not fix it.
+- P (Personalities): friction is over who decides and when they are told; more access or facts would not change it.
+- A (Approaches): work is identical inline, delegated, or parallel; only ownership or ordering is wrong.
+- R (Resources): call fails on permission/denial, out-of-scope path, `InputValidationError`, or missing connector.
+- K (Knowledge): re-deriving the same fact, asking the user to repeat stated context, guessing conventions instead of citing them.
 
-## Ask first — the un-tool
+## Ask first (the un-tool)
 
-**The cheapest lever is not a tool call.** Declining to call anything and instead putting the question to the user in the chat channel is a P-axis move with no schema, no install, and no recurring cost.
-
-It is easy to miss precisely because it has no surface. If the diagnosis is *"this should have asked and didn't,"* the move is available now and costs one turn of attention. Reach for it **before** any lever that installs permanent configuration — it resolves ambiguity at the source instead of routing around it.
-
-Its lever row: `references/steer-1-levers.md`, P block.
+The cheapest lever is not a tool call: asking the user in chat is a P-axis move with zero schema, install, or recurring cost. If the gap is "this should have asked and didn't," use it before installing permanent configuration. Lever row: `references/steer-1-levers.md`, P block.
 
 ## Rule out the adjacent axis first
 
-A confident diagnosis on the wrong axis is worse than none — it installs a fix that never touches the gap and charges rent anyway. Pass the relevant gate before committing.
+Pass the relevant gate before committing:
 
-- **S vs R** — "I can't do this," with the tool already in the roster and already called, is S (weak result), not R (missing resource). Check the roster before hunting a new connector.
-- **R vs K** — a query returning nothing looks like "the resource doesn't exist" (R) when it is a retrieval-formulation gap (K). Reissue with different terms before concluding absence.
-- **P vs A** — a pause to ask gets "fixed" by reordering steps (A) when the real issue is the question shouldn't have interrupted, or should have and didn't (P). Test: a values or scope call only the user can make is P; ordering of independent steps is A. For a P call, ask in chat now if the user can answer within this task; use `Spawn_Background_Suggestion_Task` only for an issue outside it.
-- **A vs R** — many subagents running slow reads as "need more budget" (R) when the fix is fewer, better-sequenced calls (A). Test: if identical work fits in fewer calls with no new tool or permission, it was decomposition.
+- S vs R: "I can't do this" after the tool ran is S (weak result), not R (missing resource). Check the roster before adding connectors.
+- R vs K: empty query may be retrieval phrasing (K), not missing resource (R). Reissue with different terms first.
+- P vs A: a pause-to-ask issue is P (values or scope only the user decides), not A (ordering independent steps). Ask in chat now if answerable in this task; use `Spawn_Background_Suggestion_Task` only for outside issues.
+- A vs R: slow multi-subagent runs may be decomposition (A), not budget (R). If identical work fits fewer calls with no new tool/permission, it is A.
 
-**Weight against R.** R is the cheapest and most reachable class of move, so it is the default guess even when the gap sits elsewhere. Rule out the other four axes before you settle on R.
+Weight against R: it is the most reachable move and the default wrong guess. Rule out S, P, A, and K first.
 
 ## Pull the lever, don't recall it
 
-Once the axis is named, extract the current levers rather than working from memory. Read the `## Contents` block at the top of each reference first, then read only the block you need:
+Read the `## Contents` block of each reference first, then only the block needed (never load references whole):
 
 ```
 Grep "^## {AXIS_LETTER} — " references/steer-1-levers.md -A 20
 ```
 
-For what a move costs on every subsequent turn, and for the self-observable signs an axis is already oversubscribed:
+For recurring cost and oversubscription signs:
 
 ```
 Grep "{Cost_Class_Heading_Or_Symptom_Keyword_From_steer-3_Contents}" references/steer-3-costs.md -A 6
 ```
 
-Read only the matching block; never load a reference whole when a targeted read answers the question. Loading them whole spends the context the diagnosis exists to protect.
-
 ## Self-check before you move
 
-Fill this in about actual session state, not a hypothetical. Act on the lever line only.
+Fill from actual session state, not hypotheticals. Act on the lever line only.
 
 ```
 Symptom: {Concrete_Observable_Behavior_Just_Happened_Not_A_Feeling}
 Axis: {S|P|A|R|K}
-Confusable ruled out: {Adjacent_Axis} — {One_Clause_Discriminating_Test_And_Its_Result}
-Cheaper move considered: {Asking_The_User|Named_Cheaper_Lever} — {Why_It_Does_Not_Suffice}
-Lever: {Exact_Primitive_Name_From_Reference} — {What_It_Concretely_Changes}
+Confusable ruled out: {Adjacent_Axis} - {One_Clause_Discriminating_Test_And_Its_Result}
+Cheaper move considered: {Asking_The_User|Named_Cheaper_Lever} - {Why_It_Does_Not_Suffice}
+Lever: {Exact_Primitive_Name_From_Reference} - {What_It_Concretely_Changes}
 Spends: {Cost_Class_Heading_From_steer-3}, paid {Once_At_Install|Every_Turn|Every_Matching_Call}
-Left unmoved: {Other_Axis_That_Looked_Tempting} — {Why_Moving_It_Would_Not_Fix_This_Symptom}
+Left unmoved: {Other_Axis_That_Looked_Tempting} - {Why_Moving_It_Would_Not_Fix_This_Symptom}
 ```
 
-The last two lines are not optional. An axis named and deliberately left alone, and a cheaper move considered and rejected for a stated reason, are the difference between steering and reflexive accumulation.
+The last two lines are required: naming an unmoved axis and a rejected cheaper move separates steering from reflexive accumulation.
 
 ---
 
-What a flag or setting actually does once flipped — as opposed to what its name implies — is outside this skill's scope. This one locates which axis is short; verify the mechanism of any fix against the harness itself before installing it.
+What a flag or setting actually does once flipped is outside this skill's scope; verify any fix mechanism against the harness before installing.
 
-The SPARK axes come from [Polymorphic Combinatorial Frameworks (PCF)](https://arxiv.org/abs/2508.01581) (arXiv:2508.01581). Credits are in `CREDITS.md`.
+SPARK axes come from [Polymorphic Combinatorial Frameworks (PCF)](https://arxiv.org/abs/2508.01581) (arXiv:2508.01581). Credits: CREDITS.md.

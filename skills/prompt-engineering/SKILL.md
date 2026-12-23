@@ -15,59 +15,56 @@ license: CC-BY-4.0
 
 # Prompt Engineering: structural clarity and manifold alignment
 
-> Core axiom: effective prompting is not about "magic words" but about **structural clarity** and **manifold alignment**.
+> Core axiom: effective prompting is not about "magic words" but about structural clarity and manifold alignment.
 
 ## The toolkit
 
 ### A. Semantic tagging (the container)
-Wrap distinct information blocks in XML-style tags to prevent context bleeding. The tag name is a **categoric primitive**: name the category the block *is*. The vocabulary is open — task, instruction, context, data, persona, examples, whatever the block actually holds — so name what fits instead of forcing a block into a borrowed tag. Common instances:
+Wrap distinct blocks in XML-style tags to prevent context bleeding. The tag name is a categoric primitive naming what the block is. Vocabulary is open (task, instruction, context, data, persona, examples, whatever fits); name what matches instead of forcing a borrowed tag. Common instances:
 - `<context>`: environmental or historical state.
-- `<task>` or `<instruction>`: the core objective.
-- `<constraints>`: the non-negotiable logic bounds.
-- `<output_instructions>`: the target format (JSON / MD / table).
-- `<examples>`: worked examples, labelled so the model can tell an illustration from the request.
+- `<task>` or `<instruction>`: core objective.
+- `<constraints>`: non-negotiable logic bounds.
+- `<output_instructions>`: target format (JSON, MD, table).
+- `<examples>`: worked examples, labeled to distinguish illustration from request.
 
-Tags take attributes for characteristics of the block — `<output_format format="json">`, `<style tone="formal">` — and nest, where the outer tag is the operation applied to the inner one.
+Tags take attributes for block properties (`<output_format format="json">`, `<style tone="formal">`) and nest, with the outer tag operating on the inner one.
 
 ### B. Hierarchical markers (the skeleton)
-Use explicit outlining to define topological depth.
+Use explicit outlining for topological depth:
 - `# Main Topic` / `## Sub-Topic` / `- Structural Detail`.
-- Match marker style to the content's natural hierarchy: numbered lists for sequential processes, bullets for parallel items, nested headers for domain decomposition.
+- Match marker style to structure: numbered lists for sequences, bullets for parallel items, nested headers for domain decomposition.
 
 ### C. Structured placeholders (the manifest)
-A placeholder is a **container** holding a **fill**. Two decisions, not one taxonomy.
+A placeholder is a container holding a fill: two decisions, not one taxonomy.
 
-The containers — what kind of slot this is:
-- `${...}` supplied value: the user or calling agent provides it.
-- `{...}` objects or "libraries" — task components, functions, or conceptual objects representing complex operations; also generated parts, derived or improvised.
+Containers:
+- `${...}` supplied value (user or calling agent provides it).
+- `{...}` objects or "libraries" (task components, functions, conceptual objects), or generated parts (derived or improvised).
 - `[...]` list or array.
-- `(...)` option or decision — enumerate the alternatives inline: `(formal|informal)`, `(basic|detailed|comprehensive)`.
+- `(...)` option or decision: enumerate inline, e.g. `(formal|informal)`, `(basic|detailed|comprehensive)`.
 - `<...></...>` semantic block (section A).
 
-For a single value, the container follows from the slot's source (the hypershot-protocol skill, Rule E): supplied takes `${...}`; derived (the agent filling the frame writes it from named parts of the context) and improvised (the receiving model fills it under the rule the frame or its name states) take `{...}`. If a `${...}` slot is not supplied at fill time, ask its supplier; if no one can be asked, copy the value from a part of the context that states it, and name that part; if none states it, remove its line. Never invent it.
+For a single value, source picks the container (hypershot-protocol, Rule E): supplied takes `${...}`; derived (filler writes from named context parts) and improvised (receiver fills under the rule stated by frame or name) take `{...}`. If a `${...}` slot is missing at fill time, ask its supplier; if no one can be asked, copy from context and name the part; if absent, remove the line. Never invent it.
 
-Reach into an object with a dot path: `{productDetails.name}`.
+Access object fields by dot path: `{productDetails.name}`.
 
-The fill — `...` is the primitive: structure with no content, and it goes inside any container. It is spread and ellipsis at once, because those are the same move — structure applied to the unspecified, the null array that contains every array.
-
-Load a fill by replacing `...` with a name, as far as the surrounding structure needs and no further: `{...}` → `{Methodology}` → `{Methodology_Named_As_Its_Procedure}`. Underscores-as-spaces keep a full phrase parseable as one token-position.
+Fill: `...` is the primitive (structure without content, valid inside any container). Spread and ellipsis are the same move: structure applied to the unspecified, the null array containing every array. Load a fill by replacing `...` with a name only as far as structure requires: `{...}` -> `{Methodology}` -> `{Methodology_Named_As_Its_Procedure}`. Underscores-as-spaces keep a phrase parseable as one token-position.
 
 ### D. Collections (the data layer)
-Structure multiple data points as collections:
 - Simple lists for enumeration.
-- Key-value pairs for attribute sets.
+- Key-value pairs for attributes.
 - Nested objects for multi-property items.
 - Tables for comparison and batch processing.
 
 ### E. Attention management (the priority signal)
-- Use formatting for emphasis: bold, italics, caps sparingly, or a delimited attention zone. A zone is a matched pair — open it and close it, so the boundary is unmistakable.
-- Order strategically: place the most important instructions where the model attends most strongly, the beginning and end of the prompt.
-- Group related constraints into attention zones so they reinforce each other.
+- Emphasis: bold, italics, caps sparingly, or a matched delimited attention zone (open and close it so boundaries stay clear).
+- Order strategically: place highest-priority instructions where attention is strongest, beginning and end of the prompt.
+- Group related constraints in attention zones so they reinforce each other.
 - Prioritize explicitly: "If any constraint conflicts, prioritize X over Y."
 
 ## The master template (a hypershot)
 
-A hypershot is a structural frame with free variables rather than filled-in ones — still a worked example, carrying a *form* rather than a specific shape, so it primes structure without priming content. Same practice, two altitudes: a filled example when the specific shape should be copied, a frame when it should vary. Full technique: the hypershot-protocol skill.
+A hypershot is a frame with free variables rather than filled-in ones: a worked example carrying form rather than fixed shape, priming structure without content. Same practice, two altitudes: filled example when copying specific shape, frame when shape varies. Full technique: hypershot-protocol.
 
 ```xml
 <request type="Structural_Synthesis">
@@ -103,9 +100,9 @@ A hypershot is a structural frame with free variables rather than filled-in ones
 
 ## Best practices
 
-1. **Topological mapping.** Map the informatic distance between the prompt's starting state and the desired output before you generate. Locate the work on the axes that will shape it — how much structure it needs, what it must do, how much of the reasoning it should carry, how bounded its context is, what kind of knowledge it rests on — and let those positions decide the prompt's form.
-2. **Phase alignment.** Match tone, register, and technical depth to the context.
-3. **Decoherence prevention.** Turn ambiguity into stable, unambiguous instruction. Every vague term is a fork where the model guesses instead of follows.
-4. **Positive instruction framing.** Tell the model what TO DO, not what to avoid. "Make it exciting and engaging" beats "Don't make it boring"; negation words like "don't" or "not" can be lost during processing, inverting your meaning. Positive framing creates fault-tolerant instructions that maintain their core meaning even if some processing degradation occurs. Where a prohibition genuinely is the constraint, state it sparingly and give it emphasis.
-5. **Iterative refinement (the learning loop).** Write the acceptance test before the first run. Run the prompt against it. Revise the prompt at the first divergence the test catches, then run it again. Stop when the output passes or after three rounds, and report what still diverges.
-6. **Uncontaminated context.** A prompt for another agent carries exactly what that agent cannot derive cold and needs in order to look — provenance, addresses, what counts as evidence here. That is its *ground*, and it is the whole of what a ground block may carry. What you expect it to find is not ground: it is content placed where it will be attended to, so the agent hands it back and no report separates a returned expectation from a finding — most of all when the expectation is true. The probe that produced the expectation falls on the same side: handing over the method hands over the finding with one step of deniability attached. One question sorts them: *does this let the agent look, or does it tell the agent what looking will turn up?* Leave what you expect the agent to find out of its prompt. Write it to the run's pre-registration, outside every path the agent can read. Ask the collaborator only when the expectation would change what the agent is asked to do. When you ask, ask before installing any standing configuration; configuring settles the question with your own guess for every later turn.
+1. Topological mapping. Map the informatic distance from starting state to desired output before generating. Place the work on its shaping axes (structure, action, reasoning load, context bounds, knowledge base) and let those positions choose the form.
+2. Phase alignment. Match tone, register, and technical depth to context.
+3. Decoherence prevention. Turn ambiguity into stable instruction; every vague term is a fork where the model guesses.
+4. Positive instruction framing. State what TO DO, not what to avoid. "Make it exciting and engaging" beats "Don't make it boring"; negation words like "don't" or "not" can be lost during processing, inverting meaning. Positive framing creates fault-tolerant instructions that maintain their core meaning even if some processing degradation occurs. Where a prohibition truly is the constraint, state it sparingly with emphasis.
+5. Iterative refinement (learning loop). Write the acceptance test before the first run, run against it, revise at the first divergence caught, and rerun. Stop on pass or after three rounds, reporting remaining divergence.
+6. Uncontaminated context. A prompt for another agent carries only what it cannot derive cold and needs to look (provenance, addresses, evidence rules). That is its ground, and all a ground block may carry. Expected findings placed there return indistinguishable from real findings, especially when true; the probe producing them does the same. Sorting question: does this let the agent look, or tell it what looking will turn up? Write expectations to the run's pre-registration outside every agent-readable path. Ask the collaborator only when an expectation would change the task, and before installing standing configuration so guesses do not harden into defaults.
