@@ -48,7 +48,7 @@ Watch symbol density and measure real token cost: decorative Markdown (backtick 
 
 Test prompts: draft 2 to 3 realistic user prompts, confirm with the user, and save to evals/evals.json (draft assertions while runs execute; schema in references/schemas.md).
 
-## Testing Against Reality
+## Testing it against reality
 
 Results live in sibling <skill-name>-workspace/, never inside the skill:
 <skill-name>-workspace/iteration-N/eval-ID-slug/
@@ -72,10 +72,13 @@ Results live in sibling <skill-name>-workspace/, never inside the skill:
    python eval-viewer/generate_review.py <workspace>/iteration-N --skill-name "<name>" --benchmark <workspace>/iteration-N/benchmark.json [--previous-workspace <workspace>/iteration-N-1]
 6. Read feedback.json (empty means satisfied; focus on complaints) and stop the viewer when done so ports stay free.
 
-## Improving, Triggering, and Packaging
+## Improving the skill
 
 - Generalize past single examples; cut dead weight shown in transcripts; bundle repeated helper scripts into scripts/; re-read cold before retesting.
 - Re-run all cases (including baselines) into iteration-(N+1)/ with --previous-workspace, then widen with 2 to 3 unseen prompts to catch overfitting.
+
+## Triggering and packaging
+
 - Triggering (read references/description-optimization.md first): ~20 held-out queries (half near-miss negatives). Nested claude -p sessions cost money; show projected cost first. Default --permission-mode dontAsk auto-denies unapproved calls; report which permission mode produced any score.
 - Packaging: Claude Code loads ~/.claude/skills/ or .claude/skills/ live. For claude.ai, API, or sharing, run python -m scripts.package_skill <path-to-skill> and review included/excluded lists (references/distribution.md).
 - Never edit directly under ~/.claude/plugins/cache/ (updates overwrite edits); copy to ~/.claude/skills/<name>/ or .claude/skills/<name>/ first, tell the user why, and disable the plugin copy if both should not trigger.
@@ -84,7 +87,7 @@ Results live in sibling <skill-name>-workspace/, never inside the skill:
 
 Sub-agent prompts: agents/grader.md (single judge); agents/analyzer.md (Mode 1 notes, Mode 2 comparison); agents/comparator.md (blind A/B; paste only from "# Blind Comparator Agent" down); agents/panel/ (characterizer, composer, seat frame, audit).
 
-References (read when triggered): references/frontmatter.md, references/how-skills-load.md, references/schemas.md, references/grading-panel.md, references/judge-registries.md, references/distribution.md, references/description-optimization.md, references/environments.md.
+References (read when triggered): references/frontmatter.md, references/how-skills-load.md, references/schemas.md, references/grading-panel.md, references/judge-registries.md, references/distribution.md, references/description-optimization.md, references/environments.md (host details).
 
 Scripts (run as modules from skill root): scripts.quick_validate, scripts.preflight, scripts.gate_panel, scripts.render_seats, scripts.validate_grading, scripts.aggregate_benchmark, scripts.package_skill, scripts.run_loop, scripts.run_eval.
 
