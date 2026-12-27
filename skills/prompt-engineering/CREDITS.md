@@ -22,3 +22,4 @@ Departures from the curriculum, omissions, and the decisions on them are recorde
 ## Changes in Lexideck Dovetail
 
 - 18 December 2026, from a skill audit: the Lineage section moved from `SKILL.md` to this file; placeholder containers tied to the hypershot-protocol skill's Rule E; master template slots renamed to state their sources; best practice 5 gains an acceptance test and a three-round stop; best practice 6 now writes expectations to the run's pre-registration. Written with Claude (Opus 5.5).
+- 26 December 2026: best practice 6 updated to require prompts for another agent to be self-contained relative to the receiver's actual environment (separating self-containment from routing). Credit: **Cnid.rs** for identifying this change.

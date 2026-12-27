@@ -9,3 +9,4 @@ Written by Matthew Murphy (Lexideck Technologies) with Claude, 2026. First shipp
 ## Changes
 
 - 18 December 2026: the lineage section moved here from `SKILL.md`.
+- 26 December 2026: accreditation noted for **Cnid.rs** (OpenCnid Labs), whose Dovetail architecture underpins the linked-document workflow and who identified the self-contained receiver-environment invariant added in PR #30.

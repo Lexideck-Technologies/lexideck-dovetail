@@ -147,7 +147,7 @@ Names are system vocabulary, not output samples. A concrete-argument call belong
 Do not put prose samples in the system prompt ("Match this style: [three paragraphs]"). Describe shape up-front with `{Direct_Sentences_With_Active_Voice_And_No_Hedging}`; ship concrete samples downstream for that task only.
 
 ### Ground blocks: an expected finding is a filled-in example
-Context for another agent carries only facts it cannot derive cold and needs in order to look. Expected findings leak into output and return as the agent's result, especially when true; the probe producing them does the same. Sorting question: does this let the agent look, or tell it what looking will turn up? Leave expected findings out of the prompt; write them to the run's pre-registration outside every agent-readable path. Ask the collaborator only when an expectation would change what the agent is asked to do. Full rationale: prompt-engineering, best practice 6.
+A frame for another agent is self-contained relative to the receiver's actual environment (picking that receiver belongs to routing): bind slots to reachable paths, available tools, and provenance it cannot derive cold, never implicit session state. Expected findings leak into output and return as the agent's result, especially when true; the probe producing them does the same. Sorting question: does this let the agent look, or tell it what looking will turn up? Leave expected findings out of the prompt; write them to pre-registration outside agent-readable paths. Ask the collaborator only when an expectation would change the task. Full rationale: prompt-engineering, best practice 6.
 
 ### When hypershots are not the tool
 - Purely declarative tasks ("What is the capital of France?"): use plain instruction.
