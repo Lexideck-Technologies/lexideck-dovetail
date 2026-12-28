@@ -37,7 +37,8 @@ project-dev sets stage completion and judging; this skill keeps the documents th
 
 - Put new proposals in DIRECTION.md; promote to SPEC.md only once defined. Avoid extra top-level planning docs when DIRECTION.md fits.
 - At docs setup, pre-register every expected milestone in MILESTONES.md as ⬜, grouped by stage (per project-dev when used).
-- Update MILESTONES.md continuously: turn ✅ only when built, checked, and evidenced in the same edit; add newly agreed items as dated ⬜; mark dropped items ➖ with date and reason rather than deleting. Distinguish source implementation, deployment, and user acceptance.
+- Update MILESTONES.md continuously under the empty-first invariant: always add each newly agreed milestone empty as a dated ⬜ box as soon as it arrives; turn it ✅ only when built, checked, and evidenced in the same edit; mark dropped items ➖ with date and reason rather than deleting. Distinguish source implementation, deployment, and user acceptance.
+- When any project document exceeds 100 lines, include a compact top Contents list for fast navigation.
 - Update SPEC.md when implementation changes.
 - Update README.md only from ✅ milestones and code, without internal jargon.
 - Keep AGENTS.md concise and link-driven rather than copying doc content.

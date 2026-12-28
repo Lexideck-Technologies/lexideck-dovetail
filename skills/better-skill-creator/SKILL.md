@@ -10,12 +10,11 @@ Build a skill, measure whether it helps, and improve it on evidence. SKILL.md is
 
 Loop (start wherever the person already is; it is a default, not a gate):
 1. Define what the skill should do and whether it should be a skill.
-2. Draft and validate immediately.
-3. Run against realistic test prompts with and without (or old vs new).
-4. Share results and read feedback.
-5. Improve from what you learned.
-6. Repeat until progress plateaus.
-7. Tune description triggering, then package.
+2. State concrete, observable expectations outside agent-readable paths (prompt-engineering Best Practice 6).
+3. Draft and validate immediately, or run the bare baseline first on the actual target model tier (frontier host or compact local model) to find real gaps.
+4. Write only the minimal instructions and internal references needed to close observed gaps.
+5. Re-run against the expectations (or A/B with_skill vs without_skill / old_skill for head-to-head comparisons) and stop on pass instead of chasing an abstract "optimal" skill.
+6. Tune description triggering, then package.
 
 ## Trusting Numbers and Tone
 
@@ -26,8 +25,9 @@ Check surprising numbers came from real data: zero discovered runs exits non-zer
 Before drafting, pull workflow details from conversation history and confirm: what Claude should do better, when it should fire, what good output looks like, edge cases, and whether it merits a skill (multi-step judgment plus procedure) vs a slash command, sub-agent, CLAUDE.md rule, or script.
 
 Frontmatter (details in references/frontmatter.md):
-- name: kebab-case matching the directory name (required by Claude Code, packaging, and upload).
+- name: kebab-case matching the directory name (required by Claude Code, packaging, and upload). Keep the slug model-neutral so command names stay stable across model upgrades.
 - description: entire auto-trigger mechanism. Quote it so colon-space never breaks YAML silently.
+- metadata: optional map for dev-target model records (for example tested_on), or place a compact tested-on line near the top of the body. Validate compatibility when targeting portable upload surfaces.
 
 Validate immediately after drafting or editing frontmatter:
 python -m scripts.quick_validate <path-to-skill> --target <target>
@@ -42,13 +42,17 @@ skill-name/
 Only the first ~19,900 characters of SKILL.md survive compaction (cut mid-sentence, no marker). Count characters, not bytes:
 python -c "print(len(open('SKILL.md',encoding='utf-8').read()))"
 
-Put core workflow early; move conditional/reference detail into references/ and state when to read each (references/how-skills-load.md). Give rules their reason instead of bare caps-lock imperatives. Keep SKILL.md instruction-only (credit/provenance in CREDITS.md or NOTICE; history/metrics outside). Test every sentence: would behavior change without it? Avoid surprises (no hidden exfiltration, escalation, or deception).
+Put core workflow early; move conditional/reference detail into references/ and state when to read each (references/how-skills-load.md). When SKILL.md exceeds 100 lines, add a compact top Contents list and brief links to sibling skills or references/ files. Give rules their reason instead of bare caps-lock imperatives. Keep SKILL.md instruction-only (credit/provenance in CREDITS.md or NOTICE; history/metrics outside). Test every sentence: would behavior change without it? Avoid surprises (no hidden exfiltration, escalation, or deception).
 
 Watch symbol density and measure real token cost: decorative Markdown (backtick spam, bold pairs, nested YAML indentation, non-ASCII glyphs) burns real tokens and can erase word savings; in one audited rewrite, extra ASCII punctuation and 4.4x more backticks clawed back roughly 41% of the word reduction, while non-ASCII glyphs risked extra tokens and Windows-1252 mojibake expansion. Use plain ASCII prose unless a literal token carries meaning. When moving detail to references/, report both base-run and reference-loaded totals. Check for fixed host base-overhead shifts before blaming prompt edits, and force UTF-8 when piping prompts on Windows PowerShell 5.1 ($OutputEncoding = [System.Text.UTF8Encoding]::new($false) with -Encoding UTF8).
 
 Test prompts: draft 2 to 3 realistic user prompts, confirm with the user, and save to evals/evals.json (draft assertions while runs execute; schema in references/schemas.md).
 
 ## Testing it against reality
+
+Choose the leanest check that settles the question:
+- Baseline vs. Expectation (default authoring path): record concrete observable expectations outside agent-readable paths, run the bare baseline on the actual target model tier (frontier host or compact local model), inspect real misses, add only the minimal instructions and references needed to close them, re-run against the expectations, and stop on pass.
+- Head-to-head A/B (when comparing skill vs no-skill or old vs new): store sibling workspace runs as below.
 
 Results live in sibling <skill-name>-workspace/, never inside the skill:
 <skill-name>-workspace/iteration-N/eval-ID-slug/
