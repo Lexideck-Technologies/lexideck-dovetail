@@ -21,3 +21,7 @@ loads or imports `judge-composition`.
 The composed grading panel was validated with the Lexideck Dovetail `self-play` protocol. The record
 is `docs/better-skill-creator/VALIDATION.md` in the repository; the design history moved out of this
 skill's instruction files is `docs/better-skill-creator/DESIGN-RECORD.md`.
+
+## Plain language and hypershot evaluation
+
+- 28 December 2026: `Creating a Skill` updated to require the ISO 24495-1:2023 plain language standard (relevant, findable, understandable, and usable on first read) and an explicit slot-evaluation instruction paired with every hypershot. Credit: **EagleEye** for suggesting the ISO 24495-1:2023 plain language standard.
