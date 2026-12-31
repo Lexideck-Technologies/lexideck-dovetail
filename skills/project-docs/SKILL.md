@@ -31,12 +31,15 @@ Always start with the project's AGENTS.md (even if a hook injects it or Claude C
 
 ## With project-dev
 
-project-dev sets stage completion and judging; this skill keeps the documents those stages write. Neither restates the other.
+`project-dev` sets stage completion and judging; this skill keeps the documents those stages write. Neither restates the other.
+
+On any new `project-docs` first run or initial project docs setup, activate both `project-docs` and `project-dev` together by default: create `project-dev.json` beside `AGENTS.md`, pre-register the four `⬜` stage-panel boxes (`Map`, `Docs`, `Build`, `Test`) in `MILESTONES.md`, note applicable and open stages in `DIRECTION.md`, and run Stage 3 `SPEC.md`-to-code reachability checks before marking modules `✅` or running Stage 4 benchmarks.
 
 ## Make updates follow the edges
 
 - Put new proposals in DIRECTION.md; promote to SPEC.md only once defined. Avoid extra top-level planning docs when DIRECTION.md fits.
-- At docs setup, pre-register every expected milestone in MILESTONES.md as ⬜, grouped by stage (per project-dev when used).
+- At docs setup, activate `project-dev` alongside `project-docs` by default: create `project-dev.json` beside `AGENTS.md`, pre-register every expected milestone in `MILESTONES.md` as `⬜` grouped by stage (`Map`, `Docs`, `Build`, `Test`), and record applicable and open stages in `DIRECTION.md`.
+- Before turning a module milestone `✅` or running Stage 4 benchmarks, verify Stage 3 `SPEC.md`-to-code reachability with a mock-free live boundary round-trip (every advertised tool or module callable from the live schema/runtime without 400..500 errors, not just isolated unit mocks) and real-artifact inspection when operating on real data. Avoid hardcoded markdown test-count ceremony checks; verify real link resolution and source accuracy instead.
 - Update MILESTONES.md continuously under the empty-first invariant: always add each newly agreed milestone empty as a dated ⬜ box as soon as it arrives; turn it ✅ only when built, checked, and evidenced in the same edit; mark dropped items ➖ with date and reason rather than deleting. Distinguish source implementation, deployment, and user acceptance.
 - When any project document exceeds 100 lines, include a compact top Contents list for fast navigation.
 - Update SPEC.md when implementation changes.
@@ -47,4 +50,4 @@ project-dev sets stage completion and judging; this skill keeps the documents th
 
 ## Report
 
-Name files changed, claims checked against source, unbuilt proposals, and unperformed verification. Do not call source-only changes deployed or accepted.
+Name files changed, claims checked against source, unbuilt proposals, and unperformed verification. Do not call source-only changes deployed or accepted. Report pure unit checks, mock-free live boundary checks, and real-data runs separately rather than one blended green count.
