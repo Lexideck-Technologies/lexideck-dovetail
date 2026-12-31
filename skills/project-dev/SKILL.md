@@ -48,6 +48,7 @@ MILESTONES.md holds two box types. Work boxes (features or deliverables) turn âœ
 ### Stage 3: Build
 
 - Work: build to SPEC.md with no judges; run and smoke-test freely. When done, check code against SPEC.md line by line and mark each item built, built differently (with where SPEC records it), or not built. Bring gaps in decided items to the project owner before any result-bearing run.
+- Boundary-test rule (anti-mock-deception): keep isolated unit tests strictly for pure logic, parsers, security denies, error injection, and structural invariant locks; never use mocks to certify a seam is wired. Before turning a wired module box âœ… or closing Stage 3, verify a mock-free live boundary round-trip through the real caller/schema/server path (forbidding 400..500 responses, unwired advertised tools, and schema-vs-runtime mismatches), inspect real-data artifacts when operating on a real corpus or cache, and sweep any forbidden constraint (such as no killing timers or silent truncations) repo-wide with a structural test.
 - Candidate: code at a recorded commit or tree hash, plus the builder's check record.
 - Panel reads: code, SPEC.md, map, sources.
 - Question: does the code match the sources and closed stage 1 and 2 artifacts? Run before any result-bearing benchmark or deployment.
@@ -56,6 +57,7 @@ MILESTONES.md holds two box types. Work boxes (features or deliverables) turn âœ
 
 - Before runs: write the pre-registration (predictions, decision rule, run settings, construction vs result, stage 3 design-to-code checklist) outside every judge-readable path.
 - Work: run benchmarks on checked code, or deploy.
+- Evaluation hygiene: use exact matching only where exactness is ground truth (exact numbers, absent-term checks, security denies); evaluate open-ended summaries, essays, and docs on real grounding, zero fabrication, and link integrity rather than rigid secret-substring rubrics or hardcoded doc-count locks.
 - Candidate: code at the run commit, run logs, outputs, claimed results.
 - Panel reads: everything above. The audit seat reads the pre-registration only after other seats return.
 - Question: do benchmarks test what they claim? Check train/test leakage, metric or baseline gaming, settings drift from pre-registration, code drift from stage 3 commit, and numbers mismatching logs.
@@ -133,4 +135,4 @@ The Lexideck Dovetail plugin ships two reminder hooks (pre-run when writing resu
 
 ## Report
 
-Report per project-docs, adding: stage, panel record path, pre-registered rule outcome, each fix with evidence, uncovered items, and any exception sent to the project owner. Bring the owner only owner questions (theory, decided items, exceptions), one at a time. Never call a stage closed while its box is â¬œ.
+Report per project-docs, adding: stage, panel record path, pre-registered rule outcome, each fix with evidence, uncovered items, and any exception sent to the project owner. Bring the owner only owner questions (theory, decided items, exceptions), one at a time. Never call a stage closed while its box is â¬œ. Report pure unit checks, mock-free live boundary checks, and real-data runs separately rather than one blended green count.
